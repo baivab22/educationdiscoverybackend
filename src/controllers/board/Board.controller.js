@@ -15,7 +15,7 @@ class BoardController {
       console.error("Error in BoardController:", error);
       const status =
         error.status ||
-        (error.name === "SequelizeUniqueConstraintError" ? 409 : 500);
+        (error.code === 11000 ? 409 : 500);
       return res.status(status).json({
         message:
           status === 500
@@ -48,7 +48,7 @@ class BoardController {
       console.error("Error creating board:", error);
       const status =
         error.status ||
-        (error.name === "SequelizeUniqueConstraintError" ? 409 : 500);
+        (error.code === 11000 ? 409 : 500);
       return res.status(status).json({
         message:
           status === 500
@@ -67,7 +67,7 @@ class BoardController {
       console.error("Error updating board:", error);
       const status =
         error.status ||
-        (error.name === "SequelizeUniqueConstraintError" ? 409 : 500);
+        (error.code === 11000 ? 409 : 500);
       return res.status(status).json({
         message:
           status === 500

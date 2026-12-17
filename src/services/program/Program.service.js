@@ -1,6 +1,6 @@
-import { Op } from "sequelize";
+import { Op } from "../../utils/mongoose-orm.js";
 
-import { sequelize } from "../../config/database.config.js";
+import { mongooseDatabase } from "../../config/database.config.js";
 import College from "../../models/college/College.model.js";
 import CollegeAddress from "../../models/college/CollegeAddress.model.js";
 import Course from "../../models/courses/Course.model.js";
@@ -354,7 +354,7 @@ class ProgramService {
   }
 
   async createOrUpdateProgram(payload) {
-    const transaction = await sequelize.transaction();
+    const transaction = await mongooseDatabase.transaction();
 
     try {
       const {

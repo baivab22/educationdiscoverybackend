@@ -1,5 +1,5 @@
-import { DataTypes, Model } from "sequelize";
-import { sequelize } from "../../config/database.config.js";
+import { DataTypes, Model } from "../../utils/mongoose-orm.js";
+import { modelRegistry } from "../../utils/mongoose-orm.js";
 import College from "./College.model.js";
 import Board from "../board/Board.model.js";
 import Stream from "../stream/Stream.model.js";
@@ -41,7 +41,7 @@ SchoolBoardStreamProgram.init(
     },
   },
   {
-    sequelize,
+    modelRegistry,
     modelName: "SchoolBoardStreamProgram",
     tableName: "schools_board_streams_and_programs",
     timestamps: true,

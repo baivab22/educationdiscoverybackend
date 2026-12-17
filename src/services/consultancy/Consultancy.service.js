@@ -1,5 +1,5 @@
-import { Op, Sequelize } from "sequelize";
-import { sequelize } from "../../config/database.config.js";
+import { Op, MongoOrder } from "../../utils/mongoose-orm.js";
+import { mongooseDatabase } from "../../config/database.config.js";
 import slugify from "slug";
 import { getUniqueSlug } from "../../utils/SlugHelper.js";
 
@@ -44,17 +44,7 @@ class ConsultancyService {
     }
 
     if (query.destination) {
-      whereCondition[Op.and] = whereCondition[Op.and] || [];
-      whereCondition[Op.and].push(
-        Sequelize.where(
-          Sequelize.fn(
-            "JSON_CONTAINS",
-            Sequelize.col("destination"),
-            JSON.stringify(query.destination),
-          ),
-          1,
-        ),
-      );
+      whereCondition.destination = query.destination;
     }
 
     const includeOptions = [
@@ -78,7 +68,7 @@ class ConsultancyService {
         limit,
         offset,
         order: [
-          [Sequelize.literal("order_no_for_website IS NULL"), "ASC"],
+          [MongoOrder.nullsLast("order_no_for_website"), "ASC"],
           ["order_no_for_website", "ASC"],
           ["createdAt", sort],
         ],
@@ -415,7 +405,7 @@ class ConsultancyService {
   }
 
   async updateConsultancyOrder(consultancies) {
-    const transaction = await sequelize.transaction();
+    const transaction = await mongooseDatabase.transaction();
     try {
       const consultancyIds = consultancies.map((c) => c.id);
       const existingConsultancies = await Consultancy.findAll({

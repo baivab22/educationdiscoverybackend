@@ -14,16 +14,16 @@ const router = express.Router();
  * @swagger
  * /database/export:
  *   get:
- *     summary: Export all database data to a SQL file (admin only)
+ *     summary: Export the configured MongoDB database as a gzipped archive (admin only)
  *     tags: [Database]
  *     security:
  *       - bearerAuth: []
  *       - cookieAuth: []
  *     responses:
  *       200:
- *         description: SQL file download
+ *         description: MongoDB archive download
  *         content:
- *           application/sql:
+ *           application/gzip:
  *             schema:
  *               type: string
  *               format: binary
@@ -38,7 +38,7 @@ router.get(
     "/export",
     authenticateUser,
     authorizeRole(["admin"]),
-    DatabaseController.exportSql
+    DatabaseController.exportMongo
 );
 
 /**

@@ -132,4 +132,8 @@ dist
 .pnp.*
 
 # others
-uploads
+# Runtime uploads are not committed; keep only the directory placeholder.
+uploads/
+!public/uploads/
+public/uploads/*
+!public/uploads/.gitkeep

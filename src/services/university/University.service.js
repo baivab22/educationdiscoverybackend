@@ -1,7 +1,7 @@
-import { Op } from "sequelize";
+import { Op } from "../../utils/mongoose-orm.js";
 import slugify from "slug";
 
-import { sequelize } from "../../config/database.config.js";
+import { mongooseDatabase } from "../../config/database.config.js";
 import {
   University,
   UniversityContact,
@@ -200,7 +200,7 @@ class UniversityService {
     });
     const mergedContact = mergeUniversityContactRows(contactRows);
 
-    // Convert to plain object to avoid Sequelize instance issues
+    // Convert to a plain object before adding the aggregated contact data.
     const universityData = university.get({ plain: true });
 
     return {
@@ -217,7 +217,7 @@ class UniversityService {
   }
 
   async createOrUpdateUniversity(payload) {
-    const transaction = await sequelize.transaction();
+    const transaction = await mongooseDatabase.transaction();
 
     try {
       const {
@@ -340,9 +340,7 @@ class UniversityService {
   }
 
   async deleteUniversity(id) {
-    await sequelize.query(`DELETE FROM university WHERE id=?`, {
-      replacements: [id],
-    });
+    await University.destroy({ where: { id } });
   }
 
   async upsertContact(universityId, contact, transaction) {
@@ -463,7 +461,7 @@ class UniversityService {
   }
 
   async updateUniversityOrder(universities) {
-    const transaction = await sequelize.transaction();
+    const transaction = await mongooseDatabase.transaction();
     try {
       // Validate all university IDs exist
       const universityIds = universities.map((u) => u.id);

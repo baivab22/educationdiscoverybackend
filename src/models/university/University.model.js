@@ -1,11 +1,11 @@
-import { DataTypes } from "sequelize";
-import { sequelize } from "../../config/database.config.js";
+import { DataTypes } from "../../utils/mongoose-orm.js";
+import { modelRegistry } from "../../utils/mongoose-orm.js";
 
 import Level from "../level/Level.model.js";
 import Program from "../program/Program.model.js";
 import Degree from "../degree/Degree.model.js";
 
-export const University = sequelize.define(
+export const University = modelRegistry.define(
   "University",
   {
     id: {
@@ -103,7 +103,7 @@ export const University = sequelize.define(
   },
 );
 
-export const UniversityContact = sequelize.define(
+export const UniversityContact = modelRegistry.define(
   "UniversityContact",
   {
     id: {
@@ -142,7 +142,7 @@ export const UniversityContact = sequelize.define(
   },
 );
 
-export const UniversityLevel = sequelize.define(
+export const UniversityLevel = modelRegistry.define(
   "UniversityLevel",
   {
     id: {
@@ -172,7 +172,7 @@ export const UniversityLevel = sequelize.define(
   },
 );
 
-export const UniversityProgram = sequelize.define(
+export const UniversityProgram = modelRegistry.define(
   "UniversityProgram",
   {
     id: {
@@ -205,7 +205,7 @@ export const UniversityProgram = sequelize.define(
   },
 );
 
-export const UniversityMember = sequelize.define(
+export const UniversityMember = modelRegistry.define(
   "UniversityMember",
   {
     id: {
@@ -243,7 +243,7 @@ export const UniversityMember = sequelize.define(
   },
 );
 
-export const UniversityGallery = sequelize.define(
+export const UniversityGallery = modelRegistry.define(
   "UniversityGallery",
   {
     id: {

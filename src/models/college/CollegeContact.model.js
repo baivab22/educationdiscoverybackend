@@ -1,5 +1,5 @@
-import { DataTypes, Model } from "sequelize";
-import { sequelize } from "../../config/database.config.js";
+import { DataTypes, Model } from "../../utils/mongoose-orm.js";
+import { modelRegistry } from "../../utils/mongoose-orm.js";
 import College from "./College.model.js";
 
 class CollegeContact extends Model {}
@@ -15,7 +15,7 @@ CollegeContact.init(
     },
     contact_number: { type: DataTypes.STRING, allowNull: false },
   },
-  { sequelize, modelName: "college_contact", timestamps: false }
+  { modelRegistry, modelName: "college_contact", timestamps: false }
 );
 
 College.hasMany(CollegeContact, { foreignKey: "college_id", as: "contacts" });

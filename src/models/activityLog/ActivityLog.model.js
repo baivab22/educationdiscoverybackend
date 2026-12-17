@@ -1,5 +1,5 @@
-import { Model, DataTypes } from "sequelize";
-import { sequelize } from "../../config/database.config.js";
+import { Model, DataTypes } from "../../utils/mongoose-orm.js";
+import { modelRegistry } from "../../utils/mongoose-orm.js";
 import UserModel from "../users/User.model.js";
 
 class ActivityLogModel extends Model {}
@@ -42,7 +42,7 @@ ActivityLogModel.init(
     },
   },
   {
-    sequelize,
+    modelRegistry,
     modelName: "activity_logs",
     freezeTableName: true,
     timestamps: true,

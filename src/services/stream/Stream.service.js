@@ -1,4 +1,4 @@
-import { Op } from "sequelize";
+import { Op } from "../../utils/mongoose-orm.js";
 import Stream from "../../models/stream/Stream.model.js";
 import Board from "../../models/board/Board.model.js";
 import Program from "../../models/program/Program.model.js";
@@ -116,7 +116,7 @@ class StreamService {
       throw error;
     }
 
-    // Use setPrograms (Sequelize mixin for belongsToMany)
+    // Replace the stream's linked program IDs.
     // This will replace all existing associations with the new ones
     await stream.setPrograms(programIds);
     return stream;

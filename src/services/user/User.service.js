@@ -1,10 +1,30 @@
 import bcrypt from "bcryptjs";
-import { Op, Sequelize } from "sequelize";
+import { Op } from "../../utils/mongoose-orm.js";
 import { Parser } from "json2csv";
 
 import UserModel from "../../models/users/User.model.js";
 import StudentMembership from "../../models/student-membership/StudentMembership.model.js";
 import { roleHelper } from "../../utils/RoleHelper.js";
+
+const validRoles = new Set([
+  "admin",
+  "agent",
+  "editor",
+  "student",
+  "institution",
+  "consultancy",
+]);
+
+const roleFilterCondition = (roles) => {
+  const conditions = roles
+    .split(",")
+    .map((item) => item.trim())
+    .filter((item) => validRoles.has(item))
+    .map((item) => ({ [`roles.${item}`]: { [Op.in]: [true, "true"] } }));
+  return conditions.length
+    ? { [Op.or]: conditions }
+    : { id: { [Op.in]: [] } };
+};
 
 class UserService {
   async listUsers(query = {}) {
@@ -27,16 +47,7 @@ class UserService {
 
     // Filter by role if provided
     if (role) {
-      const rolesArray = role.split(",");
-      if (rolesArray.length > 0) {
-        const roleConditions = rolesArray.map((r) =>
-          Sequelize.where(
-            Sequelize.literal(`JSON_EXTRACT(roles, '$.${r.trim()}')`),
-            true,
-          ),
-        );
-        whereConditions.push({ [Op.or]: roleConditions });
-      }
+      whereConditions.push(roleFilterCondition(role));
     }
 
     // Filter by education level if provided
@@ -80,7 +91,7 @@ class UserService {
     const offset = (page - 1) * limit;
 
     const { count: totalCount, rows: items } = await UserModel.findAndCountAll({
-      where: Sequelize.literal(`JSON_CONTAINS(pending_roles, '"agent"') = 1`),
+      where: { pendingRoles: "agent" },
       order: [["createdAt", "DESC"]],
       distinct: true,
       limit,
@@ -176,16 +187,7 @@ class UserService {
     }
 
     if (roleFilter) {
-      const rolesArray = roleFilter.split(",");
-      if (rolesArray.length > 0) {
-        const roleConditions = rolesArray.map((r) =>
-          Sequelize.where(
-            Sequelize.literal(`JSON_EXTRACT(roles, '$.${r.trim()}')`),
-            true,
-          ),
-        );
-        whereConditions.push({ [Op.or]: roleConditions });
-      }
+      whereConditions.push(roleFilterCondition(roleFilter));
     }
 
     if (educationLevelFilter) {
@@ -200,7 +202,7 @@ class UserService {
     const whereCondition =
       whereConditions.length > 0 ? { [Op.and]: whereConditions } : {};
 
-    const users = await UserModel.findAll({
+    const userDocuments = await UserModel.findAll({
       where: whereCondition,
       limit,
       order: [["createdAt", "DESC"]],
@@ -212,8 +214,17 @@ class UserService {
         "phoneNo",
         "educationLevel",
         "furtherEducationPlan",
-        [Sequelize.fn("DATE", Sequelize.col("createdAt")), "createdAt"],
+        "createdAt",
       ],
+    });
+    const users = userDocuments.map((user) => {
+      const userData = user.toJSON();
+      return {
+        ...userData,
+        createdAt: userData.createdAt
+          ? new Date(userData.createdAt).toISOString().slice(0, 10)
+          : null,
+      };
     });
 
     const fields = [
@@ -331,7 +342,7 @@ class UserService {
       order: [["id", sort]],
       limit,
       offset,
-      where: Sequelize.literal(`JSON_CONTAINS(pending_roles, '"${role}"')`),
+      where: { pendingRoles: role },
       attributes: { exclude: ["password", "otp", "otpExpiresAt"] },
     });
 
@@ -453,7 +464,7 @@ class UserService {
     const existingCollegeUser = await UserModel.findOne({
       where: {
         collegeId: collegeId,
-        roles: Sequelize.literal("JSON_EXTRACT(roles, '$.institution') = true"),
+        "roles.institution": { [Op.in]: [true, "true"] },
       },
     });
 
@@ -527,7 +538,7 @@ class UserService {
     const existingConsultancyUser = await UserModel.findOne({
       where: {
         consultancyId: consultancyId,
-        roles: Sequelize.literal("JSON_EXTRACT(roles, '$.consultancy') = true"),
+        "roles.consultancy": { [Op.in]: [true, "true"] },
       },
     });
 

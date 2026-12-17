@@ -1,5 +1,5 @@
-import { DataTypes, Model } from "sequelize";
-import { sequelize } from "../../config/database.config.js";
+import { DataTypes, Model } from "../../utils/mongoose-orm.js";
+import { modelRegistry } from "../../utils/mongoose-orm.js";
 import User from "../users/User.model.js";
 import Faculty from "../faculty/Faculty.model.js";
 
@@ -82,7 +82,7 @@ Course.init(
     },
   },
   {
-    sequelize,
+    modelRegistry,
     modelName: "course",
     tableName: "courses",
     timestamps: true,

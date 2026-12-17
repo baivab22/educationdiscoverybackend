@@ -1,5 +1,5 @@
-import { DataTypes, Model } from "sequelize";
-import { sequelize } from "../../config/database.config.js";
+import { DataTypes, Model } from "../../utils/mongoose-orm.js";
+import { modelRegistry } from "../../utils/mongoose-orm.js";
 
 class CollegeRankingParent extends Model {}
 
@@ -39,7 +39,7 @@ CollegeRankingParent.init(
     },
   },
   {
-    sequelize,
+    modelRegistry,
     modelName: "college_ranking_parents",
     tableName: "college_ranking_parents",
     timestamps: true,

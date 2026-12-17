@@ -1,7 +1,7 @@
 import dotenv from "dotenv";
 import bcrypt from "bcryptjs";
 
-import { sequelize, authenticate } from "../config/database.config.js";
+import { mongooseDatabase, authenticate } from "../config/database.config.js";
 import UserModel from "../models/users/User.model.js";
 
 dotenv.config();
@@ -50,7 +50,7 @@ async function ensureAdminUser() {
     console.error("Failed to seed admin user:", error);
     process.exitCode = 1;
   } finally {
-    await sequelize.close();
+    await mongooseDatabase.close();
   }
 }
 

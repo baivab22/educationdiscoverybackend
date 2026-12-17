@@ -1,6 +1,6 @@
 import ActivityLogModel from "../../models/activityLog/ActivityLog.model.js";
 import UserModel from "../../models/users/User.model.js";
-import { Op, Sequelize } from "sequelize";
+import { Op } from "../../utils/mongoose-orm.js";
 
 class ActivityLogController {
   async getActivityLogs(req, res) {
@@ -32,8 +32,7 @@ class ActivityLogController {
 
       const userWhereClause = {};
       if (role && (role === 'admin' || role === 'editor')) {
-        // Querying JSON field natively
-        userWhereClause.roles = Sequelize.literal(`JSON_UNQUOTE(JSON_EXTRACT(roles, '$.${role}')) = 'true'`);
+        userWhereClause[`roles.${role}`] = { [Op.in]: [true, "true"] };
       }
 
       const { count, rows } = await ActivityLogModel.findAndCountAll({

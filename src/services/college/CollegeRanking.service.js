@@ -1,11 +1,11 @@
-import { Op } from "sequelize";
+import { Op } from "../../utils/mongoose-orm.js";
 import { getUniqueSlug } from "../../utils/SlugHelper.js";
 import CollegeRanking from "../../models/college/CollegeRanking.model.js";
 import CollegeRankingParent from "../../models/college/CollegeRankingParent.model.js";
 import College from "../../models/college/College.model.js";
 import Degree from "../../models/degree/Degree.model.js";
 import CollegeAddress from "../../models/college/CollegeAddress.model.js";
-import { sequelize } from "../../config/database.config.js";
+import { mongooseDatabase } from "../../config/database.config.js";
 
 class CollegeRankingService {
   async listRankings(query = {}) {
@@ -141,7 +141,7 @@ class CollegeRankingService {
     const { degree_id, college_id, rank, slug } = data;
 
     // Use transaction to prevent race conditions when multiple colleges are added quickly
-    const transaction = await sequelize.transaction();
+    const transaction = await mongooseDatabase.transaction();
 
     try {
       // Check if ranking already exists for this degree and college
@@ -255,7 +255,7 @@ class CollegeRankingService {
   }
 
   async updateDegreeOrder(degreeOrders) {
-    const transaction = await sequelize.transaction();
+    const transaction = await mongooseDatabase.transaction();
     try {
       // Update degree_list_order for all ranking groups in CollegeRankingParent
       const updates = degreeOrders.map((do_obj) =>

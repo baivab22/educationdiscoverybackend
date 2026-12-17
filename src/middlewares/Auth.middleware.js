@@ -70,7 +70,7 @@ export const authenticateUser = async (req, res, next) => {
         httpOnly: true,
         secure: NODE_ENV === "production",
         sameSite: NODE_ENV === "production" ? "none" : "lax",
-        domain: NODE_ENV === "production" ? ".merouni.com" : undefined,
+        domain: NODE_ENV === "production" ? ".kuncollege.com" : undefined,
         maxAge: 24 * 60 * 60 * 1000,
       });
 

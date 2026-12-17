@@ -1,5 +1,5 @@
-import { DataTypes, Model } from "sequelize";
-import { sequelize } from "../../config/database.config.js";
+import { DataTypes, Model } from "../../utils/mongoose-orm.js";
+import { modelRegistry } from "../../utils/mongoose-orm.js";
 
 class StreamProgram extends Model { }
 
@@ -29,7 +29,7 @@ StreamProgram.init(
     },
   },
   {
-    sequelize,
+    modelRegistry,
     modelName: "StreamProgram",
     tableName: "stream_programs",
     timestamps: true,

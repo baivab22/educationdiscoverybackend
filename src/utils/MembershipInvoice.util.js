@@ -4,8 +4,8 @@ import PDFDocument from "pdfkit";
 // the member's offline payment. Everything here is deliberately dependency-light
 // (pdfkit's built-in Helvetica fonts only) so it works the same on any host.
 
-const BRAND = "#387cae";
-const BRAND_DARK = "#2d658e";
+const BRAND = "#12513E";
+const BRAND_DARK = "#0C3A2C";
 const INK = "#0f172a";
 const MUTED = "#64748b";
 const SOFT = "#f8fafc";
@@ -138,7 +138,7 @@ const buildInvoiceContext = (membership = {}, meta = {}) => {
     isVerified,
     referenceId: membership.reference_id || `#${membership.id}`,
     applicationId: membership.id != null ? String(membership.id) : "-",
-    memberName: membership.student_name || membership.student?.firstName || "MeroUni Member",
+    memberName: membership.student_name || membership.student?.firstName || "CollegeKhoj Member",
     memberEmail: membership.student_email || membership.student?.email || null,
     memberPhone: membership.student_phone_no || membership.student?.phoneNo || null,
     institution: membership.institution || null,
@@ -187,10 +187,10 @@ const renderInvoice = (doc, ctx) => {
   const headerY = 42;
 
   doc.font("Helvetica-Bold").fontSize(22).fillColor(BRAND_DARK);
-  doc.text("MeroUni", left, headerY);
+  doc.text("CollegeKhoj", left, headerY);
 
   doc.font("Helvetica").fontSize(9).fillColor(MUTED);
-  doc.text("merouni.com  |  Student Membership", left, headerY + 28);
+  doc.text("kuncollege.com  |  Student Membership", left, headerY + 28);
 
   drawPill(doc, left, headerY + 46, ctx.isVerified ? "PAYMENT VERIFIED" : "PAYMENT PENDING", {
     bg: ctx.isVerified ? GREEN_BG : AMBER_BG,
@@ -425,8 +425,8 @@ const renderInvoice = (doc, ctx) => {
   doc.font("Helvetica").fontSize(9).fillColor(MUTED);
   doc.text(
     ctx.isVerified
-      ? "Thank you for joining MeroUni. This invoice confirms your membership payment has been verified and your membership is active."
-      : "Thank you for joining MeroUni. This invoice records the payment you submitted. Your membership will be activated once our team verifies the payment.",
+      ? "Thank you for joining CollegeKhoj. This invoice confirms your membership payment has been verified and your membership is active."
+      : "Thank you for joining CollegeKhoj. This invoice records the payment you submitted. Your membership will be activated once our team verifies the payment.",
     left,
     footerY + 12,
     { width: contentWidth }
@@ -455,8 +455,8 @@ export const buildMembershipInvoicePdf = (membership = {}, meta = {}) =>
         size: "A4",
         margin: PAGE_MARGIN,
         info: {
-          Title: `MeroUni Membership Invoice ${ctx.invoiceNumber}`,
-          Author: "MeroUni",
+          Title: `CollegeKhoj Membership Invoice ${ctx.invoiceNumber}`,
+          Author: "CollegeKhoj",
           Subject: "Student Membership Invoice",
         },
       });

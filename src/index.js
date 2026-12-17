@@ -2,13 +2,14 @@ import cookieParser from "cookie-parser";
 import cors from "cors";
 import "dotenv/config";
 import express from "express";
+import fs from "node:fs";
+import path from "node:path";
 import envConfig from "./config/env.config.js";
 
 /**
  * import user defined components
  */
 import { authenticate } from "./config/database.config.js";
-authenticate();
 
 import "./models/blogs/associations.js";
 import "./models/career/associations.js";
@@ -46,28 +47,61 @@ if (trustProxy !== false) {
 const PORT = envConfig.PORT || 8888;
 const version = envConfig.VERSION;
 
+/**
+ * Uploads are served from this same backend origin, e.g.
+ * https://api.abhushangallery.com/uploads/<file>.
+ * Override the directory with UPLOAD_DIR if cPanel deploys into a new build folder.
+ */
+const uploadDir = path.resolve(
+  envConfig.UPLOAD_DIR || path.join(process.cwd(), "public", "uploads"),
+);
+fs.mkdirSync(uploadDir, { recursive: true });
+app.use(
+  "/uploads",
+  express.static(uploadDir, {
+    fallthrough: true,
+    maxAge: "7d",
+    setHeaders(res) {
+      res.setHeader("X-Content-Type-Options", "nosniff");
+    },
+  }),
+);
+
 // use of middleware
 app.use(express.json());
 app.use(cookieParser());
 
-const allowedOrigins = [
+const defaultAllowedOrigins = [
   "http://localhost:3000",
   "http://localhost:3001",
   "http://localhost:5000",
   "http://localhost:8888",
-  "https://merouni.com",
-  "https://www.merouni.com",
+  "https://kuncollege.com",
+  "https://www.kuncollege.com",
 ];
+
+const envAllowedOrigins = (process.env.CORS_ORIGINS || "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+const allowedOrigins = [...new Set([...defaultAllowedOrigins, ...envAllowedOrigins])];
 
 const corsOptions = {
   credentials: true,
-  origin: allowedOrigins,
+  origin(origin, callback) {
+    // Allow non-browser/server-to-server requests with no Origin header.
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error(`CORS origin not allowed: ${origin}`));
+  },
   allowedHeaders: [
     "Content-Type",
     "Authorization",
-    "Authorization",
     "x-refresh-token",
   ],
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
 };
 
 app.use(cors(corsOptions));
@@ -78,15 +112,12 @@ import swaggerUi from "swagger-ui-express";
 import swaggerSpec from "./config/swagger.config.js";
 import initCrons from "./Cron.loader.js";
 
-// Initialize automated tasks
-initCrons();
-
 app.use(
   "/api-docs",
   swaggerUi.serve,
   swaggerUi.setup(swaggerSpec, {
     customCss: ".swagger-ui .topbar { display: none }",
-    customSiteTitle: "Mero Uni API Documentation",
+    customSiteTitle: "CollegeKhoj API Documentation",
   }),
 );
 
@@ -113,8 +144,17 @@ app.get("/health", (req, res) => {
 import apiRouter from "./routes/index.js";
 app.use(version || "/api/v1", apiRouter);
 
-app.listen(PORT, () => {
-  console.log(`Server is Running at: ${PORT}`);
+const startServer = async () => {
+  await authenticate();
+  await initCrons();
+  app.listen(PORT, () => {
+    console.log(`Server is Running at: ${PORT}`);
+  });
+};
+
+startServer().catch((error) => {
+  console.error("Unable to start server:", error);
+  process.exitCode = 1;
 });
 
 process.on("SIGINT", async () => {

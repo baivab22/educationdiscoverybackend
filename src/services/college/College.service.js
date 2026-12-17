@@ -1,8 +1,8 @@
-import { Op } from "sequelize";
+import { Op, MongoOrder } from "../../utils/mongoose-orm.js";
 import { generateUniqueSlug, getUniqueSlug } from "../../utils/SlugHelper.js";
 import { safeParseJSON } from "../../utils/JsonHelper.js";
 
-import { sequelize } from "../../config/database.config.js";
+import { mongooseDatabase } from "../../config/database.config.js";
 import College from "../../models/college/College.model.js";
 import CollegeAddress from "../../models/college/CollegeAddress.model.js";
 import Admission from "../../models/college/Admission.model.js";
@@ -50,7 +50,7 @@ class CollegeService {
   }
 
   async createOrUpdateCollege(payload) {
-    const transaction = await sequelize.transaction();
+    const transaction = await mongooseDatabase.transaction();
 
     try {
       const {
@@ -607,7 +607,7 @@ class CollegeService {
         offset,
         distinct: true,
         order: [
-          [sequelize.literal("order_no IS NULL"), "ASC"],
+          [MongoOrder.nullsLast("order_no"), "ASC"],
           ["order_no", "ASC"],
           ["id", sort],
         ],
@@ -747,9 +747,7 @@ class CollegeService {
     const offset = (page - 1) * limit;
 
     const whereCondition = {
-      [Op.and]: [
-        sequelize.literal(`NOT JSON_CONTAINS(institute_level, '"School"')`),
-      ],
+      institute_level: { [Op.ne]: "School" },
     };
     if (search) {
       whereCondition.name = {
@@ -840,13 +838,8 @@ class CollegeService {
     };
 
     const order = [
-      [
-        sequelize.literal(
-          "`colleges_schools`.`order_no_for_website` IS NULL",
-        ),
-        "ASC",
-      ],
-      [sequelize.col("colleges_schools.order_no_for_website"), "ASC"],
+      [MongoOrder.nullsLast("order_no_for_website"), "ASC"],
+      ["order_no_for_website", "ASC"],
       ["id", sort],
     ];
 
@@ -1143,21 +1136,12 @@ class CollegeService {
     if (deletedOrderNo !== null && deletedOrderNo !== undefined) {
       const whereCondition = {
         order_no_for_website: { [Op.gt]: deletedOrderNo },
+        institute_level: isSchool ? "School" : { [Op.ne]: "School" },
       };
 
       // Filter by same type (School or College) to keep sequences independent
-      if (isSchool) {
-        whereCondition[Op.and] = [
-          Sequelize.literal(`JSON_CONTAINS(institute_level, '"School"')`),
-        ];
-      } else {
-        whereCondition[Op.and] = [
-          Sequelize.literal(`NOT JSON_CONTAINS(institute_level, '"School"')`),
-        ];
-      }
-
       await College.update(
-        { order_no_for_website: sequelize.literal("order_no_for_website - 1") },
+        { $inc: { order_no_for_website: -1 } },
         { where: whereCondition },
       );
     }
@@ -1345,7 +1329,7 @@ class CollegeService {
   }
 
   async updateCollegeOrder(colleges) {
-    const transaction = await sequelize.transaction();
+    const transaction = await mongooseDatabase.transaction();
     try {
       // Validate all college IDs exist
       const collegeIds = colleges.map((c) => c.id);
@@ -1469,7 +1453,7 @@ class CollegeService {
     await admission.destroy();
   }
   async updateAdmissionOrder(orders) {
-    const transaction = await sequelize.transaction();
+    const transaction = await mongooseDatabase.transaction();
     try {
       for (const order of orders) {
         await Admission.update(
@@ -1498,9 +1482,7 @@ class CollegeService {
         where: {
           order_no_for_website: { [Op.ne]: null },
           status: "published",
-          [Op.and]: [
-            sequelize.literal(`NOT JSON_CONTAINS(institute_level, '"School"')`),
-          ],
+          institute_level: { [Op.ne]: "School" },
         },
         attributes: [
           "id",
@@ -1541,13 +1523,8 @@ class CollegeService {
         offset,
         distinct: true,
         order: [
-          [
-            sequelize.literal(
-              "`colleges_schools`.`order_no_for_website` IS NULL",
-            ),
-            "ASC",
-          ],
-          [sequelize.col("colleges_schools.order_no_for_website"), "ASC"],
+          [MongoOrder.nullsLast("order_no_for_website"), "ASC"],
+          ["order_no_for_website", "ASC"],
         ],
       },
     );

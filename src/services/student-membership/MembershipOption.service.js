@@ -1,4 +1,4 @@
-import { Op } from "sequelize";
+import { Op } from "../../utils/mongoose-orm.js";
 import MembershipOption from "../../models/student-membership/MembershipOption.model.js";
 
 export const MEMBERSHIP_OPTION_TYPES = ["LEVEL", "CAREER_FIELD", "PAYMENT_METHOD"];

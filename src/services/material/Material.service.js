@@ -1,6 +1,6 @@
-import { Op } from "sequelize";
+import { Op } from "../../utils/mongoose-orm.js";
 
-import { sequelize } from "../../config/database.config.js";
+import { mongooseDatabase } from "../../config/database.config.js";
 import Category from "../../models/category/Category.model.js";
 import Material from "../../models/materials/Material.model.js";
 import MaterialCategoryOrder from "../../models/materials/MaterialCategoryOrder.model.js";
@@ -338,7 +338,7 @@ class MaterialService {
 
   async updateCategoryOrder(data) {
     const { parent_id, positions, context = "MATERIAL" } = data;
-    const transaction = await sequelize.transaction();
+    const transaction = await mongooseDatabase.transaction();
     try {
       for (let i = 0; i < positions.length; i++) {
         const category_id = positions[i];
@@ -362,7 +362,7 @@ class MaterialService {
 
   async updateMaterialOrder(data) {
     const { parent_id, positions } = data;
-    const transaction = await sequelize.transaction();
+    const transaction = await mongooseDatabase.transaction();
     try {
       for (let i = 0; i < positions.length; i++) {
         const material_id = positions[i];

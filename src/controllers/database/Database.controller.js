@@ -4,15 +4,15 @@ import { getClientIp } from "../../utils/clientIp.js";
 const databaseService = new DatabaseService();
 
 class DatabaseController {
-    static async exportSql(req, res) {
+    static async exportMongo(req, res) {
         try {
-            const mysqldump = await databaseService.exportSql();
+            const dump = databaseService.exportMongo();
 
             const fileName = `backup-${new Date()
                 .toISOString()
-                .slice(0, 10)}.sql`;
+                .slice(0, 10)}.archive.gz`;
 
-            res.setHeader("Content-Type", "application/sql");
+            res.setHeader("Content-Type", "application/gzip");
             res.setHeader(
                 "Content-Disposition",
                 `attachment; filename=${fileName}`
@@ -21,35 +21,27 @@ class DatabaseController {
             try {
                 await databaseService.trackDownload({
                     fileName: fileName,
-                    downloadType: "sql_backup",
+                    downloadType: "mongo_backup",
                     userId: req.user?.id || null,
                     ipAddress: getClientIp(req),
                     userAgent: req.headers["user-agent"],
                 });
             } catch (trackError) {
-                console.error("Error tracking SQL export:", trackError);
+                console.error("Error tracking MongoDB export:", trackError);
             }
 
-            // Handle spawn error
-            mysqldump.on("error", (err) => {
-                console.error("mysqldump spawn error:", err);
+            dump.on("error", (err) => {
+                console.error("mongodump spawn error:", err);
                 if (!res.headersSent) {
                     res.status(500).json({ message: "Failed to start export" });
                 }
             });
 
-            // Stream database dump directly to response
-            mysqldump.stdout.pipe(res);
-
-            // Handle stderr
-            mysqldump.stderr.on("data", (data) => {
-                console.error(`mysqldump stderr: ${data}`);
-            });
-
-            // Handle close
-            mysqldump.on("close", (code) => {
+            dump.stderr.on("data", (data) => console.error(`mongodump: ${data}`));
+            dump.stdout.pipe(res);
+            dump.on("close", (code) => {
                 if (code !== 0) {
-                    console.error(`mysqldump exited with code ${code}`);
+                    console.error(`mongodump exited with code ${code}`);
                     if (!res.headersSent) {
                         res.status(500).json({ message: "Export failed" });
                     }
@@ -57,7 +49,7 @@ class DatabaseController {
             });
 
         } catch (error) {
-            console.error("Error exporting database:", error);
+            console.error("Error exporting MongoDB database:", error);
 
             if (!res.headersSent) {
                 res.status(500).json({

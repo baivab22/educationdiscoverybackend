@@ -14,54 +14,35 @@ export function formatServiceError(error) {
     };
   }
 
-  if (error.name === "ValidationError" && Array.isArray(error.errors)) {
-    const messages = error.errors.filter(Boolean);
+  if (error.name === "ValidationError" && error.errors) {
+    const details = Array.isArray(error.errors)
+      ? error.errors.map((message) => ({ message }))
+      : Object.entries(error.errors).map(([field, detail]) => ({
+          field,
+          message: detail.message,
+        }));
     return {
       status: 400,
-      message: messages.join(", ") || error.message,
-      errors: error.inner?.map((e) => ({
-        field: e.path,
-        message: e.message,
-      })),
-    };
-  }
-
-  if (error.name === "SequelizeValidationError") {
-    const details =
-      error.errors?.map((e) => ({
-        field: e.path,
-        message: e.message,
-      })) || [];
-    const message =
-      details.length > 0
-        ? details.map((e) => `${e.field}: ${e.message}`).join(", ")
-        : error.message;
-    return { status: 400, message, errors: details };
-  }
-
-  if (error.name === "SequelizeUniqueConstraintError") {
-    const details =
-      error.errors?.map((e) => ({
-        field: e.path,
-        message: e.message,
-      })) || [];
-    const field = details[0]?.field || "field";
-    return {
-      status: 400,
-      message:
-        details.length > 0
-          ? details.map((e) => `${e.field}: must be unique`).join(", ")
-          : `${field} must be unique`,
+      message: details.map((detail) => detail.message).join(", ") || error.message,
       errors: details,
     };
   }
 
-  if (error.name === "SequelizeForeignKeyConstraintError") {
+  if (error.code === 11000) {
+    const fields = Object.keys(error.keyPattern ?? {});
+    const field = fields[0] || "field";
     return {
       status: 400,
-      message:
-        "Invalid school/college or program reference. Please re-select and try again.",
+      message: `${field} must be unique`,
+      errors: fields.map((name) => ({
+        field: name,
+        message: `${name} must be unique`,
+      })),
     };
+  }
+
+  if (error.name === "CastError") {
+    return { status: 400, message: `Invalid ${error.path}` };
   }
 
   return {

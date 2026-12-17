@@ -1,5 +1,5 @@
-import { Op, Sequelize } from "sequelize";
-import { sequelize } from "../../config/database.config.js";
+import { Op, MongoOrder } from "../../utils/mongoose-orm.js";
+import { mongooseDatabase } from "../../config/database.config.js";
 import Degree from "../../models/degree/Degree.model.js";
 import Program from "../../models/program/Program.model.js";
 import College from "../../models/college/College.model.js";
@@ -43,9 +43,9 @@ class DegreeService {
             }
 
             if (disciplineIds.length > 0) {
-                const disciplineConditions = disciplineIds.map(id =>
-                    Sequelize.where(Sequelize.fn('JSON_CONTAINS', Sequelize.col('disciplines'), JSON.stringify(Number(id))), true)
-                );
+                const disciplineConditions = disciplineIds.map((id) => ({
+                    disciplines: Number(id),
+                }));
 
                 // If we already have a search query (q), we need to combine it with discipline filters using Op.and
                 if (q) {
@@ -67,7 +67,7 @@ class DegreeService {
             offset,
             distinct: true,
             order: [
-                [Sequelize.literal("order_no_for_website IS NULL"), "ASC"],
+                [MongoOrder.nullsLast("order_no_for_website"), "ASC"],
                 ["order_no_for_website", "ASC"],
                 ["createdAt", "DESC"]
             ],
@@ -206,7 +206,7 @@ class DegreeService {
     }
 
     async updateDegreeOrder(degrees) {
-        const transaction = await sequelize.transaction();
+        const transaction = await mongooseDatabase.transaction();
         try {
             const degreeIds = degrees.map((d) => d.id);
             const existingDegrees = await Degree.findAll({

@@ -1,6 +1,6 @@
-import { Model, DataTypes } from "sequelize";
+import { Model, DataTypes } from "../../utils/mongoose-orm.js";
 
-import { sequelize } from "../../config/database.config.js";
+import { modelRegistry } from "../../utils/mongoose-orm.js";
 
 class CareerModel extends Model {}
 
@@ -60,7 +60,7 @@ CareerModel.init(
     },
   },
   {
-    sequelize,
+    modelRegistry,
     modelName: "career",
     freezeTableName: true,
     underscored: false,

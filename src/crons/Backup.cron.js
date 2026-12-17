@@ -69,29 +69,29 @@ class BackupCron {
         }
 
         const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
-        const sqlFileName = `database-backup-${timestamp}.sql`;
+        const archiveFileName = `database-backup-${timestamp}.archive.gz`;
         const zipFileName = `database-backup-${timestamp}.zip`;
-        const sqlPath = path.join(backupDir, sqlFileName);
+        const archivePath = path.join(backupDir, archiveFileName);
         const zipPath = path.join(backupDir, zipFileName);
 
         try {
-            // 1. Generate SQL Backup
-            console.log(`[BackupCron] Generating SQL dump...`);
-            await databaseService.generateBackupFile(sqlPath);
+            // 1. Generate a compressed MongoDB archive
+            console.log(`[BackupCron] Generating MongoDB archive...`);
+            await databaseService.generateBackupFile(archivePath);
 
             // 2. Zip the backup
             console.log(`[BackupCron] Zipping backup...`);
             const zip = new AdmZip();
-            zip.addLocalFile(sqlPath);
+            zip.addLocalFile(archivePath);
             zip.writeZip(zipPath);
 
             // 3. Email the backup
             console.log(`[BackupCron] Sending email to ${envConfig.MAIL_USER}...`);
             await sendMail(
                 envConfig.MAIL_USER,
-                "MeroUni Automated Database Backup",
+                "CollegeKhoj Automated Database Backup",
                 `Please find the automated database backup attached.`,
-                `<h3>MeroUni Automated Database Backup</h3>
+                `<h3>CollegeKhoj Automated Database Backup</h3>
                  <p>Generated on: ${new Date().toLocaleString()}</p>
                  <p>Interval: ${await this.getInterval()}</p>`,
                 [
@@ -105,7 +105,7 @@ class BackupCron {
             console.log(`[BackupCron] Backup completed and emailed successfully.`);
 
             // 4. Cleanup
-            fs.unlinkSync(sqlPath);
+            fs.unlinkSync(archivePath);
             fs.unlinkSync(zipPath);
         } catch (error) {
             console.error(`[BackupCron] Automated backup failed:`, error);

@@ -1,5 +1,5 @@
-import { DataTypes, Model } from "sequelize";
-import { sequelize } from "../../config/database.config.js";
+import { DataTypes, Model } from "../../utils/mongoose-orm.js";
+import { modelRegistry } from "../../utils/mongoose-orm.js";
 import Category from "../category/Category.model.js";
 
 class MaterialCategoryOrder extends Model { }
@@ -42,7 +42,7 @@ MaterialCategoryOrder.init(
         },
     },
     {
-        sequelize,
+        modelRegistry,
         modelName: "material_category_order",
         freezeTableName: true,
         timestamps: true,

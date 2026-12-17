@@ -1,9 +1,9 @@
 import ConsultancyApplication from "../../models/consultancy/ConsultancyApplication.model.js";
 import Consultancy from "../../models/consultancy/Consultancy.model.js";
 import User from "../../models/users/User.model.js";
-import { sequelize } from "../../config/database.config.js";
+import { mongooseDatabase } from "../../config/database.config.js";
 import { roleHelper } from "../../utils/RoleHelper.js";
-import { Op } from "sequelize";
+import { Op } from "../../utils/mongoose-orm.js";
 
 class ConsultancyApplicationService {
   async applyToConsultancy(payload, user) {
@@ -68,7 +68,7 @@ class ConsultancyApplicationService {
       throw error;
     }
 
-    return await sequelize.transaction(async (t) => {
+    return await mongooseDatabase.transaction(async (t) => {
       const allResults = [];
 
       for (const payload of data) {

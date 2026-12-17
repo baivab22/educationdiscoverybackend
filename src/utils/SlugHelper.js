@@ -1,5 +1,5 @@
 import slug from "slug";
-import { Op } from "sequelize";
+import { Op } from "./mongoose-orm.js";
 
 export const generateUniqueSlug = (title) => {
   const baseSlug = slug(title);
@@ -11,7 +11,7 @@ export const generateUniqueSlug = (title) => {
  * Ensures a slug is unique within a model's table.
  * If the slug exists, it appends a counter or a random string.
  *
- * @param {Object} Model - The Sequelize model to check against
+ * @param {Object} Model - The Mongoose model to check against
  * @param {string} title - The base title to slugify
  * @param {number|string|null} currentId - The ID of the current record (to exclude it from the check)
  * @param {string|null} manualSlug - A manually provided slug (if any)

@@ -1,5 +1,5 @@
-async function loadApp(){
-    await import('./index.js');
+async function loadApp() {
+  await import("./src/index.js");
 }
 
 loadApp();

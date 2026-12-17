@@ -1,9 +1,9 @@
-import { Op, literal } from "sequelize";
+import { Op } from "../../utils/mongoose-orm.js";
 import slugify from "slug";
 import { getUniqueSlug } from "../../utils/SlugHelper.js";
 import moment from "moment";
 
-import { sequelize } from "../../config/database.config.js";
+import { mongooseDatabase } from "../../config/database.config.js";
 import Event from "../../models/events/Event.model.js";
 import Category from "../../models/category/Category.model.js";
 import UserModel from "../../models/users/User.model.js";
@@ -11,7 +11,7 @@ import College from "../../models/college/College.model.js";
 
 class EventService {
   async createOrUpdateEvent(payload) {
-    const transaction = await sequelize.transaction();
+    const transaction = await mongooseDatabase.transaction();
     try {
       const {
         id,
@@ -205,12 +205,9 @@ class EventService {
     const limit = parseInt(query.limit, 10) || 10;
     const offset = (page - 1) * limit;
 
-    const dateLiteral = literal(`
-      STR_TO_DATE(JSON_UNQUOTE(JSON_EXTRACT(event_host, '$.start_date')), '%Y-%m-%d') 
-      >= CURDATE()
-    `);
-
-    const whereCondition = { [Op.and]: [dateLiteral] };
+    const whereCondition = {
+      "event_host.start_date": { [Op.gte]: moment().format("YYYY-MM-DD") },
+    };
     if (query.college_id) {
       whereCondition.college_id = query.college_id;
     }
@@ -223,11 +220,7 @@ class EventService {
       where: whereCondition,
       limit,
       offset,
-      order: [
-        literal(
-          `STR_TO_DATE(JSON_UNQUOTE(JSON_EXTRACT(event_host, '$.start_date')), '%Y-%m-%d') ASC`,
-        ),
-      ],
+      order: [["event_host.start_date", "ASC"]],
       subQuery: false,
     });
 
@@ -251,14 +244,12 @@ class EventService {
     const startOfWeek = moment().startOf("week").format("YYYY-MM-DD");
     const endOfWeek = moment().endOf("week").format("YYYY-MM-DD");
 
-    const dateLiteral = literal(`
-      STR_TO_DATE(JSON_UNQUOTE(JSON_EXTRACT(event_host, '$.start_date')), '%Y-%m-%d') 
-      >= STR_TO_DATE('${startOfWeek}', '%Y-%m-%d')
-      AND STR_TO_DATE(JSON_UNQUOTE(JSON_EXTRACT(event_host, '$.start_date')), '%Y-%m-%d') 
-      <= STR_TO_DATE('${endOfWeek}', '%Y-%m-%d')
-    `);
-
-    const whereCondition = { [Op.and]: [dateLiteral] };
+    const whereCondition = {
+      "event_host.start_date": {
+        [Op.gte]: startOfWeek,
+        [Op.lte]: endOfWeek,
+      },
+    };
     if (query.college_id) {
       whereCondition.college_id = query.college_id;
     }
@@ -271,11 +262,7 @@ class EventService {
       where: whereCondition,
       limit,
       offset,
-      order: [
-        literal(
-          `STR_TO_DATE(JSON_UNQUOTE(JSON_EXTRACT(event_host, '$.start_date')), '%Y-%m-%d') ASC`,
-        ),
-      ],
+      order: [["event_host.start_date", "ASC"]],
       subQuery: false,
     });
 
@@ -305,14 +292,12 @@ class EventService {
       .endOf("month")
       .format("YYYY-MM-DD");
 
-    const dateLiteral = literal(`
-      STR_TO_DATE(JSON_UNQUOTE(JSON_EXTRACT(event_host, '$.start_date')), '%Y-%m-%d') 
-      >= STR_TO_DATE('${startOfNextMonth}', '%Y-%m-%d')
-      AND STR_TO_DATE(JSON_UNQUOTE(JSON_EXTRACT(event_host, '$.start_date')), '%Y-%m-%d') 
-      <= STR_TO_DATE('${endOfNextMonth}', '%Y-%m-%d')
-    `);
-
-    const whereCondition = { [Op.and]: [dateLiteral] };
+    const whereCondition = {
+      "event_host.start_date": {
+        [Op.gte]: startOfNextMonth,
+        [Op.lte]: endOfNextMonth,
+      },
+    };
     if (query.college_id) {
       whereCondition.college_id = query.college_id;
     }
@@ -325,11 +310,7 @@ class EventService {
       where: whereCondition,
       limit,
       offset,
-      order: [
-        literal(
-          `STR_TO_DATE(JSON_UNQUOTE(JSON_EXTRACT(event_host, '$.start_date')), '%Y-%m-%d') ASC`,
-        ),
-      ],
+      order: [["event_host.start_date", "ASC"]],
       subQuery: false,
     });
 
@@ -345,7 +326,7 @@ class EventService {
   }
 
   async updateEventOrder(events) {
-    const transaction = await sequelize.transaction();
+    const transaction = await mongooseDatabase.transaction();
     try {
       const eventIds = events.map((e) => e.id);
       const existingEvents = await Event.findAll({

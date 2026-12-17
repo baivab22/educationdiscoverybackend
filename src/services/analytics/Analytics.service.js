@@ -6,8 +6,7 @@ import { University } from "../../models/university/University.model.js";
 import Consultancy from "../../models/consultancy/Consultancy.model.js";
 import Blog from "../../models/blogs/Blog.model.js";
 import Material from "../../models/materials/Material.model.js";
-import { Sequelize, QueryTypes, Op } from "sequelize";
-import { sequelize } from "../../config/database.config.js";
+import { Op } from "../../utils/mongoose-orm.js";
 
 class AnalyticsService {
   async getAdminOverview(query = {}) {
@@ -26,23 +25,19 @@ class AnalyticsService {
       UserModel.count(),
       College.count({
         where: {
-          [Op.and]: [
-            Sequelize.literal(`NOT JSON_CONTAINS(institute_level, '"School"')`),
-          ],
+          institute_level: { [Op.notIn]: ["School"], [Op.ne]: null },
         },
       }),
       Event.count(),
       Referral.count(),
       UserModel.count({
-        where: Sequelize.literal(
-          `JSON_UNQUOTE(JSON_EXTRACT(roles, '$.agent')) = 'true'`,
-        ),
+        where: { "roles.agent": true },
       }),
       University.count(),
       Consultancy.count(),
       Blog.count(),
       College.count({
-        where: Sequelize.literal(`JSON_CONTAINS(institute_level, '"School"')`),
+        where: { institute_level: { [Op.contains]: "School" } },
       }),
       Material.count(),
     ]);
@@ -72,21 +67,18 @@ class AnalyticsService {
   }
 
   async getEnrollmentGrowth(query = {}) {
-    // Get available years (from earliest user joined to current year)
-    const yearsData = await sequelize.query(
-      `
-      SELECT DISTINCT YEAR(createdAt) as year
-      FROM mu_users
-      ORDER BY year DESC
-      `,
-      {
-        type: QueryTypes.SELECT,
-      },
-    );
-
+    const users = await UserModel.findAll({
+      attributes: ["createdAt", "roles"],
+    });
     const currentYear = new Date().getFullYear();
-    const availableYears =
-      yearsData.length > 0 ? yearsData.map((item) => item.year) : [currentYear];
+    const availableYears = [
+      ...new Set(
+        users
+          .map((user) => new Date(user.createdAt).getFullYear())
+          .filter(Number.isFinite),
+      ),
+    ].sort((a, b) => b - a);
+    if (availableYears.length === 0) availableYears.push(currentYear);
 
     // Get selected years from query, default to current year if not provided
     let selectedYears = query.years
@@ -107,30 +99,32 @@ class AnalyticsService {
     }
 
     // Get enrollment data for all selected years
-    const enrollmentDataByYear = await Promise.all(
-      selectedYears.map(async (year) => {
-        const data = await sequelize.query(
-          `
-          SELECT 
-            DATE_FORMAT(createdAt, '%b') as month_name,
-            MONTH(createdAt) as month_num,
-            SUM(CASE WHEN JSON_UNQUOTE(JSON_EXTRACT(roles, '$.student')) = 'true' THEN 1 ELSE 0 END) as student,
-            SUM(CASE WHEN JSON_UNQUOTE(JSON_EXTRACT(roles, '$.institution')) = 'true' THEN 1 ELSE 0 END) as institution,
-            SUM(CASE WHEN JSON_UNQUOTE(JSON_EXTRACT(roles, '$.agent')) = 'true' THEN 1 ELSE 0 END) as agent,
-            SUM(CASE WHEN JSON_UNQUOTE(JSON_EXTRACT(roles, '$.consultancy')) = 'true' THEN 1 ELSE 0 END) as consultancy
-          FROM mu_users
-          WHERE YEAR(createdAt) = :year
-          GROUP BY MONTH(createdAt), DATE_FORMAT(createdAt, '%b')
-          ORDER BY month_num ASC
-          `,
-          {
-            replacements: { year },
-            type: QueryTypes.SELECT,
-          },
-        );
-        return { year, data };
-      }),
-    );
+    const enrollmentDataByYear = selectedYears.map((year) => {
+      const monthCounts = new Map();
+      for (const user of users) {
+        const joined = new Date(user.createdAt);
+        if (joined.getFullYear() !== year) continue;
+        const monthNum = joined.getMonth() + 1;
+        const counts = monthCounts.get(monthNum) ?? {
+          student: 0,
+          institution: 0,
+          agent: 0,
+          consultancy: 0,
+        };
+        for (const role of Object.keys(counts)) {
+          if (user.roles?.[role] === true || user.roles?.[role] === "true")
+            counts[role] += 1;
+        }
+        monthCounts.set(monthNum, counts);
+      }
+      return {
+        year,
+        data: [...monthCounts].map(([month_num, counts]) => ({
+          month_num,
+          ...counts,
+        })),
+      };
+    });
 
     const monthMap = {
       1: "Jan",

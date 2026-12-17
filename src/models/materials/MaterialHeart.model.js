@@ -1,5 +1,5 @@
-import { DataTypes, Model } from "sequelize";
-import { sequelize } from "../../config/database.config.js";
+import { DataTypes, Model } from "../../utils/mongoose-orm.js";
+import { modelRegistry } from "../../utils/mongoose-orm.js";
 import Material from "./Material.model.js";
 import User from "../users/User.model.js";
 
@@ -31,7 +31,7 @@ MaterialHeart.init(
     },
   },
   {
-    sequelize,
+    modelRegistry,
     modelName: "material_hearts",
     freezeTableName: true,
     timestamps: true,

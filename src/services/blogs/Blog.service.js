@@ -1,4 +1,4 @@
-import { Op } from "sequelize";
+import { Op } from "../../utils/mongoose-orm.js";
 
 import Blog from "../../models/blogs/Blog.model.js";
 import Category from "../../models/category/Category.model.js";

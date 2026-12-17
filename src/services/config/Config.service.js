@@ -1,4 +1,4 @@
-import { Op } from "sequelize";
+import { Op } from "../../utils/mongoose-orm.js";
 import Config from "../../models/config/Config.model.js";
 
 class ConfigService {

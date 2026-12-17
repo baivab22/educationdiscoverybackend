@@ -1,6 +1,6 @@
-import { Op } from "sequelize";
+import { Op, MongoOrder } from "../../utils/mongoose-orm.js";
 
-import { sequelize } from "../../config/database.config.js";
+import { mongooseDatabase } from "../../config/database.config.js";
 import Scholarship from "../../models/scholarship/Scholarship.model.js";
 import Category from "../../models/category/Category.model.js";
 import UserModel from "../../models/users/User.model.js";
@@ -53,7 +53,7 @@ class ScholarshipService {
       sortBy && sortBy !== "createdAt"
         ? [[sortField, sortOrder.toUpperCase() === "ASC" ? "ASC" : "DESC"]]
         : [
-            [sequelize.literal("order_no_for_website IS NULL"), "ASC"],
+            [MongoOrder.nullsLast("order_no_for_website"), "ASC"],
             ["order_no_for_website", "ASC"],
             ["id", "DESC"],
           ];
@@ -229,7 +229,7 @@ class ScholarshipService {
   }
 
   async updateScholarshipOrder(scholarships) {
-    const transaction = await sequelize.transaction();
+    const transaction = await mongooseDatabase.transaction();
     try {
       const scholarshipIds = scholarships.map((s) => s.id);
       const existing = await Scholarship.findAll({

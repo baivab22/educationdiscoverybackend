@@ -1,6 +1,6 @@
-import { Model, DataTypes, Sequelize } from "sequelize";
+import { Model, DataTypes } from "../../utils/mongoose-orm.js";
 
-import { sequelize } from "../../config/database.config.js";
+import { modelRegistry } from "../../utils/mongoose-orm.js";
 
 class UserModel extends Model {}
 
@@ -134,11 +134,13 @@ UserModel.init(
     },
   },
   {
-    sequelize,
+    modelRegistry,
     modelName: "mu_users",
     freezeTableName: true,
     underscored: false,
     timestamps: true,
   },
 );
+
+export const UserMongoModel = UserModel._mongoose;
 export default UserModel;

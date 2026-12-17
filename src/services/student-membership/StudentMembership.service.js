@@ -7,7 +7,7 @@ import {
 } from "../../validators/student-membership/StudentMembership.validator.js";
 import { sendMembershipApprovedEmail, sendMembershipApplicationEmail } from "../../utils/MembershipMail.util.js";
 import crypto from "crypto";
-import { Op } from "sequelize";
+import { Op } from "../../utils/mongoose-orm.js";
 
 // Normalises the selected trainings list before persisting it as JSON text.
 // De-duplicates while preserving the order the member picked them in.

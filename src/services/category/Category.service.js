@@ -1,6 +1,6 @@
-import { Op } from "sequelize";
+import { Op } from "../../utils/mongoose-orm.js";
 
-import { sequelize } from "../../config/database.config.js";
+import { mongooseDatabase } from "../../config/database.config.js";
 import { generateUniqueSlug, getUniqueSlug } from "../../utils/SlugHelper.js";
 import Category from "../../models/category/Category.model.js";
 
@@ -80,7 +80,7 @@ class CategoryService {
       where: { parent_id: parentId },
       include: [
         {
-          model: sequelize.model("materials"),
+          model: mongooseDatabase.model("materials"),
           as: "materials",
           attributes: ["id"],
         },

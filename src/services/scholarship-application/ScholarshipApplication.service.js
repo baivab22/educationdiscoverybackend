@@ -2,7 +2,7 @@ import ScholarshipApplication from "../../models/scholarship-application/Scholar
 import Scholarship from "../../models/scholarship/Scholarship.model.js";
 import UserModel from "../../models/users/User.model.js";
 import Category from "../../models/category/Category.model.js";
-import { Op } from "sequelize";
+import { Op } from "../../utils/mongoose-orm.js";
 
 class ScholarshipApplicationService {
   async applyForScholarship(studentId, scholarshipId) {

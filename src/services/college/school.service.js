@@ -1,4 +1,4 @@
-import { Op, Sequelize } from "sequelize";
+import { Op, MongoOrder } from "../../utils/mongoose-orm.js";
 import College from "../../models/college/College.model.js";
 import CollegeAddress from "../../models/college/CollegeAddress.model.js";
 import CollegeContact from "../../models/college/CollegeContact.model.js";
@@ -19,7 +19,7 @@ import CollegeService from "./College.service.js";
 
 const collegeService = new CollegeService();
 
-import { sequelize } from "../../config/database.config.js";
+import { mongooseDatabase } from "../../config/database.config.js";
 
 const parseFilter = (val) => {
   if (!val) return [];
@@ -47,11 +47,7 @@ class SchoolService {
 
     const offset = (page - 1) * limit;
 
-    const whereCondition = {
-      [Op.and]: [
-        Sequelize.literal(`JSON_CONTAINS(institute_level, '"School"')`),
-      ],
-    };
+    const whereCondition = { institute_level: "School" };
 
     if (search) {
       whereCondition.name = { [Op.like]: `%${search}%` };
@@ -146,7 +142,7 @@ class SchoolService {
       offset,
       distinct: true,
       order: [
-        [Sequelize.literal("order_no_for_website IS NULL"), "ASC"],
+        [MongoOrder.nullsLast("order_no_for_website"), "ASC"],
         ["order_no_for_website", "ASC"],
         ["id", sort],
       ],
@@ -208,9 +204,7 @@ class SchoolService {
   async getSchoolBySlug(slug) {
     const school = await College.findOne({
       where: { slug,
-        [Op.and]: [
-          Sequelize.literal(`JSON_CONTAINS(institute_level, '"School"')`),
-        ],
+        institute_level: "School",
       },
       attributes: {
         exclude: ["author_id"],
@@ -324,16 +318,14 @@ class SchoolService {
   }
 
   async updateSchoolOrder(schools) {
-    const transaction = await sequelize.transaction();
+    const transaction = await mongooseDatabase.transaction();
     try {
       // Validate all school IDs exist and are actually schools
       const schoolIds = schools.map((s) => s.id);
       const existingSchools = await College.findAll({
         where: {
           id: { [Op.in]: schoolIds },
-          [Op.and]: [
-            Sequelize.literal(`JSON_CONTAINS(institute_level, '"School"')`),
-          ],
+          institute_level: "School",
         },
         transaction,
       });
@@ -372,9 +364,7 @@ class SchoolService {
           as: "colleges",
           required: true,
           where: {
-            [Op.and]: [
-              Sequelize.literal(`JSON_CONTAINS(institute_level, '"School"')`),
-            ],
+            institute_level: "School",
           },
           attributes: [],
           through: { attributes: [] },

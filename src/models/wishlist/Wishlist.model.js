@@ -1,10 +1,10 @@
-import { DataTypes } from "sequelize";
+import { DataTypes } from "../../utils/mongoose-orm.js";
 
-import { sequelize } from "../../config/database.config.js";
+import { modelRegistry } from "../../utils/mongoose-orm.js";
 import User from "../users/User.model.js";
 import College from "../college/College.model.js";
 
-const Wishlist = sequelize.define(
+const Wishlist = modelRegistry.define(
   "Wishlist",
   {
     id: {

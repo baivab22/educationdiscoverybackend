@@ -1,4 +1,4 @@
-import { Op } from "sequelize";
+import { Op } from "../../utils/mongoose-orm.js";
 import slugify from "slug";
 import { getUniqueSlug } from "../../utils/SlugHelper.js";
 

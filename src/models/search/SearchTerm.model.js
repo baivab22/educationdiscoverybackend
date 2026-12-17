@@ -1,5 +1,5 @@
-import { DataTypes, Model } from "sequelize";
-import { sequelize } from "../../config/database.config.js";
+import { DataTypes, Model } from "../../utils/mongoose-orm.js";
+import { modelRegistry } from "../../utils/mongoose-orm.js";
 
 class SearchTerm extends Model {}
 
@@ -23,7 +23,7 @@ SearchTerm.init(
     },
   },
   {
-    sequelize,
+    modelRegistry,
     modelName: "SearchTerm",
     tableName: "search_terms",
     timestamps: true,

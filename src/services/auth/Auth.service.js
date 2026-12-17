@@ -2,10 +2,11 @@ import bcrypt from "bcryptjs";
 import crypto from "crypto";
 
 import UserModel from "../../models/users/User.model.js";
+import { mongooseDatabase } from "../../config/database.config.js";
 
 class AuthService {
   async registerUser(payload) {
-    const transaction = await UserModel.sequelize.transaction();
+    const transaction = await mongooseDatabase.transaction();
     try {
       const {
         firstName,

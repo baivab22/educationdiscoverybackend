@@ -1,7 +1,7 @@
 import slugify from "slug";
-import { Op } from "sequelize";
+import { Op } from "../../utils/mongoose-orm.js";
 
-import { sequelize } from "../../config/database.config.js";
+import { mongooseDatabase } from "../../config/database.config.js";
 import { Exam } from "../../models/exams/Exam.model.js";
 import Level from "../../models/level/Level.model.js";
 import { University } from "../../models/university/University.model.js";
@@ -393,7 +393,7 @@ class ExamService {
       slug,
     } = payload;
 
-    const transaction = await sequelize.transaction();
+    const transaction = await mongooseDatabase.transaction();
     try {
       let examId = id;
 

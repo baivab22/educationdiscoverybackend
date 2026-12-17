@@ -1,46 +1,110 @@
-import { Op } from "sequelize";
+import mongoose from "mongoose";
+import slugify from "slug";
+import { VacancyMongoModel } from "../../models/vacancy/Vacancy.model.js";
+import { UserMongoModel } from "../../models/users/User.model.js";
 
-import VacancyModel from "../../models/vacancy/Vacancy.model.js";
-import UserModel from "../../models/users/User.model.js";
-import { generateUniqueSlug, getUniqueSlug } from "../../utils/SlugHelper.js";
+const getNextVacancyId = async () => {
+  const existing = await VacancyMongoModel.findOne()
+    .sort({ id: -1 })
+    .select({ id: 1 })
+    .lean();
+  const maxId = Number(existing?.id || 0);
+  const counters = mongoose.connection.collection("_migration_counters");
+
+  await counters.updateOne(
+    { _id: "vacancies" },
+    { $max: { sequence: maxId } },
+    { upsert: true },
+  );
+  const result = await counters.findOneAndUpdate(
+    { _id: "vacancies" },
+    { $inc: { sequence: 1 } },
+    { returnDocument: "after" },
+  );
+
+  return result?.sequence ?? result?.value?.sequence ?? maxId + 1;
+};
+
+const getUniqueVacancySlug = async (
+  title,
+  currentId = null,
+  manualSlug = null,
+) => {
+  const baseSlug = slugify(manualSlug || title) || "n-a";
+
+  for (let suffix = 0; ; suffix += 1) {
+    let candidate = baseSlug;
+    if (suffix > 0) {
+      candidate =
+        suffix < 100
+          ? `${baseSlug}-${suffix}`
+          : `${baseSlug}-${Math.random().toString(36).slice(2, 7)}`;
+    }
+    const filter = { slug: candidate };
+    if (currentId !== null) filter.id = { $ne: currentId };
+    if (!(await VacancyMongoModel.exists(filter))) return candidate;
+  }
+};
+
+const attachAuthors = async (vacancies) => {
+  const authorIds = [
+    ...new Set(
+      vacancies
+        .map((vacancy) => vacancy.author_id)
+        .filter((authorId) => authorId !== null && authorId !== undefined),
+    ),
+  ];
+  const authors = authorIds.length
+    ? await UserMongoModel.find({ id: { $in: authorIds } }).exec()
+    : [];
+  const authorsById = new Map(
+    authors.map((author) => [String(author.id), author.toJSON()]),
+  );
+
+  return vacancies.map((vacancy) => ({
+    ...vacancy.toJSON(),
+    vacancyAuthor: authorsById.get(String(vacancy.author_id)) ?? null,
+  }));
+};
 
 class VacancyService {
   async listVacancies(query = {}) {
-    const page = parseInt(query.page, 10) || 1;
-    const limit = parseInt(query.limit, 10) || 10;
-    const sort = (query.sort || "desc").toUpperCase();
-    const search = query.q || "";
+    const requestedPage = parseInt(query.page, 10);
+    const requestedLimit = parseInt(query.limit, 10);
+    const page = requestedPage > 0 ? requestedPage : 1;
+    const limit = requestedLimit > 0 ? requestedLimit : 10;
+    const sort = String(query.sort || "desc").toLowerCase() === "asc" ? 1 : -1;
+    const search = String(query.q || "");
     const status = query.status;
-
     const offset = (page - 1) * limit;
-
-    const whereCondition = {};
+    const filter = {};
 
     if (status && (status === "published" || status === "draft")) {
-      whereCondition.status = status;
+      filter.status = status;
     }
 
     if (search) {
-      whereCondition[Op.or] = [
-        { title: { [Op.like]: `%${search}%` } },
-        { associated_organization_name: { [Op.like]: `%${search}%` } },
+      const escapedSearch = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      filter.$or = [
+        { title: { $regex: escapedSearch, $options: "i" } },
+        {
+          associated_organization_name: {
+            $regex: escapedSearch,
+            $options: "i",
+          },
+        },
       ];
     }
 
-    const { count: totalCount, rows: items } =
-      await VacancyModel.findAndCountAll({
-        where: whereCondition,
-        distinct: true,
-        order: [["createdAt", sort]],
-        limit,
-        offset,
-        include: [
-          {
-            model: UserModel,
-            as: "vacancyAuthor",
-          },
-        ],
-      });
+    const [totalCount, vacancies] = await Promise.all([
+      VacancyMongoModel.countDocuments(filter).exec(),
+      VacancyMongoModel.find(filter)
+        .sort({ createdAt: sort })
+        .skip(offset)
+        .limit(limit)
+        .exec(),
+    ]);
+    const items = await attachAuthors(vacancies);
 
     return {
       items,
@@ -54,15 +118,7 @@ class VacancyService {
   }
 
   async getVacancyBySlug(slug) {
-    const vacancy = await VacancyModel.findOne({
-      where: { slug },
-      include: [
-        {
-          model: UserModel,
-          as: "vacancyAuthor",
-        },
-      ],
-    });
+    const vacancy = await VacancyMongoModel.findOne({ slug }).exec();
 
     if (!vacancy) {
       const error = new Error("Vacancy not found");
@@ -70,7 +126,7 @@ class VacancyService {
       throw error;
     }
 
-    return vacancy;
+    return (await attachAuthors([vacancy]))[0];
   }
 
   async createVacancy(data) {
@@ -86,9 +142,10 @@ class VacancyService {
       meta_description,
       status,
     } = data;
-    const finalSlug = await getUniqueSlug(VacancyModel, title, null, slug);
+    const finalSlug = await getUniqueVacancySlug(title, null, slug);
 
-    return VacancyModel.create({
+    return VacancyMongoModel.create({
+      id: await getNextVacancyId(),
       title,
       slug: finalSlug,
       author_id,
@@ -103,7 +160,7 @@ class VacancyService {
   }
 
   async updateVacancy(id, data) {
-    const vacancy = await VacancyModel.findByPk(id);
+    const vacancy = await VacancyMongoModel.findOne({ id }).exec();
     if (!vacancy) {
       const error = new Error("Vacancy not found");
       error.status = 404;
@@ -131,23 +188,21 @@ class VacancyService {
           : vacancy.meta_description,
     };
 
-    updateData.slug = await getUniqueSlug(
-      VacancyModel,
+    updateData.slug = await getUniqueVacancySlug(
       data.title || vacancy.title,
       id,
       data.slug,
     );
 
-    await vacancy.update(updateData);
+    vacancy.set(updateData);
+    await vacancy.save();
 
     return vacancy;
   }
 
   async deleteVacancy(id) {
-    const deletedRows = await VacancyModel.destroy({
-      where: { id },
-    });
-    if (deletedRows === 0) {
+    const result = await VacancyMongoModel.deleteOne({ id }).exec();
+    if (result.deletedCount === 0) {
       const error = new Error("Vacancy not found");
       error.status = 404;
       throw error;

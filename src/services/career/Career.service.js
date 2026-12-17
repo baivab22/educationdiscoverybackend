@@ -1,4 +1,4 @@
-import { Op } from "sequelize";
+import { Op } from "../../utils/mongoose-orm.js";
 
 import CareerModel from "../../models/career/Career.model.js";
 import CareerApplication from "../../models/career/CareerApplication.model.js";

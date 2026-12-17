@@ -1,5 +1,5 @@
-import { DataTypes, Model } from "sequelize";
-import { sequelize } from "../../config/database.config.js";
+import { DataTypes, Model } from "../../utils/mongoose-orm.js";
+import { modelRegistry } from "../../utils/mongoose-orm.js";
 import College from "./College.model.js";
 
 class CollegeMember extends Model {}
@@ -22,7 +22,7 @@ CollegeMember.init(
     description: { type: DataTypes.TEXT },
     image_url: { type: DataTypes.TEXT, allowNull: true },
   },
-  { sequelize, modelName: "college_member", timestamps: false }
+  { modelRegistry, modelName: "college_member", timestamps: false }
 );
 
 College.hasMany(CollegeMember, { foreignKey: "college_id", as: "members" });

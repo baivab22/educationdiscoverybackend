@@ -1,5 +1,5 @@
-import { Op } from "sequelize";
-import { sequelize } from "../../config/database.config.js";
+import { Op } from "../../utils/mongoose-orm.js";
+import { mongooseDatabase } from "../../config/database.config.js";
 import SearchTerm from "../../models/search/SearchTerm.model.js";
 import College from "../../models/college/College.model.js";
 import Faculty from "../../models/faculty/Faculty.model.js";

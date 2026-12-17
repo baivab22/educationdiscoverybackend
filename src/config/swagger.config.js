@@ -9,9 +9,9 @@ const options = {
   definition: {
     openapi: "3.0.0",
     info: {
-      title: "Mero Uni API",
+      title: "CollegeKhoj API",
       version: "1.0.0",
-      description: "API documentation for Mero Uni platform",
+      description: "API documentation for the CollegeKhoj platform",
       contact: {
         name: "API Support",
         email: "[EMAIL_ADDRESS]",
@@ -30,7 +30,7 @@ const options = {
         description: "Development server",
       },
       {
-        url: "https://api.merouni.com/api/v1",
+        url: "https://api.abhushangallery.com/api/v1",
         description: "Production server",
       },
     ],

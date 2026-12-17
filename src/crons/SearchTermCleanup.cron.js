@@ -1,5 +1,5 @@
 import cron from "node-cron";
-import { Op } from "sequelize";
+import { Op } from "../utils/mongoose-orm.js";
 import SearchTerm from "../models/search/SearchTerm.model.js";
 
 class SearchTermCleanupCron {

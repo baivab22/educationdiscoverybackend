@@ -18,6 +18,7 @@ const {
   NODE_ENV,
   REFRESH_TOKEN_EXPIRY = "14d",
   ACCESS_TOKEN_EXPIRY = "7d",
+  COOKIE_DOMAIN,
 } = process.env;
 
 const FORGOT_PASSWORD_EXPIRY = 15;
@@ -35,7 +36,7 @@ class AuthController {
     } catch (error) {
       const status =
         error.status ||
-        (error.name === "SequelizeUniqueConstraintError" ? 400 : 500);
+        (error.code === 11000 ? 400 : 500);
       console.error("Error:", error);
       return res.status(status).json({
         message:
@@ -131,13 +132,17 @@ class AuthController {
 
       res.setHeader("x-refresh-token", refreshToken);
       res.header("Access-Control-Expose-Headers", "x-refresh-token");
-      res.cookie("token", accessToken, {
+      const cookieOptions = {
         httpOnly: true,
         secure: NODE_ENV === "production",
         sameSite: NODE_ENV === "production" ? "none" : "lax",
-        domain: NODE_ENV === "production" ? ".merouni.com" : undefined,
         maxAge: 24 * 60 * 60 * 1000,
-      });
+      };
+      if (COOKIE_DOMAIN) {
+        cookieOptions.domain = COOKIE_DOMAIN;
+      }
+
+      res.cookie("token", accessToken, cookieOptions);
 
       return res
         .status(200)
@@ -229,9 +234,8 @@ class AuthController {
 
   static async logoutUser(req, res) {
     try {
-      // The login endpoint sets this cookie on the shared `.merouni.com` domain.
-      // A clear without the same domain only removes a host-only cookie and
-      // leaves the real session alive, so clear both variants.
+      // Clear both host-only and configured-domain cookie variants so logout
+      // works across deployment setups (separate domains now, shared subdomains later).
       const cookieOptions = {
         httpOnly: true,
         secure: NODE_ENV === "production",
@@ -239,8 +243,8 @@ class AuthController {
         path: "/",
       };
       res.clearCookie("token", cookieOptions);
-      if (NODE_ENV === "production") {
-        res.clearCookie("token", { ...cookieOptions, domain: ".merouni.com" });
+      if (COOKIE_DOMAIN) {
+        res.clearCookie("token", { ...cookieOptions, domain: COOKIE_DOMAIN });
       }
 
       res.setHeader("x-refresh-token", "");

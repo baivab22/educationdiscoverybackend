@@ -1,6 +1,6 @@
-import { Model, DataTypes } from "sequelize";
+import { Model, DataTypes } from "../../utils/mongoose-orm.js";
 
-import { sequelize } from "../../config/database.config.js";
+import { modelRegistry } from "../../utils/mongoose-orm.js";
 
 class VacancyModel extends Model {}
 
@@ -62,7 +62,7 @@ VacancyModel.init(
     },
   },
   {
-    sequelize,
+    modelRegistry,
     modelName: "vacancies",
     tableName: "vacancies",
     freezeTableName: true,
@@ -71,4 +71,5 @@ VacancyModel.init(
   },
 );
 
+export const VacancyMongoModel = VacancyModel._mongoose;
 export default VacancyModel;

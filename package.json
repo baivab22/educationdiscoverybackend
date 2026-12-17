@@ -1,20 +1,14 @@
 {
-  "name": "mero_uni_clone",
+  "name": "kuncollege",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "server.js",
   "type": "module",
   "scripts": {
-    "start": "nodemon src/index.js",
+    "dev": "nodemon server.js",
+    "start": "node server.js",
     "seed:admin": "node src/seeders/createAdmin.js",
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "db:migrate": "sequelize-cli db:migrate",
-    "db:migrate:undo": "sequelize-cli db:migrate:undo",
-    "db:migrate:undo:all": "sequelize-cli db:migrate:undo:all",
-    "db:migrate:status": "sequelize-cli db:migrate:status",
-    "db:migrate:create": "sequelize-cli migration:generate --name",
-    "db:seed": "sequelize-cli db:seed:all",
-    "db:seed:undo": "sequelize-cli db:seed:undo",
-    "db:seed:undo:all": "sequelize-cli db:seed:undo:all"
+    "db:import:local": "node src/scripts/import-mysql-json.js",
+    "test": "python3 src/scripts/check-mongo-migration.py"
   },
   "keywords": [],
   "author": "",
@@ -31,20 +25,17 @@
     "json2csv": "6.0.0-alpha.2",
     "jsonwebtoken": "^9.0.2",
     "moment": "^2.30.1",
-    "mysql2": "^3.15.3",
+    "mongoose": "^8.19.1",
+    "multer": "^2.5.0",
     "node-cron": "^4.2.1",
     "nodemailer": "^7.0.12",
     "nodemon": "^3.1.11",
     "pdfkit": "^0.15.2",
-    "sequelize": "^6.37.7",
     "slug": "^10.0.0",
     "swagger-jsdoc": "^6.2.8",
     "swagger-ui-express": "^5.0.1",
     "winston": "^3.18.3",
     "winston-daily-rotate-file": "^5.0.0",
     "yup": "^1.7.1"
-  },
-  "devDependencies": {
-    "sequelize-cli": "^6.6.3"
   }
 }

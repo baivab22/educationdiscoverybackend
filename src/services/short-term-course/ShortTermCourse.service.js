@@ -1,4 +1,4 @@
-import { Op } from "sequelize";
+import { Op } from "../../utils/mongoose-orm.js";
 import ShortTermCourse from "../../models/short-term-courses/ShortTermCourse.model.js";
 import { generateUniqueSlug } from "../../utils/SlugHelper.js";
 import StudentMembership from "../../models/student-membership/StudentMembership.model.js";

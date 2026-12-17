@@ -1,8 +1,8 @@
-import { DataTypes } from "sequelize";
+import { DataTypes } from "../../utils/mongoose-orm.js";
 
-import { sequelize } from "../../config/database.config.js";
+import { modelRegistry } from "../../utils/mongoose-orm.js";
 
-const Banner = sequelize.define(
+const Banner = modelRegistry.define(
   "Banner",
   {
     id: {

@@ -1,5 +1,4 @@
-import { Op, QueryTypes } from "sequelize";
-import { sequelize } from "../../config/database.config.js";
+import { Op } from "../../utils/mongoose-orm.js";
 import College from "../../models/college/College.model.js";
 import CollegeAddress from "../../models/college/CollegeAddress.model.js";
 import CollegeContact from "../../models/college/CollegeContact.model.js";
@@ -547,24 +546,27 @@ class ReferralService {
       ? parseFloat(referralPointConfig.value) || 10
       : 10;
 
-    // Use raw query to count referrals grouped by referring_agent_id
-    const agentStats = await sequelize.query(
-      `
-      SELECT 
-        r.referring_agent_id,
-        COUNT(r.id) as referral_count
-      FROM referral r
-      WHERE r.referring_agent_id IS NOT NULL 
-        AND r.application_type = 'referred'
-      GROUP BY r.referring_agent_id
-      ORDER BY referral_count DESC
-      LIMIT :limit
-      `,
-      {
-        replacements: { limit },
-        type: QueryTypes.SELECT,
-      }
-    );
+    const referralRows = await Referral.findAll({
+      where: {
+        referring_agent_id: { [Op.ne]: null },
+        application_type: "referred",
+      },
+      attributes: ["referring_agent_id"],
+    });
+    const countByAgent = new Map();
+    for (const referral of referralRows) {
+      countByAgent.set(
+        referral.referring_agent_id,
+        (countByAgent.get(referral.referring_agent_id) ?? 0) + 1,
+      );
+    }
+    const agentStats = [...countByAgent]
+      .map(([referring_agent_id, referral_count]) => ({
+        referring_agent_id,
+        referral_count,
+      }))
+      .sort((a, b) => b.referral_count - a.referral_count)
+      .slice(0, Number(limit));
 
     // Get agent IDs and fetch user details
     const agentIds = agentStats.map((stat) => stat.referring_agent_id);
@@ -578,7 +580,7 @@ class ReferralService {
 
     // Calculate scores and format response
     const topAgents = agentStats.map((stat) => {
-      const referralCount = parseInt(stat.referral_count || 0);
+      const referralCount = Number.parseInt(stat.referral_count || 0, 10);
       const totalScore = referralCount * referralPoint;
       const agent = agentMap.get(stat.referring_agent_id);
 

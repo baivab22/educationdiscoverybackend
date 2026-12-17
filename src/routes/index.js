@@ -10,6 +10,9 @@ router.use(activityTracker);
 import contactRoute from "./Contact.route.js";
 router.use("/contact-us", contactRoute);
 
+import mediaRoute from "./Media.route.js";
+router.use("/media", mediaRoute);
+
 import careerGuidanceRoute from "./CareerGuidance.route.js";
 router.use("/career-guidance", careerGuidanceRoute);
 

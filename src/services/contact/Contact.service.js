@@ -1,4 +1,4 @@
-import { Op } from "sequelize";
+import { Op } from "../../utils/mongoose-orm.js";
 import ContactUs from "../../models/contactUs/Contact.model.js";
 
 class ContactService {

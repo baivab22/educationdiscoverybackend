@@ -1,8 +1,8 @@
-import { Op, Sequelize } from "sequelize";
+import { Op, MongoOrder } from "../../utils/mongoose-orm.js";
 import Discipline from "../../models/discipline/Discipline.model.js";
 import Degree from "../../models/degree/Degree.model.js";
 import { generateUniqueSlug } from "../../utils/SlugHelper.js";
-import { sequelize } from "../../config/database.config.js";
+import { mongooseDatabase } from "../../config/database.config.js";
 
 class DisciplineService {
   async listDisciplines(query = {}) {
@@ -23,7 +23,7 @@ class DisciplineService {
         limit,
         offset,
         order: [
-          [Sequelize.literal("order_no_for_website IS NULL"), "ASC"],
+          [MongoOrder.nullsLast("order_no_for_website"), "ASC"],
           ["order_no_for_website", "ASC"],
           ["createdAt", "DESC"],
         ],
@@ -67,14 +67,7 @@ class DisciplineService {
     const degrees = await Degree.findAll({
       where: {
         [Op.and]: [
-          Sequelize.where(
-            Sequelize.fn(
-              "JSON_CONTAINS",
-              Sequelize.col("disciplines"),
-              JSON.stringify(Number(discipline.id)),
-            ),
-            true,
-          ),
+          { disciplines: Number(discipline.id) },
           { status: "published" },
         ],
       },
@@ -131,7 +124,7 @@ class DisciplineService {
   }
 
   async updateDisciplineOrder(disciplines) {
-    const transaction = await sequelize.transaction();
+    const transaction = await mongooseDatabase.transaction();
     try {
       const disciplineIds = disciplines.map((d) => d.id);
       const existing = await Discipline.findAll({

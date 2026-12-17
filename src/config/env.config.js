@@ -14,12 +14,9 @@ class EnvConfig {
     this.REFRESH_TOKEN_EXPIRY = process.env.REFRESH_TOKEN_EXPIRY;
     this.ACCESS_TOKEN_EXPIRY = process.env.ACCESS_TOKEN_EXPIRY;
 
-    // database config
-    this.DB_HOST = process.env.DB_HOST;
-    this.DB_USER = process.env.DB_USER;
-    this.DB_PASS = process.env.DB_PASS;
-    this.DB_NAME = process.env.DB_NAME;
-    this.DB_PORT = process.env.DB_PORT;
+    // MongoDB connection settings
+    this.MONGODB_URI = process.env.MONGODB_URI;
+    this.MONGODB_DB = process.env.MONGODB_DB;
 
     // ftp config
     this.FTP_HOST = process.env.FTP_HOST;
@@ -29,6 +26,15 @@ class EnvConfig {
 
     // production url
     this.PRODUCTION_URL = process.env.PRODUCTION_URL;
+    // Comma-separated allowed CORS origins (e.g. https://your-frontend.vercel.app,https://kuncollege.com)
+    this.CORS_ORIGINS = process.env.CORS_ORIGINS;
+    // Optional cookie domain for cross-subdomain auth (e.g. .kuncollege.com). Leave unset for separate domains.
+    this.COOKIE_DOMAIN = process.env.COOKIE_DOMAIN;
+    // Public API base URL (used by Swagger/docs and generated upload URLs)
+    this.API_BASE_URL = process.env.API_BASE_URL;
+    // Local upload storage. Defaults to <app root>/public/uploads.
+    this.UPLOAD_DIR = process.env.UPLOAD_DIR;
+    this.MAX_UPLOAD_SIZE_BYTES = process.env.MAX_UPLOAD_SIZE_BYTES;
 
     /** Hops of trusted reverse proxies for req.ip / client IP (e.g. 1). See index.js */
     this.TRUST_PROXY = process.env.TRUST_PROXY;
