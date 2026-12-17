@@ -78,29 +78,34 @@ const defaultAllowedOrigins = [
   "http://localhost:8888",
   "https://kuncollege.com",
   "https://www.kuncollege.com",
+  "https://education-discoveryfrontend.vercel.app",
 ];
 
 const envAllowedOrigins = (process.env.CORS_ORIGINS || "")
   .split(",")
-  .map((origin) => origin.trim())
+  .map((origin) => origin.trim().replace(/\/+$/, ""))
   .filter(Boolean);
 
-const allowedOrigins = [...new Set([...defaultAllowedOrigins, ...envAllowedOrigins])];
+const allowedOrigins = [
+  ...new Set([...defaultAllowedOrigins, ...envAllowedOrigins]),
+];
+
+const isAllowedVercelOrigin = (origin) =>
+  /^https:\/\/([a-z0-9-]+\.)*vercel\.app$/i.test(origin);
 
 const corsOptions = {
   credentials: true,
   origin(origin, callback) {
     // Allow non-browser/server-to-server requests with no Origin header.
-    if (!origin || allowedOrigins.includes(origin)) {
+    if (!origin) return callback(null, true);
+
+    const normalizedOrigin = origin.replace(/\/+$/, "");
+    if (allowedOrigins.includes(normalizedOrigin) || isAllowedVercelOrigin(normalizedOrigin)) {
       return callback(null, true);
     }
     return callback(new Error(`CORS origin not allowed: ${origin}`));
   },
-  allowedHeaders: [
-    "Content-Type",
-    "Authorization",
-    "x-refresh-token",
-  ],
+  allowedHeaders: ["Content-Type", "Authorization", "x-refresh-token"],
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
 };
 
