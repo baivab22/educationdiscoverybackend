@@ -52,6 +52,21 @@ export const materialCategoryQuerySchema = yup.object({
     ),
 });
 
+const resourceTypeSchema = yup.string().trim().oneOf([
+  "NOTES",
+  "SYLLABUS",
+  "QUESTION_PAPER",
+  "SOLUTION",
+  "TEXTBOOK",
+  "OTHER",
+  "notes",
+  "syllabus",
+  "question-papers",
+  "solutions",
+  "textbooks",
+  "other",
+]);
+
 export const createMaterialSchema = yup
   .object({
     title: yup.string().trim().min(3).required("Title is required"),
@@ -59,6 +74,9 @@ export const createMaterialSchema = yup
     file_url: yup.string().trim().url("File URL must be a valid URL").optional(),
     description: yup.string().trim().nullable().optional(),
     is_premium: yup.boolean().default(false).optional(),
+    slug: yup.string().trim().nullable().optional(),
+    period: yup.string().trim().nullable().optional(),
+    resource_type: resourceTypeSchema.optional(),
   })
   .required();
 
@@ -71,6 +89,9 @@ export const updateMaterialBodySchema = yup
     file_url: yup.string().trim().url("File URL must be a valid URL").optional(),
     description: yup.string().trim().nullable().optional(),
     is_premium: yup.boolean().optional(),
+    slug: yup.string().trim().nullable().optional(),
+    period: yup.string().trim().nullable().optional(),
+    resource_type: resourceTypeSchema.optional(),
   })
   .test("at-least-one", "At least one field must be provided for update", (value) => {
     // Only count keys that are actually present (not just undefined)

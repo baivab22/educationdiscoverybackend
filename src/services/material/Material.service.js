@@ -7,6 +7,17 @@ import MaterialCategoryOrder from "../../models/materials/MaterialCategoryOrder.
 
 import MaterialHeart from "../../models/materials/MaterialHeart.model.js";
 import StudentMembership from "../../models/student-membership/StudentMembership.model.js";
+import {
+  RESOURCE_TYPES,
+  categorySlug,
+  materialSlug,
+  normalizePeriod,
+  normalizeResourceType,
+  periodSlug,
+  resourceMeta,
+  resolveMaterialPeriod,
+  slugifyValue,
+} from "../../utils/materialTaxonomy.js";
 
 // Accepts the JSON booleans sent by the dashboard as well as form-style values
 // ("true"/"false"/"on"/1/0) so a checkbox can never accidentally mark a
@@ -83,19 +94,401 @@ class MaterialService {
     // them to become a member.
     const canAccessFile = !is_premium || Boolean(access.hasPremiumAccess);
 
+    const resourceType = normalizeResourceType(plain.resource_type, plain);
+    const resource = resourceMeta(resourceType);
+    const period = normalizePeriod(plain.period);
+
     return {
       title: plain.title,
       id: plain.id,
+      slug: materialSlug(plain),
       position: plain.position || 0,
       parent_id: plain.category_id,
       file_url: canAccessFile ? plain.file_url : null,
       createdAt: plain.createdAt,
+      updatedAt: plain.updatedAt,
       description: plain.description,
       hearts_count,
       is_hearted,
       is_premium,
       is_locked: is_premium && !canAccessFile,
+      // Fields that drive the level → course → period → resource navigation.
+      period,
+      period_slug: periodSlug(period),
+      resource_type: resourceType,
+      resource_slug: resource.slug,
+      resource_label: resource.label,
     };
+  }
+
+  // ---- Hierarchical browser -------------------------------------------------
+  // The public browser walks level → course → semester/year → resource type.
+  // Categories provide the first three steps; a material's `period` and
+  // `resource_type` provide the last two, with sensible fallbacks for rows
+  // created before those fields existed.
+
+  _emptyCounts() {
+    return { materials: 0, free: 0, premium: 0 };
+  }
+
+  _countMaterials(materials = []) {
+    return materials.reduce(
+      (counts, material) => {
+        counts.materials += 1;
+        counts[material.is_premium ? "premium" : "free"] += 1;
+        return counts;
+      },
+      this._emptyCounts(),
+    );
+  }
+
+  _groupMaterials(materials = []) {
+    const grouped = new Map();
+    materials.forEach((material) => {
+      const key = material.resource_type || normalizeResourceType(null, material);
+      if (!grouped.has(key)) grouped.set(key, []);
+      grouped.get(key).push(material);
+    });
+
+    return RESOURCE_TYPES.filter((type) => grouped.has(type.key)).map((type) => {
+      const items = grouped.get(type.key);
+      return {
+        type: "resource",
+        key: type.key,
+        slug: type.slug,
+        label: type.label,
+        count: items.length,
+        counts: this._countMaterials(items),
+        materials: items,
+      };
+    });
+  }
+
+  _mergeGroups(target = [], incoming = []) {
+    incoming.forEach((group) => {
+      const existing = target.find((item) => item.key === group.key);
+      if (!existing) {
+        target.push({ ...group, materials: [...group.materials] });
+        return;
+      }
+      existing.materials.push(...group.materials);
+      existing.count = existing.materials.length;
+      existing.counts = this._countMaterials(existing.materials);
+    });
+    return target;
+  }
+
+  _rollupCounts(node) {
+    const counts = this._emptyCounts();
+    let latest = node.updatedAt ? new Date(node.updatedAt) : null;
+
+    const addCounts = (value) => {
+      counts.materials += value.materials || 0;
+      counts.free += value.free || 0;
+      counts.premium += value.premium || 0;
+    };
+
+    (node.groups || []).forEach((group) => {
+      addCounts(group.counts);
+      group.materials.forEach((material) => {
+        const updated = material.updatedAt ? new Date(material.updatedAt) : null;
+        if (updated && (!latest || updated > latest)) latest = updated;
+      });
+    });
+
+    (node.children || []).forEach((child) => {
+      addCounts(this._rollupCounts(child));
+      if (child.latestUpdate) {
+        const updated = new Date(child.latestUpdate);
+        if (!latest || updated > latest) latest = updated;
+      }
+    });
+
+    node.counts = counts;
+    node.latestUpdate = latest && !Number.isNaN(latest.getTime())
+      ? latest.toISOString()
+      : null;
+    return counts;
+  }
+
+  _ensureChild(node, title, type) {
+    const label = String(title || "General");
+    const slug = slugifyValue(label, `${type}-${(node.children || []).length + 1}`) || "general";
+    let child = (node.children || []).find((item) => item.slug === slug);
+    if (child) return child;
+
+    child = {
+      id: `synthetic-${node.id}-${type}-${slug}`,
+      title: label,
+      slug,
+      description: "",
+      type,
+      depth: node.depth + 1,
+      synthetic: true,
+      children: [],
+      groups: [],
+      counts: this._emptyCounts(),
+      updatedAt: null,
+      latestUpdate: null,
+    };
+    node.children.push(child);
+    return child;
+  }
+
+  _attachMaterials(node, materials, depth) {
+    if (!materials.length) return;
+
+    if (depth >= 2) {
+      this._mergeGroups(node.groups, this._groupMaterials(materials));
+      return;
+    }
+
+    // Materials attached directly to a level/course still need a complete
+    // path. Group them under synthetic course/period nodes so no resource is
+    // ever stranded without a level → course → period URL.
+    const buckets = new Map();
+    materials.forEach((material) => {
+      const label = depth === 0
+        ? String(material.course || "General")
+        : resolveMaterialPeriod(material);
+      if (!buckets.has(label)) buckets.set(label, []);
+      buckets.get(label).push(material);
+    });
+
+    buckets.forEach((items, label) => {
+      let target = node;
+      if (depth === 0) target = this._ensureChild(node, label, "course");
+      const period = this._ensureChild(target, resolveMaterialPeriod(items[0]), "period");
+      this._mergeGroups(period.groups, this._groupMaterials(items));
+    });
+  }
+
+  async _loadBrowseSources(query = {}) {
+    const access = await this._resolveAccess({
+      userId: query.userId,
+      isStaff: query.isStaff,
+    });
+    const materialWhere = {};
+    applyMaterialPremiumFilter(materialWhere, query.is_premium);
+    const searchQuery = query.q || query.search;
+    if (searchQuery) materialWhere.title = { [Op.like]: `%${searchQuery}%` };
+
+    const materials = await Material.findAll({
+      where: materialWhere,
+      include: [
+        {
+          model: MaterialHeart,
+          as: "hearts",
+          attributes: ["id", "user_id"],
+          required: false,
+        },
+      ],
+      order: [["position", "ASC"], ["createdAt", "DESC"]],
+    });
+
+    const categories = await Category.findAll({ where: { type: "MATERIAL" } });
+    return { access, materials, categories };
+  }
+
+  async getBrowseTree(query = {}) {
+    const { access, materials, categories } = await this._loadBrowseSources(query);
+
+    const materialsByCategory = new Map();
+    materials.forEach((material) => {
+      const formatted = this._formatMaterial(material, access);
+      const key = String(material.category_id ?? "unlisted");
+      if (!materialsByCategory.has(key)) materialsByCategory.set(key, []);
+      materialsByCategory.get(key).push(formatted);
+    });
+
+    const categoryById = new Map(categories.map((cat) => [String(cat.id), cat]));
+    const childrenByParent = new Map();
+    categories.forEach((cat) => {
+      const parentKey =
+        cat.parent_id != null && categoryById.has(String(cat.parent_id))
+          ? String(cat.parent_id)
+          : "root";
+      if (!childrenByParent.has(parentKey)) childrenByParent.set(parentKey, []);
+      childrenByParent.get(parentKey).push(cat);
+    });
+
+    const sortNodes = (nodes) =>
+      nodes.sort(
+        (a, b) =>
+          (Number(a.order_no || a.position || 0) - Number(b.order_no || b.position || 0)) ||
+          String(a.title).localeCompare(String(b.title)),
+      );
+
+    const build = (category, depth) => {
+      const node = {
+        id: category.id,
+        title: category.title,
+        slug: categorySlug(category),
+        description: category.description || "",
+        type: depth === 0 ? "level" : depth === 1 ? "course" : "period",
+        depth,
+        synthetic: false,
+        children: [],
+        groups: [],
+        counts: this._emptyCounts(),
+        updatedAt: category.updatedAt || null,
+        latestUpdate: null,
+      };
+
+      node.children = sortNodes(childrenByParent.get(String(category.id)) || []).map(
+        (child) => build(child, depth + 1),
+      );
+      this._attachMaterials(node, materialsByCategory.get(String(category.id)) || [], depth);
+      node.counts = this._rollupCounts(node);
+      return node;
+    };
+
+    const tree = sortNodes(childrenByParent.get("root") || []).map((cat) => build(cat, 0));
+
+    // Materials with no category still get a browsable "Unlisted" level.
+    const unlisted = materialsByCategory.get("unlisted") || [];
+    if (unlisted.length) {
+      const level = {
+        id: "unlisted",
+        title: "Unlisted materials",
+        slug: "unlisted",
+        description: "Resources that have not been assigned to a course yet.",
+        type: "level",
+        depth: 0,
+        synthetic: true,
+        children: [],
+        groups: [],
+        counts: this._emptyCounts(),
+        updatedAt: null,
+        latestUpdate: null,
+      };
+      this._attachMaterials(level, unlisted, 0);
+      level.counts = this._rollupCounts(level);
+      tree.push(level);
+    }
+
+    // Slugs must be unique among siblings so a URL always resolves to one node.
+    const dedupeSlugs = (nodes) => {
+      const used = new Set();
+      nodes.forEach((node) => {
+        if (used.has(node.slug)) node.slug = `${node.slug}-${String(node.id)}`;
+        used.add(node.slug);
+        dedupeSlugs(node.children || []);
+      });
+    };
+    dedupeSlugs(tree);
+
+    return tree;
+  }
+
+  async resolveBrowseNode(segments, query = {}) {
+    const tree = await this.getBrowseTree(query);
+    const parts = (Array.isArray(segments) ? segments : String(segments || "").split("/"))
+      .map((part) => {
+        try {
+          return decodeURIComponent(String(part)).trim();
+        } catch {
+          return String(part).trim();
+        }
+      })
+      .filter(Boolean);
+
+    const root = {
+      type: "root",
+      path: "",
+      breadcrumb: [{ title: "Study materials", slug: "", type: "root" }],
+    };
+    if (!parts.length) {
+      return { ...root, kind: "root", children: tree, groups: [], materials: [], node: null, counts: this._emptyCounts() };
+    }
+
+    let candidates = tree;
+    let current = null;
+    const matched = [];
+    const breadcrumb = [root.breadcrumb[0]];
+
+    for (const part of parts) {
+      const next = candidates.find((item) => item.slug === part);
+      if (next) {
+        matched.push(next);
+        current = next;
+        candidates = next.children || [];
+        breadcrumb.push({
+          title: next.title,
+          slug: matched.map((item) => item.slug).join("/"),
+          type: next.type,
+        });
+        continue;
+      }
+
+      // The last segment can be a resource type under a period node.
+      if (current?.type === "period") {
+        const group = (current.groups || []).find((item) => item.slug === part);
+        if (group) {
+          const path = [...matched.map((item) => item.slug), group.slug].join("/");
+          return {
+            kind: "resource",
+            path,
+            breadcrumb: [
+              ...breadcrumb,
+              { title: group.label, slug: path, type: "resource" },
+            ],
+            node: { ...current, groups: [group] },
+            category: current,
+            group,
+            children: [],
+            groups: [group],
+            materials: group.materials,
+            counts: group.counts,
+          };
+        }
+      }
+
+      return null;
+    }
+
+    if (!current) return null;
+
+    return {
+      kind: current.type,
+      path: matched.map((item) => item.slug).join("/"),
+      breadcrumb,
+      node: current,
+      category: current,
+      children: current.children || [],
+      groups: current.groups || [],
+      materials: (current.groups || []).flatMap((group) => group.materials),
+      counts: current.counts,
+    };
+  }
+
+  async getBrowseSitemap() {
+    const tree = await this.getBrowseTree({});
+    const paths = [];
+
+    const visit = (node, parents) => {
+      const segments = [...parents, node.slug];
+      paths.push({
+        path: `/materials/${segments.join("/")}`,
+        type: node.type,
+        lastModified: node.latestUpdate || node.updatedAt || null,
+      });
+
+      (node.children || []).forEach((child) => visit(child, segments));
+
+      if (node.type === "period") {
+        (node.groups || []).forEach((group) => {
+          paths.push({
+            path: `/materials/${[...segments, group.slug].join("/")}`,
+            type: "resource",
+            lastModified: null,
+          });
+        });
+      }
+    };
+
+    tree.forEach((node) => visit(node, []));
+    return paths;
   }
 
   async listMaterialsNested(query = {}) {
@@ -300,7 +693,17 @@ class MaterialService {
   }
 
   async createMaterial(data) {
-    const { title, category_id, file_url, author, description, is_premium } = data;
+    const {
+      title,
+      category_id,
+      file_url,
+      author,
+      description,
+      is_premium,
+      slug,
+      period,
+      resource_type,
+    } = data;
     if (!author) throw Object.assign(new Error("Author is required"), { status: 400 });
 
     const material = await Material.create({
@@ -310,6 +713,9 @@ class MaterialService {
       author,
       description,
       is_premium: toBoolean(is_premium, false),
+      slug: slugifyValue(slug, `material-${title || Date.now()}`) || null,
+      period: normalizePeriod(period) === "General" ? null : normalizePeriod(period),
+      resource_type: normalizeResourceType(resource_type, { title, description }),
     });
     return this.getMaterial(material.id, { isStaff: true });
   }
@@ -319,11 +725,30 @@ class MaterialService {
     if (!material) throw Object.assign(new Error("Material not found"), { status: 404 });
 
     const updateData = {};
-    const allowedFields = ['title', 'description', 'file_url', 'category_id', 'is_premium'];
+    const allowedFields = [
+      'title',
+      'description',
+      'file_url',
+      'category_id',
+      'is_premium',
+      'slug',
+      'period',
+      'resource_type',
+    ];
 
-    allowedFields.forEach(field => {
-      if (data[field] !== undefined) {
-        updateData[field] = field === 'is_premium' ? toBoolean(data[field], false) : data[field];
+    allowedFields.forEach((field) => {
+      if (data[field] === undefined) return;
+      if (field === 'is_premium') {
+        updateData[field] = toBoolean(data[field], false);
+      } else if (field === 'slug') {
+        updateData[field] = slugifyValue(data[field]) || null;
+      } else if (field === 'period') {
+        const normalized = normalizePeriod(data[field]);
+        updateData[field] = normalized === 'General' ? null : normalized;
+      } else if (field === 'resource_type') {
+        updateData[field] = normalizeResourceType(data[field], { ...material.get({ plain: true }), ...data });
+      } else {
+        updateData[field] = data[field];
       }
     });
 

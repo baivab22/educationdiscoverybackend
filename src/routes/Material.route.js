@@ -48,6 +48,64 @@ route.get(
 
 /**
  * @swagger
+ * /materials/browse:
+ *   get:
+ *     summary: Get the level → course → period → resource browse tree (Public)
+ *     tags: [Materials]
+ *     responses:
+ *       200:
+ *         description: Hierarchical browse tree with slugs and counts
+ */
+route.get(
+  "/browse",
+  optionalAuthenticateUser,
+  requestValidator(materialCategoryQuerySchema, "query"),
+  MaterialController.browse
+);
+
+/**
+ * @swagger
+ * /materials/browse/{path}:
+ *   get:
+ *     summary: Resolve a slug path such as level/course/semester-1/notes
+ *     tags: [Materials]
+ *     parameters:
+ *       - in: path
+ *         name: path
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Breadcrumbs, children and materials for the section
+ *       404:
+ *         description: Section not found
+ */
+route.get(
+  "/browse/*",
+  optionalAuthenticateUser,
+  requestValidator(materialCategoryQuerySchema, "query"),
+  MaterialController.browseNode
+);
+
+/**
+ * @swagger
+ * /materials/sitemap:
+ *   get:
+ *     summary: Get all canonical material browser paths for the sitemap
+ *     tags: [Materials]
+ *     responses:
+ *       200:
+ *         description: List of paths, types and last-modified dates
+ */
+route.get(
+  "/sitemap",
+  optionalAuthenticateUser,
+  MaterialController.browseSitemap
+);
+
+/**
+ * @swagger
  * /material/list:
  *   get:
  *     summary: Get materials in a flat list (Admin/Search)

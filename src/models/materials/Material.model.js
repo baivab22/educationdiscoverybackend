@@ -54,12 +54,41 @@ Material.init(
       allowNull: false,
       defaultValue: false,
     },
+    // SEO-friendly URL for a material. Older rows without a slug fall back to a
+    // generated one derived from the title and id.
+    slug: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+    // Semester / year (or any custom academic period) assigned by an editor.
+    period: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+    // Notes, syllabus, question papers, etc. Legacy rows are inferred from the
+    // title by the taxonomy helper.
+    resource_type: {
+      type: DataTypes.ENUM(
+        "NOTES",
+        "SYLLABUS",
+        "QUESTION_PAPER",
+        "SOLUTION",
+        "TEXTBOOK",
+        "OTHER",
+      ),
+      allowNull: true,
+      defaultValue: "NOTES",
+    },
   },
   {
     modelRegistry,
     modelName: "materials",
     freezeTableName: true,
     timestamps: true,
+    indexes: [
+      { fields: ["slug"] },
+      { fields: ["category_id", "resource_type"] },
+    ],
   }
 );
 

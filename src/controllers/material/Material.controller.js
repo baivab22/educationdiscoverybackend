@@ -36,6 +36,54 @@ class MaterialController {
     }
   }
 
+  // SEO-friendly browser: level → course → semester/year → resource type.
+  static async browse(req, res) {
+    try {
+      const access = resolveViewer(req);
+      const tree = await materialService.getBrowseTree({ ...req.query, ...access });
+      return res.status(200).json({
+        message: "Material browse tree retrieved successfully",
+        data: tree,
+      });
+    } catch (error) {
+      console.error("Error getting material browse tree:", error);
+      return res.status(500).json({ message: "Server error", error: error.message });
+    }
+  }
+
+  static async browseNode(req, res) {
+    try {
+      const access = resolveViewer(req);
+      const node = await materialService.resolveBrowseNode(req.params.path, {
+        ...req.query,
+        ...access,
+      });
+      if (!node) {
+        return res.status(404).json({ message: "Material section not found" });
+      }
+      return res.status(200).json({
+        message: "Material section retrieved successfully",
+        data: node,
+      });
+    } catch (error) {
+      console.error("Error getting material section:", error);
+      return res.status(500).json({ message: "Server error", error: error.message });
+    }
+  }
+
+  static async browseSitemap(_req, res) {
+    try {
+      const paths = await materialService.getBrowseSitemap();
+      return res.status(200).json({
+        message: "Material sitemap paths retrieved successfully",
+        data: paths,
+      });
+    } catch (error) {
+      console.error("Error getting material sitemap paths:", error);
+      return res.status(500).json({ message: "Server error", error: error.message });
+    }
+  }
+
   static async listMaterialsFlat(req, res) {
     try {
       const access = resolveViewer(req);
