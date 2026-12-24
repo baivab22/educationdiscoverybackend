@@ -2,9 +2,9 @@ import cookieParser from "cookie-parser";
 import cors from "cors";
 import "dotenv/config";
 import express from "express";
-import fs from "node:fs";
-import path from "node:path";
+import { corsOptions } from "./config/cors.config.js";
 import envConfig from "./config/env.config.js";
+import { uploadDir } from "./config/upload.config.js";
 
 /**
  * import user defined components
@@ -44,18 +44,18 @@ if (trustProxy !== false) {
   app.set("trust proxy", trustProxy);
 }
 
+// Apply CORS first so every route (including /uploads and error responses from
+// body parsers) carries the required Access-Control-* headers.
+app.use(cors(corsOptions));
+
 const PORT = envConfig.PORT || 8888;
 const version = envConfig.VERSION;
 
 /**
  * Uploads are served from this same backend origin, e.g.
  * https://api.abhushangallery.com/uploads/<file>.
- * Override the directory with UPLOAD_DIR if cPanel deploys into a new build folder.
+ * Directory comes from UPLOAD_DIR when available, else <app root>/public/uploads.
  */
-const uploadDir = path.resolve(
-  envConfig.UPLOAD_DIR || path.join(process.cwd(), "public", "uploads"),
-);
-fs.mkdirSync(uploadDir, { recursive: true });
 app.use(
   "/uploads",
   express.static(uploadDir, {
@@ -71,45 +71,6 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 
-const defaultAllowedOrigins = [
-  "http://localhost:3000",
-  "http://localhost:3001",
-  "http://localhost:5000",
-  "http://localhost:8888",
-  "https://kuncollege.com",
-  "https://www.kuncollege.com",
-  "https://education-discoveryfrontend.vercel.app",
-];
-
-const envAllowedOrigins = (process.env.CORS_ORIGINS || "")
-  .split(",")
-  .map((origin) => origin.trim().replace(/\/+$/, ""))
-  .filter(Boolean);
-
-const allowedOrigins = [
-  ...new Set([...defaultAllowedOrigins, ...envAllowedOrigins]),
-];
-
-const isAllowedVercelOrigin = (origin) =>
-  /^https:\/\/([a-z0-9-]+\.)*vercel\.app$/i.test(origin);
-
-const corsOptions = {
-  credentials: true,
-  origin(origin, callback) {
-    // Allow non-browser/server-to-server requests with no Origin header.
-    if (!origin) return callback(null, true);
-
-    const normalizedOrigin = origin.replace(/\/+$/, "");
-    if (allowedOrigins.includes(normalizedOrigin) || isAllowedVercelOrigin(normalizedOrigin)) {
-      return callback(null, true);
-    }
-    return callback(new Error(`CORS origin not allowed: ${origin}`));
-  },
-  allowedHeaders: ["Content-Type", "Authorization", "x-refresh-token"],
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-};
-
-app.use(cors(corsOptions));
 app.use(express.urlencoded({ extended: true }));
 
 // Swagger setup

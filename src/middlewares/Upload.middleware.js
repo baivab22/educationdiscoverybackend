@@ -1,13 +1,11 @@
 import crypto from "node:crypto";
-import path from "node:path";
 
 import multer from "multer";
 
 import envConfig from "../config/env.config.js";
+import { uploadDir } from "../config/upload.config.js";
 
-export const uploadDir = path.resolve(
-  process.env.UPLOAD_DIR || path.join(process.cwd(), "public", "uploads"),
-);
+export { uploadDir };
 
 const allowedMimeTypes = new Set([
   "image/jpeg",
