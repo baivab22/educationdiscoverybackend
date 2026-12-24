@@ -35,7 +35,7 @@ Material.init(
     },
     category_id: {
       type: DataTypes.INTEGER,
-      allowNull: true,
+      allowNull: false,
       references: {
         model: "categories",
         key: "id",
@@ -60,24 +60,31 @@ Material.init(
       type: DataTypes.STRING,
       allowNull: true,
     },
-    // Semester / year (or any custom academic period) assigned by an editor.
+    // Required for new resources; nullable legacy documents browse under General.
     period: {
       type: DataTypes.STRING,
-      allowNull: true,
+      allowNull: false,
     },
     // Notes, syllabus, question papers, etc. Legacy rows are inferred from the
     // title by the taxonomy helper.
     resource_type: {
       type: DataTypes.ENUM(
-        "NOTES",
+        "CHAPTERS",
         "SYLLABUS",
+        "QUESTION_BANKS",
+        "QUESTIONS",
+        "TEXT_BOOK",
+        "PRACTICAL",
+        "VIVA",
+        // Legacy values kept so older rows remain valid until re-saved.
+        "NOTES",
         "QUESTION_PAPER",
         "SOLUTION",
         "TEXTBOOK",
         "OTHER",
       ),
       allowNull: true,
-      defaultValue: "NOTES",
+      defaultValue: "CHAPTERS",
     },
   },
   {

@@ -183,7 +183,7 @@ route.get(
  * @swagger
  * /materials/{id}/file:
  *   get:
- *     summary: Open/download a material (403 for locked premium materials)
+ *     summary: Open/download a material (public — redirects to the file)
  *     tags: [Materials]
  *     parameters:
  *       - in: path
@@ -194,8 +194,6 @@ route.get(
  *     responses:
  *       302:
  *         description: Redirect to the material file
- *       403:
- *         description: Verified membership required
  *       404:
  *         description: Material or file not found
  */
@@ -230,7 +228,8 @@ route.get(
  *             type: object
  *             required:
  *               - title
- *               - file_url
+ *               - category_id
+ *               - period
  *             properties:
  *               title:
  *                 type: string
@@ -240,6 +239,10 @@ route.get(
  *                 type: string
  *               category_id:
  *                 type: integer
+ *                 description: Subject category under a material level
+ *               period:
+ *                 type: string
+ *                 description: Semester or year for this resource
  *               is_premium:
  *                 type: boolean
  *                 description: When true the file is only downloadable by approved members

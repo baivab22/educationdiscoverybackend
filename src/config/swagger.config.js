@@ -9,9 +9,9 @@ const options = {
   definition: {
     openapi: "3.0.0",
     info: {
-      title: "CollegeKhoj API",
+      title: "CollegePaila API",
       version: "1.0.0",
-      description: "API documentation for the CollegeKhoj platform",
+      description: "API documentation for the CollegePaila platform",
       contact: {
         name: "API Support",
         email: "[EMAIL_ADDRESS]",

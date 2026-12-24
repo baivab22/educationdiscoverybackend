@@ -53,14 +53,27 @@ export const materialCategoryQuerySchema = yup.object({
 });
 
 const resourceTypeSchema = yup.string().trim().oneOf([
-  "NOTES",
+  "CHAPTERS",
   "SYLLABUS",
+  "QUESTION_BANKS",
+  "QUESTIONS",
+  "TEXT_BOOK",
+  "PRACTICAL",
+  "VIVA",
+  "chapters",
+  "syllabus",
+  "question-banks",
+  "questions",
+  "text-book",
+  "practical",
+  "viva",
+  // Legacy values accepted for older records.
+  "NOTES",
   "QUESTION_PAPER",
   "SOLUTION",
   "TEXTBOOK",
   "OTHER",
   "notes",
-  "syllabus",
   "question-papers",
   "solutions",
   "textbooks",
@@ -70,12 +83,16 @@ const resourceTypeSchema = yup.string().trim().oneOf([
 export const createMaterialSchema = yup
   .object({
     title: yup.string().trim().min(3).required("Title is required"),
-    category_id: yup.number().integer().positive().nullable().optional(),
+    category_id: yup.number().integer().positive().required("Subject is required"),
     file_url: yup.string().trim().url("File URL must be a valid URL").optional(),
     description: yup.string().trim().nullable().optional(),
     is_premium: yup.boolean().default(false).optional(),
     slug: yup.string().trim().nullable().optional(),
-    period: yup.string().trim().nullable().optional(),
+    period: yup
+      .string()
+      .trim()
+      .min(1, "Semester or year is required")
+      .required("Semester or year is required"),
     resource_type: resourceTypeSchema.optional(),
   })
   .required();
@@ -85,12 +102,12 @@ export const updateMaterialQuerySchema = idQuerySchema;
 export const updateMaterialBodySchema = yup
   .object({
     title: yup.string().trim().min(3).optional(),
-    category_id: yup.number().integer().positive().nullable().optional(),
+    category_id: yup.number().integer().positive().optional(),
     file_url: yup.string().trim().url("File URL must be a valid URL").optional(),
     description: yup.string().trim().nullable().optional(),
     is_premium: yup.boolean().optional(),
     slug: yup.string().trim().nullable().optional(),
-    period: yup.string().trim().nullable().optional(),
+    period: yup.string().trim().min(1, "Semester or year is required").optional(),
     resource_type: resourceTypeSchema.optional(),
   })
   .test("at-least-one", "At least one field must be provided for update", (value) => {

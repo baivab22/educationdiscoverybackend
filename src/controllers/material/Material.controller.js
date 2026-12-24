@@ -54,7 +54,13 @@ class MaterialController {
   static async browseNode(req, res) {
     try {
       const access = resolveViewer(req);
-      const node = await materialService.resolveBrowseNode(req.params.path, {
+      // Express wildcard params can surface as req.params.path, req.params[0], or req.params['*'].
+      const rawPath =
+        req.params?.path ??
+        req.params?.[0] ??
+        req.params?.["*"] ??
+        (typeof req.params === "string" ? req.params : "");
+      const node = await materialService.resolveBrowseNode(rawPath, {
         ...req.query,
         ...access,
       });
@@ -135,8 +141,8 @@ class MaterialController {
     }
   }
 
-  // Open/download entry point. Every click goes through here so the membership
-  // check happens on the server at request time, not just in the browser.
+  // Open/download entry point: resolves the file and redirects to it. Every
+  // material is public, so only a missing row/file returns a 404.
   static async openMaterial(req, res) {
     try {
       const access = resolveViewer(req);
@@ -179,8 +185,8 @@ class MaterialController {
     } catch (error) {
       console.error("Error creating material:", error);
       return res
-        .status(500)
-        .json({ message: "Server error", error: error.message });
+        .status(error.status || 500)
+        .json({ message: error.status ? error.message : "Server error", error: error.message });
     }
   }
 

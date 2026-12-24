@@ -7,6 +7,8 @@
     "dev": "nodemon server.js",
     "start": "node server.js",
     "seed:admin": "node src/seeders/createAdmin.js",
+    "seed:degrees": "node src/seeders/seedDegrees.js",
+    "seed:degrees:apply": "node src/seeders/seedDegrees.js --apply",
     "db:import:local": "node src/scripts/import-mysql-json.js",
     "test": "python3 src/scripts/check-mongo-migration.py"
   },

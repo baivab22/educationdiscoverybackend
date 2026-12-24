@@ -89,9 +89,9 @@ class BackupCron {
             console.log(`[BackupCron] Sending email to ${envConfig.MAIL_USER}...`);
             await sendMail(
                 envConfig.MAIL_USER,
-                "CollegeKhoj Automated Database Backup",
+                "CollegePaila Automated Database Backup",
                 `Please find the automated database backup attached.`,
-                `<h3>CollegeKhoj Automated Database Backup</h3>
+                `<h3>CollegePaila Automated Database Backup</h3>
                  <p>Generated on: ${new Date().toLocaleString()}</p>
                  <p>Interval: ${await this.getInterval()}</p>`,
                 [

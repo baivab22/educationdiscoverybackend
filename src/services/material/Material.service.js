@@ -89,10 +89,8 @@ class MaterialService {
     const is_hearted = access.userId ? (plain.hearts ? plain.hearts.some(h => h.user_id === access.userId) : !!plain.is_hearted) : false;
 
     const is_premium = Boolean(plain.is_premium);
-    // Premium files are only handed to approved members (or staff). Everyone else
-    // gets the metadata but no file URL, plus a lock flag so the UI can prompt
-    // them to become a member.
-    const canAccessFile = !is_premium || Boolean(access.hasPremiumAccess);
+    // Study materials are open to every visitor — membership no longer gates
+    // any file. `is_premium` is only kept in the payload for admin tooling.
 
     const resourceType = normalizeResourceType(plain.resource_type, plain);
     const resource = resourceMeta(resourceType);
@@ -104,14 +102,14 @@ class MaterialService {
       slug: materialSlug(plain),
       position: plain.position || 0,
       parent_id: plain.category_id,
-      file_url: canAccessFile ? plain.file_url : null,
+      file_url: plain.file_url || null,
       createdAt: plain.createdAt,
       updatedAt: plain.updatedAt,
       description: plain.description,
       hearts_count,
       is_hearted,
       is_premium,
-      is_locked: is_premium && !canAccessFile,
+      is_locked: false,
       // Fields that drive the level → course → period → resource navigation.
       period,
       period_slug: periodSlug(period),
@@ -657,10 +655,8 @@ class MaterialService {
     return this._formatMaterial(material, access);
   }
 
-  // Server-side gate used when a viewer actually tries to open/download a file.
-  // Hiding `file_url` from list responses only protects the UI; this method is
-  // the authoritative check and must be used by the endpoint that serves the
-  // file so anonymous/non-member requests are rejected even if a URL leaks.
+  // Server-side open endpoint: every material file is public, so this only
+  // resolves the row and reports a clear 404 when no file has been uploaded.
   async resolveFileAccess(id, options = {}) {
     const material = await Material.findByPk(id, {
       attributes: ["id", "title", "file_url", "is_premium"],
@@ -668,17 +664,6 @@ class MaterialService {
 
     if (!material) {
       throw Object.assign(new Error("Material not found"), { status: 404 });
-    }
-
-    const access = await this._resolveAccess(options);
-    const isPremium = Boolean(material.is_premium);
-    const canAccessFile = !isPremium || Boolean(access.hasPremiumAccess);
-
-    if (!canAccessFile) {
-      throw Object.assign(
-        new Error("This material is available to verified members only"),
-        { status: 403 }
-      );
     }
 
     if (!material.file_url) {
@@ -690,6 +675,24 @@ class MaterialService {
       title: material.title,
       file_url: material.file_url,
     };
+  }
+
+  async _assertMaterialSubjectCategory(categoryId) {
+    const subject = await Category.findByPk(categoryId);
+    if (!subject || subject.type !== "MATERIAL" || subject.parent_id == null) {
+      throw Object.assign(
+        new Error("Choose a subject under a material level"),
+        { status: 400 },
+      );
+    }
+
+    const level = await Category.findByPk(subject.parent_id);
+    if (!level || level.type !== "MATERIAL" || level.parent_id != null) {
+      throw Object.assign(
+        new Error("The subject must belong directly to a material level"),
+        { status: 400 },
+      );
+    }
   }
 
   async createMaterial(data) {
@@ -705,6 +708,7 @@ class MaterialService {
       resource_type,
     } = data;
     if (!author) throw Object.assign(new Error("Author is required"), { status: 400 });
+    await this._assertMaterialSubjectCategory(category_id);
 
     const material = await Material.create({
       title,
@@ -714,7 +718,7 @@ class MaterialService {
       description,
       is_premium: toBoolean(is_premium, false),
       slug: slugifyValue(slug, `material-${title || Date.now()}`) || null,
-      period: normalizePeriod(period) === "General" ? null : normalizePeriod(period),
+      period: normalizePeriod(period),
       resource_type: normalizeResourceType(resource_type, { title, description }),
     });
     return this.getMaterial(material.id, { isStaff: true });
@@ -723,6 +727,9 @@ class MaterialService {
   async updateMaterial(id, data) {
     const material = await Material.findByPk(id);
     if (!material) throw Object.assign(new Error("Material not found"), { status: 404 });
+    if (data.category_id !== undefined) {
+      await this._assertMaterialSubjectCategory(data.category_id);
+    }
 
     const updateData = {};
     const allowedFields = [
@@ -743,8 +750,7 @@ class MaterialService {
       } else if (field === 'slug') {
         updateData[field] = slugifyValue(data[field]) || null;
       } else if (field === 'period') {
-        const normalized = normalizePeriod(data[field]);
-        updateData[field] = normalized === 'General' ? null : normalized;
+        updateData[field] = normalizePeriod(data[field]);
       } else if (field === 'resource_type') {
         updateData[field] = normalizeResourceType(data[field], { ...material.get({ plain: true }), ...data });
       } else {

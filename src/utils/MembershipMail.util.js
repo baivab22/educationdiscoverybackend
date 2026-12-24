@@ -111,7 +111,7 @@ const buildEmailHtml = ({
   return `<div style="margin:0;padding:24px 0;background:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
     <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;">
       <div style="padding:28px 32px 8px;">
-        <p style="margin:0 0 4px;color:#12513E;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">CollegeKhoj Membership</p>
+        <p style="margin:0 0 4px;color:#12513E;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">CollegePaila Membership</p>
         <h1 style="margin:0 0 12px;color:#0f172a;font-size:24px;line-height:1.25;">${escapeHtml(heading)}</h1>
         <p style="margin:0;color:#475569;font-size:15px;line-height:1.65;">
           Hi ${escapeHtml(memberName)}, ${escapeHtml(intro)}
@@ -133,7 +133,7 @@ const buildEmailHtml = ({
       </div>
       <div style="padding:18px 32px;background:#f8fafc;border-top:1px solid #e2e8f0;">
         <p style="margin:0;color:#94a3b8;font-size:12px;line-height:1.6;">
-          You are receiving this because you applied for a CollegeKhoj membership
+          You are receiving this because you applied for a CollegePaila membership
           (${escapeHtml(referenceId)}).
         </p>
       </div>
@@ -285,9 +285,9 @@ export const sendMembershipApplicationEmail = (membership, meta = {}) =>
     invoiceStatus: "PENDING",
     heading: "Your application is in",
     intro:
-      "we have received your CollegeKhoj membership application and payment proof. Our team will verify the payment and activate your membership shortly. Your invoice is attached for your records.",
+      "we have received your CollegePaila membership application and payment proof. Our team will verify the payment and activate your membership shortly. Your invoice is attached for your records.",
     subject: (ctx) =>
-      `CollegeKhoj membership application received — ${ctx.referenceId}`,
+      `CollegePaila membership application received — ${ctx.referenceId}`,
     invoiceTone: "pending",
   });
 
@@ -298,6 +298,6 @@ export const sendMembershipApprovedEmail = (membership, meta = {}) =>
     heading: "Your payment is verified",
     intro:
       "we have received and verified your membership payment. Your membership is now active.",
-    subject: (ctx) => `Your CollegeKhoj membership is active — ${ctx.referenceId}`,
+    subject: (ctx) => `Your CollegePaila membership is active — ${ctx.referenceId}`,
     invoiceTone: "success",
   });

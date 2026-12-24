@@ -122,7 +122,7 @@ app.use(
   swaggerUi.serve,
   swaggerUi.setup(swaggerSpec, {
     customCss: ".swagger-ui .topbar { display: none }",
-    customSiteTitle: "CollegeKhoj API Documentation",
+    customSiteTitle: "CollegePaila API Documentation",
   }),
 );
 

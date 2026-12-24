@@ -138,7 +138,7 @@ const buildInvoiceContext = (membership = {}, meta = {}) => {
     isVerified,
     referenceId: membership.reference_id || `#${membership.id}`,
     applicationId: membership.id != null ? String(membership.id) : "-",
-    memberName: membership.student_name || membership.student?.firstName || "CollegeKhoj Member",
+    memberName: membership.student_name || membership.student?.firstName || "CollegePaila Member",
     memberEmail: membership.student_email || membership.student?.email || null,
     memberPhone: membership.student_phone_no || membership.student?.phoneNo || null,
     institution: membership.institution || null,
@@ -187,7 +187,7 @@ const renderInvoice = (doc, ctx) => {
   const headerY = 42;
 
   doc.font("Helvetica-Bold").fontSize(22).fillColor(BRAND_DARK);
-  doc.text("CollegeKhoj", left, headerY);
+  doc.text("CollegePaila", left, headerY);
 
   doc.font("Helvetica").fontSize(9).fillColor(MUTED);
   doc.text("kuncollege.com  |  Student Membership", left, headerY + 28);
@@ -425,8 +425,8 @@ const renderInvoice = (doc, ctx) => {
   doc.font("Helvetica").fontSize(9).fillColor(MUTED);
   doc.text(
     ctx.isVerified
-      ? "Thank you for joining CollegeKhoj. This invoice confirms your membership payment has been verified and your membership is active."
-      : "Thank you for joining CollegeKhoj. This invoice records the payment you submitted. Your membership will be activated once our team verifies the payment.",
+      ? "Thank you for joining CollegePaila. This invoice confirms your membership payment has been verified and your membership is active."
+      : "Thank you for joining CollegePaila. This invoice records the payment you submitted. Your membership will be activated once our team verifies the payment.",
     left,
     footerY + 12,
     { width: contentWidth }
@@ -455,8 +455,8 @@ export const buildMembershipInvoicePdf = (membership = {}, meta = {}) =>
         size: "A4",
         margin: PAGE_MARGIN,
         info: {
-          Title: `CollegeKhoj Membership Invoice ${ctx.invoiceNumber}`,
-          Author: "CollegeKhoj",
+          Title: `CollegePaila Membership Invoice ${ctx.invoiceNumber}`,
+          Author: "CollegePaila",
           Subject: "Student Membership Invoice",
         },
       });

@@ -1,16 +1,35 @@
 import slugify from "slug";
 
-// Shared vocabulary for the public material browser. Keeping this on the
-// backend means the tree, breadcrumbs, sitemap and API responses all agree on
-// the same slugs/labels.
+// Shared vocabulary for the public material browser. The categories students
+// actually browse; older resources are mapped onto these keys by
+// normalizeResourceType below so nothing disappears.
 export const RESOURCE_TYPES = Object.freeze([
-  { key: "NOTES", slug: "notes", label: "Notes" },
+  { key: "CHAPTERS", slug: "chapters", label: "Chapters" },
   { key: "SYLLABUS", slug: "syllabus", label: "Syllabus" },
-  { key: "QUESTION_PAPER", slug: "question-papers", label: "Question papers" },
-  { key: "SOLUTION", slug: "solutions", label: "Solutions" },
-  { key: "TEXTBOOK", slug: "textbooks", label: "Textbooks" },
-  { key: "OTHER", slug: "other", label: "Other resources" },
+  { key: "QUESTION_BANKS", slug: "question-banks", label: "Question Banks" },
+  { key: "QUESTIONS", slug: "questions", label: "Questions" },
+  { key: "TEXT_BOOK", slug: "text-book", label: "Text Book" },
+  { key: "PRACTICAL", slug: "practical", label: "Practical" },
+  { key: "VIVA", slug: "viva", label: "Viva" },
 ]);
+
+// Legacy values from the previous taxonomy. They are stored as-is on old rows
+// but always surface under one of the new categories above.
+const LEGACY_TYPES = Object.freeze({
+  NOTES: "CHAPTERS",
+  QUESTION_PAPER: "QUESTION_BANKS",
+  SOLUTION: "QUESTIONS",
+  TEXTBOOK: "TEXT_BOOK",
+  OTHER: "CHAPTERS",
+});
+
+const LEGACY_SLUGS = Object.freeze({
+  notes: "CHAPTERS",
+  "question-papers": "QUESTION_BANKS",
+  solutions: "QUESTIONS",
+  textbooks: "TEXT_BOOK",
+  other: "CHAPTERS",
+});
 
 const byKey = Object.fromEntries(RESOURCE_TYPES.map((item) => [item.key, item]));
 const bySlug = Object.fromEntries(RESOURCE_TYPES.map((item) => [item.slug, item]));
@@ -47,7 +66,7 @@ export const materialSlug = (material) => {
 
 export const resourceMeta = (value) => {
   const raw = String(value ?? "").trim().toLowerCase();
-  return byKey[raw] || bySlug[raw] || byKey.NOTES;
+  return byKey[raw] || bySlug[raw] || byKey.CHAPTERS;
 };
 
 // Normalizes stored values but also understands legacy rows that never had a
@@ -56,13 +75,21 @@ export const resourceMeta = (value) => {
 export const normalizeResourceType = (value, material = {}) => {
   const raw = String(value ?? "").trim().toLowerCase();
   if (byKey[raw] || bySlug[raw]) return resourceMeta(raw).key;
+  const legacy =
+    LEGACY_TYPES[String(value ?? "").trim().toUpperCase()] || LEGACY_SLUGS[raw];
+  if (legacy) return legacy;
 
   const text = `${material.title || ""} ${material.description || ""}`.toLowerCase();
   if (/\bsyllab/i.test(text)) return "SYLLABUS";
-  if (/question\s*paper|\bq\.?p\.?\b/i.test(text)) return "QUESTION_PAPER";
-  if (/\bsolution|\banswer/i.test(text)) return "SOLUTION";
-  if (/textbook|\bbook\b/i.test(text)) return "TEXTBOOK";
-  return "NOTES";
+  if (/question\s*bank/i.test(text)) return "QUESTION_BANKS";
+  if (/question\s*paper|\bq\.?p\.?\b|\bquestions?\b/i.test(text))
+    return "QUESTIONS";
+  if (/\bsolution|\banswer/i.test(text)) return "QUESTIONS";
+  if (/text\s*book|\bbook\b/i.test(text)) return "TEXT_BOOK";
+  if (/\bpractical|lab\s*work/i.test(text)) return "PRACTICAL";
+  if (/\bviva\b|oral\s*exam/i.test(text)) return "VIVA";
+  if (/\bchapter/i.test(text)) return "CHAPTERS";
+  return "CHAPTERS";
 };
 
 export const formatPeriodLabel = (value) => {
