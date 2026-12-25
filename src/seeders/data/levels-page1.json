@@ -1,0 +1,85 @@
+{
+  "items": [
+    {
+      "id": 23,
+      "title": "Undergraduate (Professional Degree)",
+      "slug": "undergraduate-professional-degree",
+      "author": 62,
+      "meta_description": null,
+      "createdAt": "2026-03-24T10:58:32.000Z",
+      "updatedAt": "2026-03-24T10:58:32.000Z"
+    },
+    {
+      "id": 21,
+      "title": "M.phil",
+      "slug": "mphil",
+      "author": 1,
+      "meta_description": null,
+      "createdAt": "2026-02-04T09:39:41.000Z",
+      "updatedAt": "2026-02-04T09:39:41.000Z"
+    },
+    {
+      "id": 20,
+      "title": "Diploma",
+      "slug": "diploma",
+      "author": 1,
+      "meta_description": null,
+      "createdAt": "2026-01-20T12:32:51.000Z",
+      "updatedAt": "2026-01-20T12:32:51.000Z"
+    },
+    {
+      "id": 11,
+      "title": "Pre-Diploma",
+      "slug": "pre-diploma",
+      "author": 1,
+      "meta_description": null,
+      "createdAt": "2025-02-19T06:54:50.000Z",
+      "updatedAt": "2025-04-24T08:57:05.000Z"
+    },
+    {
+      "id": 10,
+      "title": "Masters",
+      "slug": "masters",
+      "author": 1,
+      "meta_description": null,
+      "createdAt": "2025-02-17T11:12:16.000Z",
+      "updatedAt": "2025-02-17T11:12:16.000Z"
+    },
+    {
+      "id": 9,
+      "title": "Bachelors",
+      "slug": "bachelors",
+      "author": 1,
+      "meta_description": null,
+      "createdAt": "2025-02-17T11:12:02.000Z",
+      "updatedAt": "2025-04-24T08:57:22.000Z"
+    },
+    {
+      "id": 8,
+      "title": "Doctorate",
+      "slug": "doctorate",
+      "author": 1,
+      "meta_description": null,
+      "createdAt": "2025-02-15T09:08:25.000Z",
+      "updatedAt": "2025-03-27T05:01:27.000Z"
+    },
+    {
+      "id": 5,
+      "title": "High School (+2)",
+      "slug": "high-school-2",
+      "author": 1,
+      "meta_description": null,
+      "createdAt": "2025-02-15T09:08:05.000Z",
+      "updatedAt": "2025-02-19T17:04:13.000Z"
+    },
+    {
+      "id": 2,
+      "title": "Short-Term Training",
+      "slug": "short-term-training",
+      "author": 1,
+      "meta_description": null,
+      "createdAt": "2025-02-01T08:03:54.000Z",
+      "updatedAt": "2025-04-24T08:58:07.000Z"
+    }
+  ]
+}
