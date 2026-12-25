@@ -1,0 +1,1167 @@
+[
+  {
+    "id": 1,
+    "name": "United Academy",
+    "slug": "united-academy",
+    "institute_type": "Private",
+    "institute_level": [
+      "School"
+    ],
+    "website_url": "https://academy.united.edu.np/",
+    "featured_img": "",
+    "college_logo": "",
+    "college_broucher": "",
+    "author_id": null,
+    "google_map_url": "<iframe src=\"https://www.google.com/maps?q=United+Academy%2C+Kumaripati%2C+Lalitpur%2C+Nepal&output=embed\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+    "map_type": "embed_map_url",
+    "description": "United Academy, Kumaripati offers NEB +2 Science, Management, Humanities and Law. See streams, Science eligibility and how admission works.",
+    "content": "<p>United Academy is a private, co-educational +2 school in Kumaripati, Lalitpur, established in 1997. It runs four NEB streams: Science, Management, Humanities and Law.</p><h2>Quick facts</h2><table><tbody><tr><th>Type</th><td>Private</td></tr><tr><th>Location</th><td>Kumaripati, Lalitpur</td></tr><tr><th>Programs</th><td>Science, Management, Humanities, Law</td></tr></tbody></table><h2>Admission and eligibility</h2><p>Admission includes an entrance examination and an ability test that helps with stream selection. For Science, the listed requirement is a minimum GPA of 3.0, Optional Mathematics and at least a C grade in all subjects.</p><h2>Choosing your subject group</h2><p>Science applicants choose between physical and biology groups. Management includes business studies, computer science and hotel management options. Ask which groups are open in your preferred shift.</p><h2>After +2</h2><p>Bachelor’s programs are run by the sister institution, United College, so confirm programs and fees with the college directly.</p><p>Fees, seats and dates change each intake, so confirm them with the institution. <a href=\"/schools\">Compare other schools on CollegePaila</a>.</p>",
+    "faqs": [
+      {
+        "question": "Which +2 streams does United Academy offer?",
+        "answer": "Science, Management, Humanities and Law under NEB."
+      },
+      {
+        "question": "What GPA is needed for Science?",
+        "answer": "The listed minimum is GPA 3.0 with Optional Mathematics and at least C in all subjects. Confirm it in the current notice."
+      },
+      {
+        "question": "Where is United Academy?",
+        "answer": "Kumaripati, Lalitpur."
+      }
+    ],
+    "order_no_for_website": 1,
+    "status": "published",
+    "is_referable": false,
+    "is_verified": false,
+    "metaDescription": "United Academy, Kumaripati offers NEB +2 Science, Management, Humanities and Law. See streams, Science eligibility and how admission works.",
+    "fee_structure": null,
+    "placement": null,
+    "scholarship": null,
+    "address": {
+      "country": "Nepal",
+      "district": "Lalitpur",
+      "city": "Lalitpur",
+      "street": "Kumaripati",
+      "postal_code": "44600"
+    },
+    "collegeGallery": [
+      {
+        "file_type": "video",
+        "file_url": "https://www.youtube.com/embed/tNw4yeyusvM"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Geeta Mata Secondary School",
+    "slug": "geeta-mata-secondary-school",
+    "institute_type": "Public",
+    "institute_level": [
+      "School"
+    ],
+    "website_url": "",
+    "featured_img": "",
+    "college_logo": "",
+    "college_broucher": "",
+    "author_id": null,
+    "google_map_url": "<iframe src=\"https://www.google.com/maps?q=Geeta+Mata+Secondary+School%2C+Bijeshwori%2C+Dallu%2C+Kathmandu%2C+Nepal&output=embed\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+    "map_type": "embed_map_url",
+    "description": "Guide to Geeta Mata Secondary School in Bijeshwori, Kathmandu: community school with NEB +2 streams, admission checklist and questions to ask.",
+    "content": "<p>Geeta Mata Secondary School is a public (community) school in Bijeshwori, Dallu, Kathmandu, offering school-level classes and NEB +2 programs.</p><h2>Quick facts</h2><table><tbody><tr><th>Type</th><td>Public</td></tr><tr><th>Location</th><td>Bijeshwori, Dallu, Kathmandu</td></tr><tr><th>Programs</th><td>Science, Management, Humanities, Education</td></tr></tbody></table><h2>Who should consider it</h2><p>It is worth a look for families near Swayambhu and Dallu who want a community-school option with a choice of four +2 streams.</p><h2>Before you apply</h2><p>Ask the school office which streams have seats this year, the class shift, total yearly cost including practicals, and any reserved or need-based scholarship seats.</p><p>Fees, seats and dates change each intake, so confirm them with the institution. <a href=\"/schools\">Compare other schools on CollegePaila</a>.</p>",
+    "faqs": [
+      {
+        "question": "Is Geeta Mata a public school?",
+        "answer": "Yes, it is a community school."
+      },
+      {
+        "question": "Which streams are listed?",
+        "answer": "Science, Management, Humanities and Education."
+      }
+    ],
+    "order_no_for_website": 2,
+    "status": "draft",
+    "is_referable": false,
+    "is_verified": false,
+    "metaDescription": "Guide to Geeta Mata Secondary School in Bijeshwori, Kathmandu: community school with NEB +2 streams, admission checklist and questions to ask.",
+    "fee_structure": null,
+    "placement": null,
+    "scholarship": null,
+    "address": {
+      "country": "Nepal",
+      "district": "Kathmandu",
+      "city": "Kathmandu",
+      "street": "Bijeshwori, Dallu",
+      "postal_code": "44600"
+    },
+    "collegeGallery": []
+  },
+  {
+    "id": 3,
+    "name": "Viswa Niketan Secondary School",
+    "slug": "viswa-niketan-secondary-school",
+    "institute_type": "Public",
+    "institute_level": [
+      "School"
+    ],
+    "website_url": "http://viswaniketan.edu.np/",
+    "featured_img": "",
+    "college_logo": "",
+    "college_broucher": "",
+    "author_id": null,
+    "google_map_url": "<iframe src=\"https://www.google.com/maps?q=Viswa+Niketan+Secondary+School%2C+Tripureshwor%2C+Kathmandu%2C+Nepal&output=embed\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+    "map_type": "embed_map_url",
+    "description": "Viswa Niketan Secondary School in Tripureshwor is a public school with five NEB +2 streams. Check streams, documents and admission questions.",
+    "content": "<p>Viswa Niketan Secondary School is a public school in central Kathmandu at Tripureshwor. Its listed +2 choices span Science, Management, Humanities, Education and Law.</p><h2>Quick facts</h2><table><tbody><tr><th>Type</th><td>Public</td></tr><tr><th>Location</th><td>Tripureshwor, Kathmandu</td></tr><tr><th>Programs</th><td>Science, Management, Humanities, Education, Law</td></tr></tbody></table><h2>Why students shortlist it</h2><p>A central location and a wide stream choice make it practical for commuters. It is a different institution from V.S. Niketan in Minbhawan.</p><h2>Documents to carry</h2><p>Bring your SEE grade sheet, character certificate and passport-size photographs, and ask whether a transfer certificate is also required.</p><p>Fees, seats and dates change each intake, so confirm them with the institution. <a href=\"/schools\">Compare other schools on CollegePaila</a>.</p>",
+    "faqs": [
+      {
+        "question": "Is it the same as V.S. Niketan?",
+        "answer": "No. This is the public school at Tripureshwor; V.S. Niketan is a private institution at Minbhawan."
+      },
+      {
+        "question": "Does it offer +2 Law?",
+        "answer": "Law is among its listed streams. Confirm seats for the current intake."
+      }
+    ],
+    "order_no_for_website": 3,
+    "status": "draft",
+    "is_referable": false,
+    "is_verified": false,
+    "metaDescription": "Viswa Niketan Secondary School in Tripureshwor is a public school with five NEB +2 streams. Check streams, documents and admission questions.",
+    "fee_structure": null,
+    "placement": null,
+    "scholarship": null,
+    "address": {
+      "country": "Nepal",
+      "district": "Kathmandu",
+      "city": "Kathmandu",
+      "street": "Tripureshwor",
+      "postal_code": "44600"
+    },
+    "collegeGallery": []
+  },
+  {
+    "id": 4,
+    "name": "Laboratory Secondary School",
+    "slug": "laboratory-secondary-school",
+    "institute_type": "Public",
+    "institute_level": [
+      "School"
+    ],
+    "website_url": "https://laboratoryschool.edu.np/home/",
+    "featured_img": "",
+    "college_logo": "",
+    "college_broucher": "",
+    "author_id": null,
+    "google_map_url": "<iframe src=\"https://www.google.com/maps?q=Laboratory+Secondary+School%2C+Kirtipur+Road%2C+Kirtipur%2C+Nepal&output=embed\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+    "map_type": "embed_map_url",
+    "description": "Laboratory Secondary School, Kirtipur teaches school classes and NEB +2 Science, Management and Humanities. See what to check before applying.",
+    "content": "<p>Laboratory Secondary School, widely called Lab School, is in Kirtipur, Kathmandu. It teaches school-level classes and NEB +2 in Science, Management and Humanities.</p><h2>Quick facts</h2><table><tbody><tr><th>Type</th><td>Public</td></tr><tr><th>Location</th><td>Kirtipur Road, Kirtipur, Kathmandu</td></tr><tr><th>Programs</th><td>Science, Management, Humanities</td></tr></tbody></table><h2>School and +2 on one path</h2><p>Students can continue from basic and secondary classes into Grade 11. Applicants from other schools should ask how many seats remain after internal students.</p><h2>Plan your commute</h2><p>If you live outside Kirtipur, check transport routes and class timing before paying the admission fee.</p><p>Fees, seats and dates change each intake, so confirm them with the institution. <a href=\"/schools\">Compare other schools on CollegePaila</a>.</p>",
+    "faqs": [
+      {
+        "question": "Which +2 streams are offered?",
+        "answer": "Science, Management and Humanities."
+      },
+      {
+        "question": "When does Grade 11 admission open?",
+        "answer": "Usually after SEE results. Check the school notice for exact dates."
+      }
+    ],
+    "order_no_for_website": 4,
+    "status": "draft",
+    "is_referable": false,
+    "is_verified": false,
+    "metaDescription": "Laboratory Secondary School, Kirtipur teaches school classes and NEB +2 Science, Management and Humanities. See what to check before applying.",
+    "fee_structure": null,
+    "placement": null,
+    "scholarship": null,
+    "address": {
+      "country": "Nepal",
+      "district": "Kathmandu",
+      "city": "Kirtipur",
+      "street": "Kirtipur Road",
+      "postal_code": "44600"
+    },
+    "collegeGallery": []
+  },
+  {
+    "id": 5,
+    "name": "Little Angels’ College (A Level)",
+    "slug": "little-angels-college-a-level",
+    "institute_type": "Private",
+    "institute_level": [
+      "School"
+    ],
+    "website_url": "https://lac.edu.np/",
+    "featured_img": "",
+    "college_logo": "",
+    "college_broucher": "",
+    "author_id": null,
+    "google_map_url": "<iframe src=\"https://www.google.com/maps?q=Little+Angels%E2%80%99+College+%28A+Level%29%2C+Hattiban%2C+Lalitpur%2C+Nepal&output=embed\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+    "map_type": "embed_map_url",
+    "description": "Cambridge A Level at Little Angels’ College, Hattiban: Science and Non-Science pathways, computer-based entrance, interview and June session.",
+    "content": "<p>Little Angels’ College in Hattiban, Lalitpur has offered Cambridge International A Level since 2009, with Science and Non-Science pathways.</p><h2>Quick facts</h2><table><tbody><tr><th>Type</th><td>Private</td></tr><tr><th>Location</th><td>Hattiban, Lalitpur</td></tr><tr><th>Programs</th><td>Cambridge A Level Science, Cambridge A Level Non-Science</td></tr></tbody></table><h2>How admission works</h2><p>Applicants take a computer-based entrance examination followed by a personal interview. The academic session begins in June.</p><h2>Picking subjects</h2><p>A Level lets you combine subjects, so start from the degree you want. For bachelor’s study in Nepal, plan on at least three full A Level subjects and confirm the rule with your target university.</p><h2>Facilities</h2><p>Science students have separate physics, chemistry and biology laboratories. Ask about current boarding and transport availability and charges.</p><p>Fees, seats and dates change each intake, so confirm them with the institution. <a href=\"/schools\">Compare other schools on CollegePaila</a>.</p>",
+    "faqs": [
+      {
+        "question": "Is this NEB +2?",
+        "answer": "No. It is the Cambridge A Level route."
+      },
+      {
+        "question": "Is there an entrance test?",
+        "answer": "Yes, a computer-based test and an interview."
+      },
+      {
+        "question": "When do classes start?",
+        "answer": "The session begins in June each year."
+      }
+    ],
+    "order_no_for_website": 5,
+    "status": "published",
+    "is_referable": false,
+    "is_verified": false,
+    "metaDescription": "Cambridge A Level at Little Angels’ College, Hattiban: Science and Non-Science pathways, computer-based entrance, interview and June session.",
+    "fee_structure": null,
+    "placement": null,
+    "scholarship": null,
+    "address": {
+      "country": "Nepal",
+      "district": "Lalitpur",
+      "city": "Lalitpur",
+      "street": "Hattiban",
+      "postal_code": "44600"
+    },
+    "collegeGallery": [
+      {
+        "file_type": "video",
+        "file_url": "https://www.youtube.com/embed/xHI8w35QvcM"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Kanjirowa National Secondary School",
+    "slug": "kanjirowa-national-secondary-school",
+    "institute_type": "Private",
+    "institute_level": [
+      "School"
+    ],
+    "website_url": "https://kanjisl.edu.np/",
+    "featured_img": "",
+    "college_logo": "",
+    "college_broucher": "",
+    "author_id": null,
+    "google_map_url": "<iframe src=\"https://www.google.com/maps?q=Kanjirowa+National+Secondary+School%2C+Koteshwor-32%2C+Kathmandu%2C+Nepal&output=embed\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+    "map_type": "embed_map_url",
+    "description": "Kanjirowa National Secondary School in Koteshwor offers school classes and NEB +2 Science and Management. Admission checklist included.",
+    "content": "<p>Kanjirowa National Secondary School is a private school in Koteshwor-32, Kathmandu, with school-level classes and NEB +2 in Science and Management.</p><h2>Quick facts</h2><table><tbody><tr><th>Type</th><td>Private</td></tr><tr><th>Location</th><td>Koteshwor-32, Kathmandu</td></tr><tr><th>Programs</th><td>Science, Management</td></tr></tbody></table><h2>Is it a fit?</h2><p>Consider it if you live in the Koteshwor or Balkumari area and want Science or Management close to home.</p><h2>Questions for the admission desk</h2><p>Ask for the written fee sheet, the minimum SEE grades for each stream, scholarship renewal rules and the weekly test schedule.</p><p>Fees, seats and dates change each intake, so confirm them with the institution. <a href=\"/schools\">Compare other schools on CollegePaila</a>.</p>",
+    "faqs": [
+      {
+        "question": "Which +2 streams are available?",
+        "answer": "Science and Management."
+      },
+      {
+        "question": "Where is the school?",
+        "answer": "Koteshwor-32, Kathmandu."
+      }
+    ],
+    "order_no_for_website": 6,
+    "status": "draft",
+    "is_referable": false,
+    "is_verified": false,
+    "metaDescription": "Kanjirowa National Secondary School in Koteshwor offers school classes and NEB +2 Science and Management. Admission checklist included.",
+    "fee_structure": null,
+    "placement": null,
+    "scholarship": null,
+    "address": {
+      "country": "Nepal",
+      "district": "Kathmandu",
+      "city": "Kathmandu",
+      "street": "Koteshwor-32",
+      "postal_code": "44600"
+    },
+    "collegeGallery": [
+      {
+        "file_type": "video",
+        "file_url": "https://www.youtube.com/embed/NVNEkxN6ufs"
+      },
+      {
+        "file_type": "video",
+        "file_url": "https://www.youtube.com/embed/tnBKXlc7h4I"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Capital College and Research Center (CCRC)",
+    "slug": "capital-college-and-research-center",
+    "institute_type": "Private",
+    "institute_level": [
+      "School"
+    ],
+    "website_url": "https://ccrc.edu.np/",
+    "featured_img": "",
+    "college_logo": "",
+    "college_broucher": "",
+    "author_id": null,
+    "google_map_url": "<iframe src=\"https://www.google.com/maps?q=Capital+College+and+Research+Center+%28CCRC%29%2C+Koteshwor%2C+near+Balkumari+Bridge%2C+Kathmandu%2C+Nepal&output=embed\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+    "map_type": "embed_map_url",
+    "description": "Capital College and Research Center (CCRC), Koteshwor offers NEB +2 Science, Management and Law. Compare streams and check admission details.",
+    "content": "<p>Capital College and Research Center (CCRC) is a private NEB +2 college near Balkumari Bridge in Koteshwor, Kathmandu, offering Science, Management and Law.</p><h2>Quick facts</h2><table><tbody><tr><th>Type</th><td>Private</td></tr><tr><th>Location</th><td>Koteshwor, near Balkumari Bridge, Kathmandu</td></tr><tr><th>Programs</th><td>Science, Management, Law</td></tr></tbody></table><h2>Comparing the three streams</h2><p>Science keeps engineering and health routes open, Management leads toward business degrees, and Law is an early start for legal studies.</p><h2>Cost questions</h2><p>Request the full Grade 11 and 12 fee schedule, instalment dates, and which charges (NEB, transport, hostel) are extra.</p><p>Fees, seats and dates change each intake, so confirm them with the institution. <a href=\"/schools\">Compare other schools on CollegePaila</a>.</p>",
+    "faqs": [
+      {
+        "question": "Does CCRC teach +2 Law?",
+        "answer": "Yes, Law is one of its three listed streams."
+      },
+      {
+        "question": "Where is CCRC?",
+        "answer": "Koteshwor, near Balkumari Bridge."
+      }
+    ],
+    "order_no_for_website": 7,
+    "status": "draft",
+    "is_referable": false,
+    "is_verified": false,
+    "metaDescription": "Capital College and Research Center (CCRC), Koteshwor offers NEB +2 Science, Management and Law. Compare streams and check admission details.",
+    "fee_structure": null,
+    "placement": null,
+    "scholarship": null,
+    "address": {
+      "country": "Nepal",
+      "district": "Kathmandu",
+      "city": "Kathmandu",
+      "street": "Koteshwor, near Balkumari Bridge",
+      "postal_code": "44600"
+    },
+    "collegeGallery": []
+  },
+  {
+    "id": 8,
+    "name": "Shree Mahendra Model Higher Secondary School",
+    "slug": "mahendra-model-secondary-school-darchula",
+    "institute_type": "Public",
+    "institute_level": [
+      "School"
+    ],
+    "website_url": "https://www.mmss.edu.np/",
+    "featured_img": "",
+    "college_logo": "",
+    "college_broucher": "",
+    "author_id": null,
+    "google_map_url": "<iframe src=\"https://www.google.com/maps?q=Shree+Mahendra+Model+Higher+Secondary+School%2C+Mahakali+Municipality-4%2C+Khalanga%2C+Nepal&output=embed\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+    "map_type": "embed_map_url",
+    "description": "Shree Mahendra Model Higher Secondary School in Khalanga, Darchula: public school with NEB +2 streams and an admission document checklist.",
+    "content": "<p>Shree Mahendra Model Higher Secondary School is a public school in Khalanga, Darchula, in far-western Nepal, with secondary classes and NEB +2 programs.</p><h2>Quick facts</h2><table><tbody><tr><th>Type</th><td>Public</td></tr><tr><th>Location</th><td>Mahakali Municipality-4, Khalanga, Darchula</td></tr><tr><th>Programs</th><td>Science, Management, Humanities, Education</td></tr></tbody></table><h2>Studying +2 in Darchula</h2><p>For students in the district, it offers a chance to continue Grade 11 and 12 without moving to a larger city.</p><h2>Admission checklist</h2><p>Prepare your SEE grade sheet, character and transfer certificates, birth certificate and photographs.</p><p>Fees, seats and dates change each intake, so confirm them with the institution. <a href=\"/schools\">Compare other schools on CollegePaila</a>.</p>",
+    "faqs": [
+      {
+        "question": "Where is the school?",
+        "answer": "Khalanga, Darchula."
+      },
+      {
+        "question": "Which streams are listed?",
+        "answer": "Science, Management, Humanities and Education."
+      }
+    ],
+    "order_no_for_website": 8,
+    "status": "draft",
+    "is_referable": false,
+    "is_verified": false,
+    "metaDescription": "Shree Mahendra Model Higher Secondary School in Khalanga, Darchula: public school with NEB +2 streams and an admission document checklist.",
+    "fee_structure": null,
+    "placement": null,
+    "scholarship": null,
+    "address": {
+      "country": "Nepal",
+      "district": "Darchula",
+      "city": "Khalanga",
+      "street": "Mahakali Municipality-4",
+      "postal_code": ""
+    },
+    "collegeGallery": [
+      {
+        "file_type": "video",
+        "file_url": "https://www.youtube.com/embed/30L4bJtc4Oo"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Shree Adarsha Secondary School",
+    "slug": "adarsha-secondary-school-jhapa",
+    "institute_type": "Public",
+    "institute_level": [
+      "School"
+    ],
+    "website_url": "https://aadarshamavi.edu.np/",
+    "featured_img": "",
+    "college_logo": "",
+    "college_broucher": "",
+    "author_id": null,
+    "google_map_url": "<iframe src=\"https://www.google.com/maps?q=Shree+Adarsha+Secondary+School%2C+Buddhashanti-2%2C+Mechinagar%2C+Nepal&output=embed\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+    "map_type": "embed_map_url",
+    "description": "Shree Adarsha Secondary School in Jhapa is a public school running Grades 9–12 with NEB +2 streams. See what to confirm before admission.",
+    "content": "<p>Shree Adarsha Secondary School is a public school in Jhapa, eastern Nepal, dating from 2028 BS, with secondary classes and NEB +2.</p><h2>Quick facts</h2><table><tbody><tr><th>Type</th><td>Public</td></tr><tr><th>Location</th><td>Buddhashanti-2, Mechinagar, Jhapa</td></tr><tr><th>Programs</th><td>Science, Management, Humanities, Education</td></tr></tbody></table><h2>Grades and streams</h2><p>The school covers Grades 9–10 toward SEE and Grades 11–12 in Science, Management, Humanities and Education.</p><h2>Ask before enrolling</h2><p>Confirm seat numbers, stream-wise GPA requirements, yearly charges and whether hostel places are currently available.</p><p>Fees, seats and dates change each intake, so confirm them with the institution. <a href=\"/schools\">Compare other schools on CollegePaila</a>.</p>",
+    "faqs": [
+      {
+        "question": "When was it established?",
+        "answer": "2028 BS."
+      },
+      {
+        "question": "Does it run +2 Science?",
+        "answer": "Science is among its listed streams."
+      }
+    ],
+    "order_no_for_website": 9,
+    "status": "draft",
+    "is_referable": false,
+    "is_verified": false,
+    "metaDescription": "Shree Adarsha Secondary School in Jhapa is a public school running Grades 9–12 with NEB +2 streams. See what to confirm before admission.",
+    "fee_structure": null,
+    "placement": null,
+    "scholarship": null,
+    "address": {
+      "country": "Nepal",
+      "district": "Jhapa",
+      "city": "Mechinagar",
+      "street": "Buddhashanti-2",
+      "postal_code": "57206"
+    },
+    "collegeGallery": []
+  },
+  {
+    "id": 10,
+    "name": "Sainik Awasiya Mahavidyalaya (SAM), Pokhara",
+    "slug": "sainik-awasiya-mahavidyalaya-pokhara",
+    "institute_type": "Public",
+    "institute_level": [
+      "School"
+    ],
+    "website_url": "http://www.sampokhara.edu.np/",
+    "featured_img": "",
+    "college_logo": "",
+    "college_broucher": "",
+    "author_id": null,
+    "google_map_url": "<iframe src=\"https://www.google.com/maps?q=Sainik+Awasiya+Mahavidyalaya+%28SAM%29%2C+Pokhara%2C+Phoolbari%2C+Pokhara%2C+Nepal&output=embed\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+    "map_type": "embed_map_url",
+    "description": "SAM Pokhara is a residential institution backed by the Nepali Army welfare system, with +2 Science and Management. Admission checklist.",
+    "content": "<p>Sainik Awasiya Mahavidyalaya (SAM) is a residential institution in Phoolbari, Pokhara, established with Nepali Army welfare support. It offers NEB +2 Science and Management.</p><h2>Quick facts</h2><table><tbody><tr><th>Type</th><td>Public</td></tr><tr><th>Location</th><td>Phoolbari, Pokhara, Kaski</td></tr><tr><th>Programs</th><td>Science, Management</td></tr></tbody></table><h2>Residential study</h2><p>Ask about hostel rules, boarding charges, home-leave policy and daily study hours before you decide.</p><h2>Army and civilian seats</h2><p>Quotas and documents differ for army dependents and civilian applicants. Read the latest notice and prepare certified copies of SEE, character and birth certificates.</p><p>Fees, seats and dates change each intake, so confirm them with the institution. <a href=\"/schools\">Compare other schools on CollegePaila</a>.</p>",
+    "faqs": [
+      {
+        "question": "Can civilians apply?",
+        "answer": "Yes, civilian applicants are admitted, subject to the yearly notice."
+      },
+      {
+        "question": "Which +2 streams are offered?",
+        "answer": "Science and Management."
+      }
+    ],
+    "order_no_for_website": 10,
+    "status": "draft",
+    "is_referable": false,
+    "is_verified": false,
+    "metaDescription": "SAM Pokhara is a residential institution backed by the Nepali Army welfare system, with +2 Science and Management. Admission checklist.",
+    "fee_structure": null,
+    "placement": null,
+    "scholarship": null,
+    "address": {
+      "country": "Nepal",
+      "district": "Kaski",
+      "city": "Pokhara",
+      "street": "Phoolbari",
+      "postal_code": "33700"
+    },
+    "collegeGallery": [
+      {
+        "file_type": "video",
+        "file_url": "https://www.youtube.com/embed/PikQ7QOhIxE"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Annapurna School of Science and Management",
+    "slug": "annapurna-school-of-science-and-management",
+    "institute_type": "Private",
+    "institute_level": [
+      "School"
+    ],
+    "website_url": "https://annapurna.edu.np/",
+    "featured_img": "",
+    "college_logo": "",
+    "college_broucher": "",
+    "author_id": null,
+    "google_map_url": "<iframe src=\"https://www.google.com/maps?q=Annapurna+School+of+Science+and+Management%2C+Jyatha%2C+Kantipath%2C+Kathmandu%2C+Nepal&output=embed\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+    "map_type": "embed_map_url",
+    "description": "Annapurna School of Science and Management in Jyatha, Kantipath offers NEB +2 Science and Management. Subject options and admission tips.",
+    "content": "<p>Annapurna School of Science and Management is a private school in Jyatha, Kantipath, offering classes up to Grade 12, including NEB +2 Science and Management.</p><h2>Quick facts</h2><table><tbody><tr><th>Type</th><td>Private</td></tr><tr><th>Location</th><td>Jyatha, Kantipath, Kathmandu</td></tr><tr><th>Programs</th><td>Science, Management</td></tr></tbody></table><h2>Management options</h2><p>Listed Management combinations include business studies, computer science and hotel management. Pick by the bachelor’s degree you have in mind.</p><h2>Central location</h2><p>Jyatha is easy to reach from much of the city, though traffic at class hours is worth testing.</p><p>Fees, seats and dates change each intake, so confirm them with the institution. <a href=\"/schools\">Compare other schools on CollegePaila</a>.</p>",
+    "faqs": [
+      {
+        "question": "Is hotel management available in +2?",
+        "answer": "It is a listed Management option; confirm it runs this year."
+      },
+      {
+        "question": "Where is the school?",
+        "answer": "Jyatha, Kantipath, Kathmandu."
+      }
+    ],
+    "order_no_for_website": 11,
+    "status": "draft",
+    "is_referable": false,
+    "is_verified": false,
+    "metaDescription": "Annapurna School of Science and Management in Jyatha, Kantipath offers NEB +2 Science and Management. Subject options and admission tips.",
+    "fee_structure": null,
+    "placement": null,
+    "scholarship": null,
+    "address": {
+      "country": "Nepal",
+      "district": "Kathmandu",
+      "city": "Kathmandu",
+      "street": "Jyatha, Kantipath",
+      "postal_code": "44600"
+    },
+    "collegeGallery": []
+  },
+  {
+    "id": 12,
+    "name": "Shree Ratna Rajya Secondary School",
+    "slug": "ratna-rajya-secondary-school",
+    "institute_type": "Public",
+    "institute_level": [
+      "School"
+    ],
+    "website_url": "https://www.ratnarajyamavi.edu.np/",
+    "featured_img": "",
+    "college_logo": "",
+    "college_broucher": "",
+    "author_id": null,
+    "google_map_url": "<iframe src=\"https://www.google.com/maps?q=Shree+Ratna+Rajya+Secondary+School%2C+Mid-Baneshwor%2C+Kathmandu%2C+Nepal&output=embed\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+    "map_type": "embed_map_url",
+    "description": "Shree Ratna Rajya Secondary School, Mid-Baneshwor is a public school with NEB +2 Science, Management, Humanities and Law.",
+    "content": "<p>Shree Ratna Rajya Secondary School is a long-running public school in Mid-Baneshwor, Kathmandu, offering NEB +2 in Science, Management, Humanities and Law.</p><h2>Quick facts</h2><table><tbody><tr><th>Type</th><td>Public</td></tr><tr><th>Location</th><td>Mid-Baneshwor, Kathmandu</td></tr><tr><th>Programs</th><td>Science, Management, Humanities, Law</td></tr></tbody></table><h2>Why it gets attention</h2><p>It combines a community-school setting with four streams in a well-connected part of the city.</p><h2>How to apply</h2><p>Watch for the school’s notice after SEE results, submit the form with academic documents, and ask about entrance testing and scholarship quotas.</p><p>Fees, seats and dates change each intake, so confirm them with the institution. <a href=\"/schools\">Compare other schools on CollegePaila</a>.</p>",
+    "faqs": [
+      {
+        "question": "Is it a government or private school?",
+        "answer": "It is a public community school."
+      },
+      {
+        "question": "Is +2 Law offered?",
+        "answer": "Yes, Law is among the listed streams."
+      }
+    ],
+    "order_no_for_website": 12,
+    "status": "draft",
+    "is_referable": false,
+    "is_verified": false,
+    "metaDescription": "Shree Ratna Rajya Secondary School, Mid-Baneshwor is a public school with NEB +2 Science, Management, Humanities and Law.",
+    "fee_structure": null,
+    "placement": null,
+    "scholarship": null,
+    "address": {
+      "country": "Nepal",
+      "district": "Kathmandu",
+      "city": "Kathmandu",
+      "street": "Mid-Baneshwor",
+      "postal_code": "44600"
+    },
+    "collegeGallery": []
+  },
+  {
+    "id": 13,
+    "name": "V.S. Niketan College",
+    "slug": "vs-niketan-college",
+    "institute_type": "Private",
+    "institute_level": [
+      "School",
+      "College"
+    ],
+    "website_url": "http://www.vsniketan.edu.np/",
+    "featured_img": "",
+    "college_logo": "",
+    "college_broucher": "",
+    "author_id": null,
+    "google_map_url": "<iframe src=\"https://www.google.com/maps?q=V.S.+Niketan+College%2C+Minbhawan%2C+Kathmandu%2C+Nepal&output=embed\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+    "map_type": "embed_map_url",
+    "description": "V.S. Niketan in Minbhawan, Kathmandu offers NEB +2 Science and Management plus management degrees. Admission questions to ask.",
+    "content": "<p>V.S. Niketan College is a private institution in Minbhawan, Kathmandu, with roots going back to 2038 BS. It offers NEB +2 Science and Management.</p><h2>Quick facts</h2><table><tbody><tr><th>Type</th><td>Private</td></tr><tr><th>Location</th><td>Minbhawan, Kathmandu</td></tr><tr><th>Programs</th><td>Science, Management</td></tr></tbody></table><h2>Beyond Grade 12</h2><p>Management degrees affiliated with Pokhara University are also listed. Confirm current programs before planning on an in-house path.</p><h2>Before applying</h2><p>Ask for stream-wise GPA requirements, entrance dates, fee instalments and scholarship renewal conditions.</p><p>Fees, seats and dates change each intake, so confirm them with the institution. <a href=\"/schools\">Compare other schools on CollegePaila</a>.</p>",
+    "faqs": [
+      {
+        "question": "Where is V.S. Niketan?",
+        "answer": "Minbhawan, Kathmandu."
+      },
+      {
+        "question": "Which +2 streams are listed?",
+        "answer": "Science and Management."
+      }
+    ],
+    "order_no_for_website": 13,
+    "status": "draft",
+    "is_referable": false,
+    "is_verified": false,
+    "metaDescription": "V.S. Niketan in Minbhawan, Kathmandu offers NEB +2 Science and Management plus management degrees. Admission questions to ask.",
+    "fee_structure": null,
+    "placement": null,
+    "scholarship": null,
+    "address": {
+      "country": "Nepal",
+      "district": "Kathmandu",
+      "city": "Kathmandu",
+      "street": "Minbhawan",
+      "postal_code": "44600"
+    },
+    "collegeGallery": [
+      {
+        "file_type": "video",
+        "file_url": "https://www.youtube.com/embed/7wszuFC8Wqs"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Padmakanya Vidyashram Secondary School",
+    "slug": "padmakanya-vidyashram-secondary-school",
+    "institute_type": "Public",
+    "institute_level": [
+      "School"
+    ],
+    "website_url": "https://padmakanyaschool.edu.np/",
+    "featured_img": "",
+    "college_logo": "",
+    "college_broucher": "",
+    "author_id": null,
+    "google_map_url": "<iframe src=\"https://www.google.com/maps?q=Padmakanya+Vidyashram+Secondary+School%2C+Dillibazar%2C+Kathmandu%2C+Nepal&output=embed\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+    "map_type": "embed_map_url",
+    "description": "Padmakanya Vidyashram in Dillibazar is a public girls’ school with NEB +2 streams. Streams, documents and admission questions.",
+    "content": "<p>Padmakanya Vidyashram Secondary School is a public school for girls in Dillibazar, Kathmandu, known as one of Nepal’s pioneering institutions for girls’ education.</p><h2>Quick facts</h2><table><tbody><tr><th>Type</th><td>Public</td></tr><tr><th>Location</th><td>Dillibazar, Kathmandu</td></tr><tr><th>Programs</th><td>Science, Management, Humanities, Education</td></tr></tbody></table><h2>For families seeking a girls’ school</h2><p>It offers Science, Management, Humanities and Education streams in a girls-focused setting.</p><h2>Admission preparation</h2><p>Keep your SEE grade sheet, character certificate, birth certificate and photographs ready, and ask which scholarship categories apply to you.</p><p>Fees, seats and dates change each intake, so confirm them with the institution. <a href=\"/schools\">Compare other schools on CollegePaila</a>.</p>",
+    "faqs": [
+      {
+        "question": "Is Padmakanya only for girls?",
+        "answer": "It is a girls’ school. Confirm eligibility in the current notice."
+      },
+      {
+        "question": "Where is it?",
+        "answer": "Dillibazar, Kathmandu."
+      }
+    ],
+    "order_no_for_website": 14,
+    "status": "draft",
+    "is_referable": false,
+    "is_verified": false,
+    "metaDescription": "Padmakanya Vidyashram in Dillibazar is a public girls’ school with NEB +2 streams. Streams, documents and admission questions.",
+    "fee_structure": null,
+    "placement": null,
+    "scholarship": null,
+    "address": {
+      "country": "Nepal",
+      "district": "Kathmandu",
+      "city": "Kathmandu",
+      "street": "Dillibazar",
+      "postal_code": "44600"
+    },
+    "collegeGallery": []
+  },
+  {
+    "id": 15,
+    "name": "Global College of Management (GCM)",
+    "slug": "global-college-of-management",
+    "institute_type": "Private",
+    "institute_level": [
+      "School",
+      "College"
+    ],
+    "website_url": "https://web.globalcollege.edu.np/",
+    "featured_img": "",
+    "college_logo": "",
+    "college_broucher": "",
+    "author_id": null,
+    "google_map_url": "<iframe src=\"https://www.google.com/maps?q=Global+College+of+Management+%28GCM%29%2C+Mid-Baneshwor%2C+Kathmandu%2C+Nepal&output=embed\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+    "map_type": "embed_map_url",
+    "description": "Global College of Management, Mid-Baneshwor focuses on business study: NEB +2 Management plus BBS and MBS under Tribhuvan University.",
+    "content": "<p>Global College of Management (GCM) is a private, co-educational college in Mid-Baneshwor, Kathmandu, focused on business education.</p><h2>Quick facts</h2><table><tbody><tr><th>Type</th><td>Private</td></tr><tr><th>Location</th><td>Mid-Baneshwor, Kathmandu</td></tr><tr><th>Programs</th><td>Management</td></tr></tbody></table><h2>One field, three levels</h2><p>It lists NEB +2 Management, then BBS and MBS affiliated with Tribhuvan University.</p><h2>Scholarships and fees</h2><p>Scholarships are linked to SEE GPA. Ask for the current written table, and check what stays payable after the discount.</p><p>Fees, seats and dates change each intake, so confirm them with the institution. <a href=\"/schools\">Compare other schools on CollegePaila</a>.</p>",
+    "faqs": [
+      {
+        "question": "Does GCM offer +2 Science?",
+        "answer": "No, its listed +2 stream is Management."
+      },
+      {
+        "question": "Which degrees are offered?",
+        "answer": "BBS and MBS under Tribhuvan University."
+      }
+    ],
+    "order_no_for_website": 15,
+    "status": "draft",
+    "is_referable": false,
+    "is_verified": false,
+    "metaDescription": "Global College of Management, Mid-Baneshwor focuses on business study: NEB +2 Management plus BBS and MBS under Tribhuvan University.",
+    "fee_structure": null,
+    "placement": null,
+    "scholarship": null,
+    "address": {
+      "country": "Nepal",
+      "district": "Kathmandu",
+      "city": "Kathmandu",
+      "street": "Mid-Baneshwor",
+      "postal_code": "44600"
+    },
+    "collegeGallery": [
+      {
+        "file_type": "video",
+        "file_url": "https://www.youtube.com/embed/H-er0YzQBKA"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Kathmandu Model Secondary School (KMC Lalitpur)",
+    "slug": "kathmandu-model-secondary-school-lalitpur",
+    "institute_type": "Private",
+    "institute_level": [
+      "School"
+    ],
+    "website_url": "https://www.kmclalitpur.edu.np/",
+    "featured_img": "",
+    "college_logo": "",
+    "college_broucher": "",
+    "author_id": null,
+    "google_map_url": "<iframe src=\"https://www.google.com/maps?q=Kathmandu+Model+Secondary+School+%28KMC+Lalitpur%29%2C+Balkumari%2C+Lalitpur%2C+Nepal&output=embed\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+    "map_type": "embed_map_url",
+    "description": "KMC Lalitpur, Balkumari: +2 Science, Management and Law, minimum SEE grades, entrance test and facilities. Based on the 2083 intake.",
+    "content": "<p>Kathmandu Model Secondary School (KMC Lalitpur) is a private school in Balkumari, Lalitpur, established in 2000, offering NEB +2 Science, Management and Law.</p><h2>Quick facts</h2><table><tbody><tr><th>Type</th><td>Private</td></tr><tr><th>Location</th><td>Balkumari, Lalitpur</td></tr><tr><th>Programs</th><td>Science, Management, Law</td></tr></tbody></table><h2>Minimum SEE grades (2083 intake)</h2><p>Science: grade B. Management: C+. Law: C+. Final eligibility follows NEB rules.</p><h2>Selection</h2><p>Admission is through an entrance test. Scholarship schemes exist for Grade 11 entry and for continuing students.</p><h2>Facilities</h2><p>KMC transport and separate hostels for girls and boys are listed. Confirm availability and charges.</p><p>Fees, seats and dates change each intake, so confirm them with the institution. <a href=\"/schools\">Compare other schools on CollegePaila</a>.</p>",
+    "faqs": [
+      {
+        "question": "What grade is needed for KMC Science?",
+        "answer": "At least grade B in the 2083 intake."
+      },
+      {
+        "question": "Is there a hostel?",
+        "answer": "Separate girls’ and boys’ hostels are listed."
+      },
+      {
+        "question": "Which streams are offered?",
+        "answer": "Science, Management and Law."
+      }
+    ],
+    "order_no_for_website": 16,
+    "status": "published",
+    "is_referable": false,
+    "is_verified": false,
+    "metaDescription": "KMC Lalitpur, Balkumari: +2 Science, Management and Law, minimum SEE grades, entrance test and facilities. Based on the 2083 intake.",
+    "fee_structure": null,
+    "placement": null,
+    "scholarship": null,
+    "address": {
+      "country": "Nepal",
+      "district": "Lalitpur",
+      "city": "Lalitpur",
+      "street": "Balkumari",
+      "postal_code": "44600"
+    },
+    "collegeGallery": [
+      {
+        "file_type": "video",
+        "file_url": "https://www.youtube.com/embed/YGcczHq0Nmk"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "name": "NIST National School of Sciences",
+    "slug": "nist-national-school-of-sciences",
+    "institute_type": "Private",
+    "institute_level": [
+      "School"
+    ],
+    "website_url": "http://www.nist.edu.np/",
+    "featured_img": "",
+    "college_logo": "",
+    "college_broucher": "",
+    "author_id": null,
+    "google_map_url": "<iframe src=\"https://www.google.com/maps?q=NIST+National+School+of+Sciences%2C+Lainchaur%2C+Kathmandu%2C+Nepal&output=embed\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+    "map_type": "embed_map_url",
+    "description": "NIST National School of Sciences in Lainchaur offers NEB +2 Science and Management. See subject planning and admission questions.",
+    "content": "<p>NIST National School of Sciences is a private +2 institution in Lainchaur, Kathmandu, under the NIST Foundation, offering NEB Science and Management.</p><h2>Quick facts</h2><table><tbody><tr><th>Type</th><td>Private</td></tr><tr><th>Location</th><td>Lainchaur, Kathmandu</td></tr><tr><th>Programs</th><td>Science, Management</td></tr></tbody></table><h2>Plan your optional subject</h2><p>Choose Biology, Computer Science or another option according to your intended degree, and ask which combinations are timetabled.</p><h2>Selection</h2><p>Ask for the current minimum SEE grades, entrance format, interview stage and scholarship criteria.</p><p>Fees, seats and dates change each intake, so confirm them with the institution. <a href=\"/schools\">Compare other schools on CollegePaila</a>.</p>",
+    "faqs": [
+      {
+        "question": "Where is this NIST campus?",
+        "answer": "Lainchaur, Kathmandu."
+      },
+      {
+        "question": "Which streams are offered?",
+        "answer": "Science and Management."
+      }
+    ],
+    "order_no_for_website": 17,
+    "status": "draft",
+    "is_referable": false,
+    "is_verified": false,
+    "metaDescription": "NIST National School of Sciences in Lainchaur offers NEB +2 Science and Management. See subject planning and admission questions.",
+    "fee_structure": null,
+    "placement": null,
+    "scholarship": null,
+    "address": {
+      "country": "Nepal",
+      "district": "Kathmandu",
+      "city": "Kathmandu",
+      "street": "Lainchaur",
+      "postal_code": "44600"
+    },
+    "collegeGallery": [
+      {
+        "file_type": "video",
+        "file_url": "https://www.youtube.com/embed/hNmTbztEGD0"
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Triton SS & College",
+    "slug": "triton-secondary-school-and-college",
+    "institute_type": "Private",
+    "institute_level": [
+      "School"
+    ],
+    "website_url": "https://triton.edu.np/",
+    "featured_img": "",
+    "college_logo": "",
+    "college_broucher": "",
+    "author_id": null,
+    "google_map_url": "<iframe src=\"https://www.google.com/maps?q=Triton+SS+%26+College%2C+Seti+Opi+Marga%2C+Koteshwor-32%2C+Kathmandu%2C+Nepal&output=embed\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+    "map_type": "embed_map_url",
+    "description": "Triton SS & College, Koteshwor-32 near Balkumari Bridge offers +2 Science, Management and Law. Location and scholarship checklist.",
+    "content": "<p>Triton SS &amp; College is a private institution on Seti Opi Marga, Koteshwor-32, near Balkumari Bridge, offering NEB +2 Science, Management and Law.</p><h2>Quick facts</h2><table><tbody><tr><th>Type</th><td>Private</td></tr><tr><th>Location</th><td>Seti Opi Marga, Koteshwor-32, Kathmandu</td></tr><tr><th>Programs</th><td>Science, Management, Law</td></tr></tbody></table><h2>Finding the campus</h2><p>Some searches still mention Tinkune; use the Koteshwor-32 address when you visit.</p><h2>Scholarships</h2><p>Listed categories include SEE GPA, entrance merit, sports and need-based awards. Ask which can be combined and how they are renewed.</p><p>Fees, seats and dates change each intake, so confirm them with the institution. <a href=\"/schools\">Compare other schools on CollegePaila</a>.</p>",
+    "faqs": [
+      {
+        "question": "Where is Triton?",
+        "answer": "Seti Opi Marga, Koteshwor-32, Kathmandu."
+      },
+      {
+        "question": "Which +2 streams are offered?",
+        "answer": "Science, Management and Law."
+      }
+    ],
+    "order_no_for_website": 18,
+    "status": "draft",
+    "is_referable": false,
+    "is_verified": false,
+    "metaDescription": "Triton SS & College, Koteshwor-32 near Balkumari Bridge offers +2 Science, Management and Law. Location and scholarship checklist.",
+    "fee_structure": null,
+    "placement": null,
+    "scholarship": null,
+    "address": {
+      "country": "Nepal",
+      "district": "Kathmandu",
+      "city": "Kathmandu",
+      "street": "Seti Opi Marga, Koteshwor-32",
+      "postal_code": "44600"
+    },
+    "collegeGallery": [
+      {
+        "file_type": "video",
+        "file_url": "https://www.youtube.com/embed/Dy7JS4wJ-N0"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Texas International Secondary School",
+    "slug": "texas-international-secondary-school",
+    "institute_type": "Private",
+    "institute_level": [
+      "School"
+    ],
+    "website_url": "http://www.texasintl.edu.np/",
+    "featured_img": "",
+    "college_logo": "",
+    "college_broucher": "",
+    "author_id": null,
+    "google_map_url": "<iframe src=\"https://www.google.com/maps?q=Texas+International+Secondary+School%2C+Mitrapark%2C+Chabahil%2C+Kathmandu%2C+Nepal&output=embed\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+    "map_type": "embed_map_url",
+    "description": "Texas International Secondary School, Mitrapark offers school classes and NEB +2 Science, Management, Humanities and Law.",
+    "content": "<p>Texas International Secondary School is a private school at Mitrapark, Chabahil, established in 1992, with school-level classes and four NEB +2 streams.</p><h2>Quick facts</h2><table><tbody><tr><th>Type</th><td>Private</td></tr><tr><th>Location</th><td>Mitrapark, Chabahil, Kathmandu</td></tr><tr><th>Programs</th><td>Science, Management, Humanities, Law</td></tr></tbody></table><h2>Progression options</h2><p>Degree programs are run by related institutions in the Texas network. Entry to them has its own requirements.</p><h2>Admission</h2><p>Expect an entrance examination or SEE-based selection, depending on the intake and stream. Ask which applies to you.</p><p>Fees, seats and dates change each intake, so confirm them with the institution. <a href=\"/schools\">Compare other schools on CollegePaila</a>.</p>",
+    "faqs": [
+      {
+        "question": "When was it established?",
+        "answer": "1992 (2047 BS)."
+      },
+      {
+        "question": "Is +2 Law available?",
+        "answer": "Yes, it is one of the four listed streams."
+      }
+    ],
+    "order_no_for_website": 19,
+    "status": "draft",
+    "is_referable": false,
+    "is_verified": false,
+    "metaDescription": "Texas International Secondary School, Mitrapark offers school classes and NEB +2 Science, Management, Humanities and Law.",
+    "fee_structure": null,
+    "placement": null,
+    "scholarship": null,
+    "address": {
+      "country": "Nepal",
+      "district": "Kathmandu",
+      "city": "Kathmandu",
+      "street": "Mitrapark, Chabahil",
+      "postal_code": "44600"
+    },
+    "collegeGallery": [
+      {
+        "file_type": "video",
+        "file_url": "https://www.youtube.com/embed/ijEzm9JiOBI"
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Trinity International SS & College",
+    "slug": "trinity-international-college",
+    "institute_type": "Private",
+    "institute_level": [
+      "School"
+    ],
+    "website_url": "http://www.trinity.edu.np/",
+    "featured_img": "",
+    "college_logo": "",
+    "college_broucher": "",
+    "author_id": null,
+    "google_map_url": "<iframe src=\"https://www.google.com/maps?q=Trinity+International+SS+%26+College%2C+Dillibazar+Height%2C+Kathmandu%2C+Nepal&output=embed\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+    "map_type": "embed_map_url",
+    "description": "Trinity International, Dillibazar: minimum SEE GPA 2.8 for Science and 2.2 for Management (2083 intake), entrance test and A Level option.",
+    "content": "<p>Trinity International SS &amp; College is a private institution in Dillibazar Height, Kathmandu, established in 2008, offering NEB +2 and Cambridge A Level.</p><h2>Quick facts</h2><table><tbody><tr><th>Type</th><td>Private</td></tr><tr><th>Location</th><td>Dillibazar Height, Kathmandu</td></tr><tr><th>Programs</th><td>Science, Management, Humanities, Cambridge A Level</td></tr></tbody></table><h2>2083 eligibility</h2><p>Science: GPA 2.8 with at least C in Mathematics and Science and D in other subjects. Management: GPA 2.2 with at least D in each subject.</p><h2>Entrance-cum-scholarship test</h2><p>The 2083 tests were held on 3 Jestha (Management) and 4 Jestha (Science). Expect new dates for the next intake.</p><h2>Contact</h2><p>Admissions: admissions@trinity.edu.np, +977-1-4545955.</p><p>Fees, seats and dates change each intake, so confirm them with the institution. <a href=\"/schools\">Compare other schools on CollegePaila</a>.</p>",
+    "faqs": [
+      {
+        "question": "What GPA is needed for Trinity Science?",
+        "answer": "GPA 2.8, with C or better in Maths and Science (2083 intake)."
+      },
+      {
+        "question": "And for Management?",
+        "answer": "GPA 2.2, with D or better in each subject."
+      },
+      {
+        "question": "Where is Trinity?",
+        "answer": "Dillibazar Height, Kathmandu."
+      }
+    ],
+    "order_no_for_website": 20,
+    "status": "published",
+    "is_referable": false,
+    "is_verified": false,
+    "metaDescription": "Trinity International, Dillibazar: minimum SEE GPA 2.8 for Science and 2.2 for Management (2083 intake), entrance test and A Level option.",
+    "fee_structure": null,
+    "placement": null,
+    "scholarship": null,
+    "address": {
+      "country": "Nepal",
+      "district": "Kathmandu",
+      "city": "Kathmandu",
+      "street": "Dillibazar Height",
+      "postal_code": "44600"
+    },
+    "collegeGallery": [
+      {
+        "file_type": "video",
+        "file_url": "https://www.youtube.com/embed/dAu_S8cO5Fk"
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "name": "St. Mary’s Secondary School",
+    "slug": "st-marys-secondary-school-jawalakhel",
+    "institute_type": "Private",
+    "institute_level": [
+      "School"
+    ],
+    "website_url": "http://stmarys.edu.np/",
+    "featured_img": "",
+    "college_logo": "",
+    "college_broucher": "",
+    "author_id": null,
+    "google_map_url": "<iframe src=\"https://www.google.com/maps?q=St.+Mary%E2%80%99s+Secondary+School%2C+Jawalakhel%2C+Lalitpur%2C+Nepal&output=embed\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+    "map_type": "embed_map_url",
+    "description": "St. Mary’s Secondary School, Jawalakhel is a girls-only school with NEB +2 Science, Management and Humanities. Admission preparation tips.",
+    "content": "<p>St. Mary’s Secondary School is a girls-only school in Jawalakhel, Lalitpur, run in the educational tradition of Mary Ward, with school classes through NEB +2.</p><h2>Quick facts</h2><table><tbody><tr><th>Type</th><td>Private</td></tr><tr><th>Location</th><td>Jawalakhel, Lalitpur</td></tr><tr><th>Programs</th><td>Science, Management, Humanities</td></tr></tbody></table><h2>Entrance subjects</h2><p>Past notices set tests by stream: for example, English, Nepali and Mathematics for Management, and English and Nepali for Humanities.</p><h2>Preparing to apply</h2><p>Keep your SEE grade sheet, admit card, photograph and, if you come from another school, transfer certificate ready. Seats are limited.</p><p>Fees, seats and dates change each intake, so confirm them with the institution. <a href=\"/schools\">Compare other schools on CollegePaila</a>.</p>",
+    "faqs": [
+      {
+        "question": "Is St. Mary’s only for girls?",
+        "answer": "Yes."
+      },
+      {
+        "question": "Where is it?",
+        "answer": "Jawalakhel, Lalitpur."
+      },
+      {
+        "question": "Which +2 streams are offered?",
+        "answer": "Science, Management and Humanities."
+      }
+    ],
+    "order_no_for_website": 21,
+    "status": "published",
+    "is_referable": false,
+    "is_verified": false,
+    "metaDescription": "St. Mary’s Secondary School, Jawalakhel is a girls-only school with NEB +2 Science, Management and Humanities. Admission preparation tips.",
+    "fee_structure": null,
+    "placement": null,
+    "scholarship": null,
+    "address": {
+      "country": "Nepal",
+      "district": "Lalitpur",
+      "city": "Lalitpur",
+      "street": "Jawalakhel",
+      "postal_code": "44600"
+    },
+    "collegeGallery": []
+  },
+  {
+    "id": 22,
+    "name": "St. Xavier’s College, Maitighar",
+    "slug": "st-xaviers-college-maitighar",
+    "institute_type": "Private",
+    "institute_level": [
+      "School"
+    ],
+    "website_url": "https://neb.sxc.edu.np/",
+    "featured_img": "",
+    "college_logo": "",
+    "college_broucher": "",
+    "author_id": null,
+    "google_map_url": "<iframe src=\"https://www.google.com/maps?q=St.+Xavier%E2%80%99s+College%2C+Maitighar%2C+Maitighar%2C+Kathmandu%2C+Nepal&output=embed\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+    "map_type": "embed_map_url",
+    "description": "St. Xavier’s Maitighar +2 Science fees: Rs 1,92,320 (Grade 11), Rs 1,67,320 (Grade 12). Merit admission, no entrance test in 2083.",
+    "content": "<p>St. Xavier’s College, Maitighar is a Jesuit, co-educational college established in 1988. Its NEB program is +2 Science, with a Grade 11 fee of Rs 1,92,320 in the 2083 prospectus.</p><h2>Quick facts</h2><table><tbody><tr><th>Type</th><td>Private</td></tr><tr><th>Location</th><td>Maitighar, Kathmandu</td></tr><tr><th>Programs</th><td>Science</td></tr></tbody></table><h2>Admission (2083 intake)</h2><p>Selection is merit based, with shortlisting on SEE or equivalent GPA. The prospectus states that no entrance test is conducted. You choose either Biology or Computer Science, and cannot switch later.</p><h2>Subjects and timing</h2><p>Compulsory: English, Nepali and Mathematics. Optional: Physics, Chemistry and Computer Science or Biology. Classes run 9:30 AM to 4:30 PM, Monday to Friday.</p><h2>Fees (2083 prospectus)</h2><p>Grade 11 total: Rs 1,92,320, including a one-time Rs 25,000. Grade 12 total: Rs 1,67,320. Instalments: Rs 75,000 at admission, then Rs 65,000 and Rs 52,320. NEB registration and exam fees are extra.</p><h2>Hostel and scholarships</h2><p>The NEB program has no hostel or transport, and no scholarships beyond those required by government rules.</p><p>Fees, seats and dates change each intake, so confirm them with the institution. <a href=\"/schools\">Compare other schools on CollegePaila</a>.</p>",
+    "faqs": [
+      {
+        "question": "How much is +2 Science at St. Xavier’s?",
+        "answer": "Rs 1,92,320 for Grade 11 and Rs 1,67,320 for Grade 12 (2083 prospectus)."
+      },
+      {
+        "question": "Is there an entrance exam?",
+        "answer": "Not for the 2083 intake; shortlisting used SEE GPA."
+      },
+      {
+        "question": "Is a hostel available?",
+        "answer": "No."
+      }
+    ],
+    "order_no_for_website": 22,
+    "status": "published",
+    "is_referable": false,
+    "is_verified": false,
+    "metaDescription": "St. Xavier’s Maitighar +2 Science fees: Rs 1,92,320 (Grade 11), Rs 1,67,320 (Grade 12). Merit admission, no entrance test in 2083.",
+    "fee_structure": null,
+    "placement": null,
+    "scholarship": null,
+    "address": {
+      "country": "Nepal",
+      "district": "Kathmandu",
+      "city": "Kathmandu",
+      "street": "Maitighar",
+      "postal_code": "44600"
+    },
+    "collegeGallery": [
+      {
+        "file_type": "video",
+        "file_url": "https://www.youtube.com/embed/EbUjRCREGTE"
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "name": "NAMI International School",
+    "slug": "nami-international-school",
+    "institute_type": "Private",
+    "institute_level": [
+      "School"
+    ],
+    "website_url": "https://school.nami.edu.np/",
+    "featured_img": "",
+    "college_logo": "",
+    "college_broucher": "",
+    "author_id": null,
+    "google_map_url": "<iframe src=\"https://www.google.com/maps?q=NAMI+International+School%2C+Gokarneshwor-7%2C+Jorpati%2C+Kathmandu%2C+Nepal&output=embed\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+    "map_type": "embed_map_url",
+    "description": "NAMI International School in Jorpati has offered NEB +2 since 2013 in Science and Management. Subjects and admission checklist.",
+    "content": "<p>NAMI International School is a private school in Jorpati, Kathmandu, offering NEB +2 Science and Management since 2013.</p><h2>Quick facts</h2><table><tbody><tr><th>Type</th><td>Private</td></tr><tr><th>Location</th><td>Gokarneshwor-7, Jorpati, Kathmandu</td></tr><tr><th>Programs</th><td>Science, Management</td></tr></tbody></table><h2>Subject options</h2><p>Science students pick Biology or Computer Science. Management options include business studies, computer science and hotel management.</p><h2>Admission</h2><p>Submit the form with your SEE grade sheet, certificates and photographs; shortlisted applicants may have a test or interview.</p><p>Fees, seats and dates change each intake, so confirm them with the institution. <a href=\"/schools\">Compare other schools on CollegePaila</a>.</p>",
+    "faqs": [
+      {
+        "question": "Is NAMI School the same as NAMI College?",
+        "answer": "They are related names; the college runs degree programs, while the school runs +2."
+      },
+      {
+        "question": "Where is it?",
+        "answer": "Gokarneshwor-7, Jorpati."
+      }
+    ],
+    "order_no_for_website": 23,
+    "status": "draft",
+    "is_referable": false,
+    "is_verified": false,
+    "metaDescription": "NAMI International School in Jorpati has offered NEB +2 since 2013 in Science and Management. Subjects and admission checklist.",
+    "fee_structure": null,
+    "placement": null,
+    "scholarship": null,
+    "address": {
+      "country": "Nepal",
+      "district": "Kathmandu",
+      "city": "Kathmandu",
+      "street": "Gokarneshwor-7, Jorpati",
+      "postal_code": "44600"
+    },
+    "collegeGallery": [
+      {
+        "file_type": "video",
+        "file_url": "https://www.youtube.com/embed/CB_l0aFw3e4"
+      },
+      {
+        "file_type": "video",
+        "file_url": "https://www.youtube.com/embed/y_5xP95mqaE"
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Siddhartha Vanasthali Institute",
+    "slug": "siddhartha-vanasthali-institute",
+    "institute_type": "Private",
+    "institute_level": [
+      "School"
+    ],
+    "website_url": "https://svi.edu.np/",
+    "featured_img": "",
+    "college_logo": "",
+    "college_broucher": "",
+    "author_id": null,
+    "google_map_url": "<iframe src=\"https://www.google.com/maps?q=Siddhartha+Vanasthali+Institute%2C+Balaju%2C+Kathmandu%2C+Nepal&output=embed\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+    "map_type": "embed_map_url",
+    "description": "Siddhartha Vanasthali Institute in Balaju offers school classes and NEB +2 Science and Management. History and admission checklist.",
+    "content": "<p>Siddhartha Vanasthali Institute is a private institution in Balaju, Kathmandu, with roots in the Vanasthali school founded in 1951. It offers NEB +2 Science and Management.</p><h2>Quick facts</h2><table><tbody><tr><th>Type</th><td>Private</td></tr><tr><th>Location</th><td>Balaju, Kathmandu</td></tr><tr><th>Programs</th><td>Science, Management</td></tr></tbody></table><h2>A long local history</h2><p>The school’s merger with Siddhartha English Boarding School in 1973 gave it its present name.</p><h2>What to confirm</h2><p>Ask for stream-wise minimum grades, entrance and interview dates, the fee sheet and scholarship rules.</p><p>Fees, seats and dates change each intake, so confirm them with the institution. <a href=\"/schools\">Compare other schools on CollegePaila</a>.</p>",
+    "faqs": [
+      {
+        "question": "Which +2 streams are offered?",
+        "answer": "Science and Management."
+      },
+      {
+        "question": "Where is it?",
+        "answer": "Balaju, Kathmandu."
+      }
+    ],
+    "order_no_for_website": 24,
+    "status": "draft",
+    "is_referable": false,
+    "is_verified": false,
+    "metaDescription": "Siddhartha Vanasthali Institute in Balaju offers school classes and NEB +2 Science and Management. History and admission checklist.",
+    "fee_structure": null,
+    "placement": null,
+    "scholarship": null,
+    "address": {
+      "country": "Nepal",
+      "district": "Kathmandu",
+      "city": "Kathmandu",
+      "street": "Balaju",
+      "postal_code": "44600"
+    },
+    "collegeGallery": [
+      {
+        "file_type": "video",
+        "file_url": "https://www.youtube.com/embed/P_NHvYLUCYU"
+      }
+    ]
+  }
+]

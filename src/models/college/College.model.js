@@ -24,15 +24,18 @@ College.init(
     },
     featured_img: {
       type: DataTypes.STRING,
-      allowNull: false,
+      allowNull: true,
+      defaultValue: "",
     },
     college_logo: {
       type: DataTypes.STRING,
-      allowNull: false,
+      allowNull: true,
+      defaultValue: "",
     },
     college_broucher: {
       type: DataTypes.STRING,
-      allowNull: false,
+      allowNull: true,
+      defaultValue: "",
     },
     author_id: { type: DataTypes.INTEGER, allowNull: false },
     google_map_url: { type: DataTypes.TEXT },

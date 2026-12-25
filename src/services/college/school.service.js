@@ -47,7 +47,12 @@ class SchoolService {
 
     const offset = (page - 1) * limit;
 
-    const whereCondition = { institute_level: "School" };
+    const whereCondition = {
+      [Op.or]: [
+        { institute_level: "School" },
+        { institute_level: { [Op.like]: '%"School"%' } },
+      ],
+    };
 
     if (search) {
       whereCondition.name = { [Op.like]: `%${search}%` };
@@ -402,3 +407,4 @@ class SchoolService {
 }
 
 export default new SchoolService();
+

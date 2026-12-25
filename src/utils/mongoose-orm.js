@@ -84,13 +84,38 @@ const projectionFor = (ModelClass, attributes) => {
   return undefined;
 };
 
+const resolveThroughCollection = (association) => {
+  if (association.through) return association.through;
+  const throughOption = association._throughOption;
+  const throughModel = throughOption?.model ?? throughOption;
+  const resolved =
+    typeof throughOption === "string"
+      ? throughOption
+      : throughOption?._collectionName ??
+        throughOption?.collection?.collectionName ??
+        throughModel?._collectionName ??
+        throughModel?.collection?.collectionName ??
+        (typeof throughModel === "string" ? throughModel : null);
+  association.through = resolved;
+  return resolved;
+};
+
 const decorateAssociations = (ModelClass, document) => {
   for (const association of associations.get(ModelClass) ?? []) {
     if (association.type !== "belongsToMany") continue;
     const alias = association.as[0].toUpperCase() + association.as.slice(1);
     const parentId = getId(document);
-    const collection = mongoose.connection.collection(association.through);
+    const getCollection = () => {
+      const through = resolveThroughCollection(association);
+      if (!through) {
+        throw new Error(
+          `belongsToMany association '${association.as}' is missing a through collection`,
+        );
+      }
+      return mongoose.connection.collection(through);
+    };
     document[`set${alias}`] = async (ids) => {
+      const collection = getCollection();
       await collection.deleteMany({
         [association.foreignKey]: parentId,
       });
@@ -105,6 +130,7 @@ const decorateAssociations = (ModelClass, document) => {
     };
     const targetName = association.target.name;
     document[`remove${targetName}`] = async (id) => {
+      const collection = getCollection();
       await collection.deleteOne({
         [association.foreignKey]: parentId,
         [association.otherKey]: id?.id ?? id,
@@ -499,9 +525,13 @@ const populateIncludes = async (ModelClass, documents, includes = [], options = 
           transaction: options.transaction,
         });
       } else if (association.type === "belongsToMany") {
-        const collection = mongoose.connection.collection(
-          association.through,
-        );
+        const through = resolveThroughCollection(association);
+        if (!through) {
+          throw new Error(
+            `belongsToMany association '${association.as}' is missing a through collection`,
+          );
+        }
+        const collection = mongoose.connection.collection(through);
         const joinRows = await collection
           .find(
             { [association.foreignKey]: parentId },
@@ -1000,18 +1030,24 @@ export class Model {
 
   static _registerAssociation(type, target, options) {
     const foreignKey = options.foreignKey;
+    const throughOption = options.through;
+    const throughModel = throughOption?.model ?? throughOption;
+    const through =
+      typeof throughOption === "string"
+        ? throughOption
+        : throughOption?._collectionName ??
+          throughOption?.collection?.collectionName ??
+          throughModel?._collectionName ??
+          throughModel?.collection?.collectionName ??
+          (typeof throughModel === "string" ? throughModel : null);
     const association = {
       type,
       target,
       as: options.as ?? target.name,
       foreignKey,
       otherKey: options.otherKey,
-      through:
-        typeof options.through === "string"
-          ? options.through
-          : options.through?.model?._collectionName ??
-            options.through?.model?.collection?.collectionName ??
-            options.through?.model,
+      through,
+      _throughOption: throughOption,
     };
     const list = associations.get(this) ?? [];
     list.push(association);
