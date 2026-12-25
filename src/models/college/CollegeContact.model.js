@@ -13,7 +13,8 @@ CollegeContact.init(
       references: { model: College, key: "id" },
       onDelete: "CASCADE",
     },
-    contact_number: { type: DataTypes.STRING, allowNull: false },
+    contact_number: { type: DataTypes.STRING, allowNull: true },
+    email: { type: DataTypes.STRING, allowNull: true },
   },
   { modelRegistry, modelName: "college_contact", timestamps: false }
 );

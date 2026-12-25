@@ -988,7 +988,7 @@ class CollegeService {
         {
           model: CollegeContact,
           as: "collegeContacts",
-          attributes: ["contact_number"],
+          attributes: ["contact_number", "email"],
         },
         {
           model: CollegeGallery,

@@ -51,7 +51,8 @@ College.init(
     },
     content: {
       type: DataTypes.TEXT,
-      allowNull: false,
+      allowNull: true,
+      defaultValue: "",
     },
     faqs: {
       type: DataTypes.JSON,

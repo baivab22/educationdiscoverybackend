@@ -13,7 +13,8 @@
     "test": "python3 src/scripts/check-mongo-migration.py",
     "seed:schools": "node src/seeders/seedSchools.js",
     "seed:schools:apply": "node src/seeders/seedSchools.js --apply",
-    "seed:universities": "node scripts/seedUniversities.js"
+    "seed:universities": "node scripts/seedUniversities.js",
+    "seed:colleges": "node scripts/seedColleges.js"
   },
   "keywords": [],
   "author": "",

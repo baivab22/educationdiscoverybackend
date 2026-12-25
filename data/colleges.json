@@ -1,0 +1,1651 @@
+{
+  "message": "success",
+  "items": [
+    {
+      "id": 467,
+      "name": "Techspire College",
+      "slug": "techspire-college-kathmandu",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "https://techspire.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3358.1583687141247!2d85.33237997525308!3d27.687426776194048!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x23bb4647745b3c5%3A0x188d79956864ba46!2sTechspire%20College!5e1!3m2!1sen!2snp!4v1777355657119!5m2!1sen!2snp\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+      "map_type": "embed_map_url",
+      "meta_description": "Explore Techspire College in New Baneshwor, Kathmandu. Check BSc IT and MBA programs affiliated with APU Malaysia, fee structure, admissions, and scholarships.",
+      "description": "Techspire College, located at Subarna Marga in New Baneshwor, Kathmandu, is a leading private college offering internationally recognized Bachelor of Science in Information Technology (BScIT) and Master of Business Administration (MBA) degrees in academic partnership with Asia Pacific University of Technology & Innovation (APU), Malaysia (QS World Ranking #528). Designed around industry-based education, Techspire blends hands-on computing labs, modern classrooms, real-world project work, and global curriculum standards. Students seeking quality IT and management education in Kathmandu benefit from structured career mentoring, transparent fee structures, scholarship opportunities, and international academic exposure that prepares graduates for competitive software, tech, and corporate roles in Nepal and abroad.",
+      "order_no_for_website": 1,
+      "status": "published",
+      "is_referable": true,
+      "is_verified": true,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Kathmandu",
+        "city": "New Baneshwor",
+        "street": "Subarna marga",
+        "postal_code": ""
+      },
+      "universities": [
+        {
+          "id": 88,
+          "fullname": "Asia Pacific University of Technology & Innovation (APU)",
+          "slug": "about-asia-pacific-university-of-technology-innovation-apu-zxzc0g",
+          "qs_ranking": 528,
+          "the_ranking": null
+        }
+      ],
+      "degrees": [
+        {
+          "id": 24,
+          "title": "Bachelor of Science in Information Technology",
+          "slug": "bachelor-of-science-in-information-technology-mdc17w",
+          "short_name": "BScIT"
+        },
+        {
+          "id": 34,
+          "title": "Master of Business Administration",
+          "slug": "master-of-business-administration-bxf460",
+          "short_name": "MBA"
+        }
+      ],
+      "contact": {
+        "email": "Techspire@merouni.com",
+        "phoneNo": "9801317677"
+      }
+    },
+    {
+      "id": 439,
+      "name": "Model Institute of Technology (MIT)",
+      "slug": "model-institute-of-technology-mit",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "https://mitnepal.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "https://maps.app.goo.gl/mYY463aqbCanr4sj7",
+      "map_type": "embed_map_url",
+      "meta_description": "Model Institute of Technology (MIT), Kamaladi, Kathmandu offers American-affiliated BBA, BIT, and MBA degrees from IAU. View courses, fees, and admission details.",
+      "description": "Model Institute of Technology (MIT), situated at Kamaladi Chowk in central Kathmandu, delivers American-style undergraduate and graduate education in academic affiliation with International American University (IAU). Offering BBA, BIT, and MBA programs, MIT emphasizes practical, application-driven learning supported by modern computing labs, experienced faculty, and flexible credit transfer pathways to international universities. For students after +2 looking for globally portable degrees in business administration and information technology in Nepal, MIT provides detailed admission guidance, merit scholarship options, and career-focused training built around international industry expectations.",
+      "order_no_for_website": 2,
+      "status": "published",
+      "is_referable": true,
+      "is_verified": true,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Kathmandu",
+        "city": "Kathmandu",
+        "street": "Kamladi Chwok",
+        "postal_code": ""
+      },
+      "universities": [
+        {
+          "id": 70,
+          "fullname": "International American University (IAU)",
+          "slug": "international-american-university-iau",
+          "qs_ranking": null,
+          "the_ranking": null
+        }
+      ],
+      "degrees": [
+        {
+          "id": 4,
+          "title": "Bachelor of Business Administration",
+          "slug": "bachelor-of-business-administration-a7cz86",
+          "short_name": "BBA"
+        },
+        {
+          "id": 6,
+          "title": "Bachelor of Information Technology",
+          "slug": "bachelor-of-information-technology-6ghymx",
+          "short_name": "BIT"
+        },
+        {
+          "id": 34,
+          "title": "Master of Business Administration",
+          "slug": "master-of-business-administration-bxf460",
+          "short_name": "MBA"
+        }
+      ],
+      "contact": {
+        "email": "mitnepal@merouni.com",
+        "phoneNo": "9851192397"
+      }
+    },
+    {
+      "id": 293,
+      "name": "Orchid International College",
+      "slug": "orchid-international-college-kathmandu",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "http://www.oic.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d603.4261761669761!2d85.34630853584088!3d27.702390450142826!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb198310f52e7d%3A0x502c68cfd4f402ab!2sOrchid%20International%20College!5e0!3m2!1sen!2snp!4v1752402678367!5m2!1sen!2snp\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+      "map_type": "embed_map_url",
+      "meta_description": "Orchid International College, Gaushala, Kathmandu offers TU & PU affiliated BSc CSIT, BBM, BASW, and BCA-IT programs. Compare fees, courses, and admissions.",
+      "description": "Orchid International College (OIC), located at Prayag Marg in Gaushala, Kathmandu, is a premier private institution affiliated with both Tribhuvan University (TU) and Purbanchal University (PU). Renowned for its strong academic performance in BSc CSIT, BBM, BASW, and BCA-IT, Orchid combines experienced faculty, well-equipped computer laboratories, and student-centered mentoring to foster technical and managerial excellence. Prospective students can explore detailed fee structures, TU/PU entrance exam requirements, campus life, and scholarship opportunities aimed at helping graduates excel in Nepal's rapidly growing software, banking, and development sectors.",
+      "order_no_for_website": 3,
+      "status": "published",
+      "is_referable": true,
+      "is_verified": true,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Kathmandu",
+        "city": "Gaushala",
+        "street": "Prayag Marg",
+        "postal_code": "44600"
+      },
+      "universities": [
+        {
+          "id": 41,
+          "fullname": "Purbanchal University (PU)",
+          "slug": "purbanchal-university",
+          "qs_ranking": null,
+          "the_ranking": null
+        },
+        {
+          "id": 82,
+          "fullname": "Tribhuvan University (TU)",
+          "slug": "tribhuvan-university",
+          "qs_ranking": null,
+          "the_ranking": 1501
+        }
+      ],
+      "degrees": [
+        {
+          "id": 25,
+          "title": "Bachelor of Science in Computer Science and Information Technology",
+          "slug": "bachelor-of-science-in-computer-science-and-information-technology-zygcoa",
+          "short_name": "BScCSIT"
+        },
+        {
+          "id": 28,
+          "title": "Bachelor of Business Management",
+          "slug": "bachelor-of-business-management-bbuzfy",
+          "short_name": "BBM"
+        },
+        {
+          "id": 65,
+          "title": "Bachelor Of Social Work",
+          "slug": "bachelor-of-arts-in-social-work-gstv67",
+          "short_name": "BASW"
+        },
+        {
+          "id": 113,
+          "title": "Bachelor of Computer Application and Information Technology",
+          "slug": "bachelor-of-computer-application-and-information-technology-1vcw0n",
+          "short_name": "BCA-IT"
+        }
+      ],
+      "contact": null
+    },
+    {
+      "id": 540,
+      "name": "Kathmandu Don Bosco College",
+      "slug": "kathmandu-don-bosco-college",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "https://kdbc.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3531.896708897722!2d85.31907287525425!3d27.720475276175065!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19eefb115b09%3A0x4647f4bb36e4c4da!2sKathmandu%20Don%20Bosco%20College!5e0!3m2!1sen!2snp!4v1784190391939!5m2!1sen!2snp\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
+      "map_type": "embed_map_url",
+      "meta_description": "Kathmandu Don Bosco College (KDBC) in Lazimpat, Kathmandu offers PU-affiliated BBA, BIT, and MBA programs. Explore fee structures, scholarships, and admissions.",
+      "description": "Kathmandu Don Bosco College (KDBC), situated in the prime academic hub of Lazimpat, Kathmandu, offers Purbanchal University (PU)-affiliated BBA, BIT, and MBA programs tailored for students evaluating their best options after +2 and graduates advancing their leadership careers. Known for disciplined academic mentoring, transparent BBA and BIT fee structures, merit-based scholarships, and straightforward admission steps, KDBC combines modern infrastructure with practical case-based instruction to prepare students for competitive corporate, IT, and entrepreneurial roles across Nepal.",
+      "order_no_for_website": 4,
+      "status": "published",
+      "is_referable": true,
+      "is_verified": true,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Kathmandu",
+        "city": "Kathmandu",
+        "street": "Lazimpat",
+        "postal_code": ""
+      },
+      "universities": [
+        {
+          "id": 41,
+          "fullname": "Purbanchal University (PU)",
+          "slug": "purbanchal-university",
+          "qs_ranking": null,
+          "the_ranking": null
+        }
+      ],
+      "degrees": [
+        {
+          "id": 4,
+          "title": "Bachelor of Business Administration",
+          "slug": "bachelor-of-business-administration-a7cz86",
+          "short_name": "BBA"
+        },
+        {
+          "id": 6,
+          "title": "Bachelor of Information Technology",
+          "slug": "bachelor-of-information-technology-6ghymx",
+          "short_name": "BIT"
+        },
+        {
+          "id": 34,
+          "title": "Master of Business Administration",
+          "slug": "master-of-business-administration-bxf460",
+          "short_name": "MBA"
+        }
+      ],
+      "contact": {
+        "email": "kdbc@merouni.com",
+        "phoneNo": "9845509210"
+      }
+    },
+    {
+      "id": 491,
+      "name": "Padmashree College",
+      "slug": "padmashree-international-college-kathmandu",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "https://www.padmashreecollege.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "https://maps.app.goo.gl/5oMDYVb9cDp7dr9j7",
+      "map_type": "embed_map_url",
+      "meta_description": "Padmashree College, Tinkune, Kathmandu offers BIT, BHM, BBA, BCA, and B.Tech in Food Technology under TU and Nilai University. Check fees and admissions.",
+      "description": "Padmashree College, located in Tinkune, Kathmandu, is a dynamic private college offering a diverse portfolio of undergraduate degrees including BIT, BHM, BBA, BCA, and B.Tech in Food Technology, affiliated with Tribhuvan University (TU) and Nilai University, Malaysia. Combining international curriculum exposure, modern hospitality and computing labs, and strong industry placement support, Padmashree helps students build job-ready technical, culinary, and management skills suited for both domestic and global career markets.",
+      "order_no_for_website": 5,
+      "status": "published",
+      "is_referable": true,
+      "is_verified": true,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Kathmandu",
+        "city": "Kathmandu",
+        "street": "Tinkune",
+        "postal_code": ""
+      },
+      "universities": [
+        {
+          "id": 82,
+          "fullname": "Tribhuvan University (TU)",
+          "slug": "tribhuvan-university",
+          "qs_ranking": null,
+          "the_ranking": 1501
+        },
+        {
+          "id": 86,
+          "fullname": "Nilai University",
+          "slug": "nilai-university-i6bri4",
+          "qs_ranking": null,
+          "the_ranking": null
+        }
+      ],
+      "degrees": [
+        {
+          "id": 3,
+          "title": "Bachelors of Hotel Management",
+          "slug": "bachelors-of-hotel-management-5qms2y",
+          "short_name": "BHM"
+        },
+        {
+          "id": 4,
+          "title": "Bachelor of Business Administration",
+          "slug": "bachelor-of-business-administration-a7cz86",
+          "short_name": "BBA"
+        },
+        {
+          "id": 5,
+          "title": "Bachelor of Computer Applications",
+          "slug": "bachelor-of-computer-applications-b3c09x",
+          "short_name": "BCA"
+        },
+        {
+          "id": 6,
+          "title": "Bachelor of Information Technology",
+          "slug": "bachelor-of-information-technology-6ghymx",
+          "short_name": "BIT"
+        },
+        {
+          "id": 86,
+          "title": "Bachelor of Technology in Food Technology",
+          "slug": "bachelor-of-technology-in-food-technology-c8ti3h",
+          "short_name": "B.Tech in Food Tech"
+        }
+      ],
+      "contact": null
+    },
+    {
+      "id": 299,
+      "name": "Samriddhi College",
+      "slug": "samriddhi-college",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "https://samriddhicollege.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3533.331559755145!2d85.35860527680518!3d27.67614552686436!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb1a1bed1bdd29%3A0x70040fb78c745729!2sSamriddhi%20College!5e0!3m2!1sen!2snp!4v1785390196990!5m2!1sen!2snp\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
+      "map_type": "embed_map_url",
+      "meta_description": "Samriddhi College, Lokanthali, Bhaktapur offers TU-affiliated BSc CSIT, BCA, BBS, and BASW programs. Explore admissions, scholarships, and campus details.",
+      "description": "Samriddhi College, conveniently located in Lokanthali, Madhyapur Thimi, Bhaktapur, is a Tribhuvan University (TU)-affiliated college specializing in science, technology, and management programs including BSc CSIT, BCA, BBS, and BASW. With a strong emphasis on practical learning, hands-on IT workshops, and academic excellence, Samriddhi equips students from Kathmandu, Lalitpur, and Bhaktapur with the technical competence, critical thinking, and professional readiness needed to thrive in modern careers.",
+      "order_no_for_website": 6,
+      "status": "published",
+      "is_referable": true,
+      "is_verified": true,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Bhaktapur",
+        "city": "Madhyapur Thimi",
+        "street": "Lokanthali",
+        "postal_code": "44800"
+      },
+      "universities": [
+        {
+          "id": 82,
+          "fullname": "Tribhuvan University (TU)",
+          "slug": "tribhuvan-university",
+          "qs_ranking": null,
+          "the_ranking": 1501
+        }
+      ],
+      "degrees": [
+        {
+          "id": 5,
+          "title": "Bachelor of Computer Applications",
+          "slug": "bachelor-of-computer-applications-b3c09x",
+          "short_name": "BCA"
+        },
+        {
+          "id": 25,
+          "title": "Bachelor of Science in Computer Science and Information Technology",
+          "slug": "bachelor-of-science-in-computer-science-and-information-technology-zygcoa",
+          "short_name": "BScCSIT"
+        },
+        {
+          "id": 27,
+          "title": "Bachelor of Business Studies",
+          "slug": "bachelor-of-business-studies-5pxuek",
+          "short_name": "BBS"
+        },
+        {
+          "id": 65,
+          "title": "Bachelor Of Social Work",
+          "slug": "bachelor-of-arts-in-social-work-gstv67",
+          "short_name": "BASW"
+        }
+      ],
+      "contact": {
+        "email": "samriddhi@merouni.com",
+        "phoneNo": "9851256100"
+      }
+    },
+    {
+      "id": 332,
+      "name": "IIMS College",
+      "slug": "iims-college-kathmandu",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "https://iimscollege.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.1533487905153!2d85.32677157546752!3d27.71255117617965!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb1908ed7fbacd%3A0x49b04b284da7a96f!2sIIMS%20College!5e0!3m2!1sen!2snp!4v1768999007550!5m2!1sen!2snp\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+      "map_type": "embed_map_url",
+      "meta_description": "IIMS College, Naxal, Kathmandu offers Taylor's University degrees in BHM, BBA, BCSIT, and MBA. Explore international curriculum, fees, and admissions.",
+      "description": "IIMS College, located in Naxal, Bhagwatibahal, Kathmandu, delivers globally recognized degrees in Business, Information Technology, and Hospitality in partnership with Taylor's University, Malaysia. Offering BHM, BBA, BCSIT, and MBA programs, IIMS combines modern campus facilities, dedicated industry labs, and international academic standards to prepare graduates for competitive careers across global hospitality, corporate management, and software engineering.",
+      "order_no_for_website": 7,
+      "status": "published",
+      "is_referable": true,
+      "is_verified": true,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Kathmandu",
+        "city": "Kathmandu",
+        "street": "Naxal, Bhagwatibahal",
+        "postal_code": ""
+      },
+      "universities": [
+        {
+          "id": 98,
+          "fullname": "Taylor's University",
+          "slug": "taylors-university-vf1v19",
+          "qs_ranking": null,
+          "the_ranking": null
+        }
+      ],
+      "degrees": [
+        {
+          "id": 3,
+          "title": "Bachelors of Hotel Management",
+          "slug": "bachelors-of-hotel-management-5qms2y",
+          "short_name": "BHM"
+        },
+        {
+          "id": 4,
+          "title": "Bachelor of Business Administration",
+          "slug": "bachelor-of-business-administration-a7cz86",
+          "short_name": "BBA"
+        },
+        {
+          "id": 34,
+          "title": "Master of Business Administration",
+          "slug": "master-of-business-administration-bxf460",
+          "short_name": "MBA"
+        },
+        {
+          "id": 54,
+          "title": "Bachelor in Computer System and Information Technology",
+          "slug": "bachelor-in-computer-system-and-information-technology-da8ixf",
+          "short_name": "BCSIT"
+        }
+      ],
+      "contact": {
+        "email": "iims@merouni.com",
+        "phoneNo": "9851006958"
+      }
+    },
+    {
+      "id": 506,
+      "name": "Triton International College",
+      "slug": "triton-college",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "https://www.tritoncollege.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3533.339262426938!2d85.33596537471583!3d27.675907376200595!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb1992ab460d33%3A0x6210de13a55d9f97!2sTriton%20Int%C2%B4l%20College!5e0!3m2!1sen!2snp!4v1779092247890!5m2!1sen!2snp\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+      "map_type": "embed_map_url",
+      "meta_description": "Triton International College, Koteshwor, Kathmandu offers +2, BBA, BCA, BASW, and MBA programs under TU, NEB, and RJU. Check fees and scholarships.",
+      "description": "Triton International College, situated at Seti Opi Marga (Julunge Pool) in Koteshwor-32, Kathmandu, is a well-reputed educational institution offering +2, Bachelor's, and Master's programs affiliated with NEB, Tribhuvan University (TU), and Rajarshi Janak University (RJU). With career-focused programs including BBA, BCA, BASW, BBS, MBS, and MBA, Triton is recognized for accessible scholarship opportunities, modern facilities, and dedicated student mentoring that supports both academic excellence and practical employability.",
+      "order_no_for_website": 8,
+      "status": "published",
+      "is_referable": false,
+      "is_verified": true,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Kathmandu",
+        "city": "Kathmandu",
+        "street": "Seti Opi Marga (Julunge Pool), Koteshwor-32",
+        "postal_code": ""
+      },
+      "universities": [
+        {
+          "id": 82,
+          "fullname": "Tribhuvan University (TU)",
+          "slug": "tribhuvan-university",
+          "qs_ranking": null,
+          "the_ranking": 1501
+        },
+        {
+          "id": 95,
+          "fullname": "Rajarshi Janak University (RJU)",
+          "slug": "rajarshi-janak-university-rju-7ttyha",
+          "qs_ranking": null,
+          "the_ranking": null
+        }
+      ],
+      "degrees": [
+        {
+          "id": 4,
+          "title": "Bachelor of Business Administration",
+          "slug": "bachelor-of-business-administration-a7cz86",
+          "short_name": "BBA"
+        },
+        {
+          "id": 5,
+          "title": "Bachelor of Computer Applications",
+          "slug": "bachelor-of-computer-applications-b3c09x",
+          "short_name": "BCA"
+        },
+        {
+          "id": 34,
+          "title": "Master of Business Administration",
+          "slug": "master-of-business-administration-bxf460",
+          "short_name": "MBA"
+        },
+        {
+          "id": 65,
+          "title": "Bachelor Of Social Work",
+          "slug": "bachelor-of-arts-in-social-work-gstv67",
+          "short_name": "BASW"
+        }
+      ],
+      "contact": null
+    },
+    {
+      "id": 539,
+      "name": "Shikshyalaya College",
+      "slug": "shikshyalaya-college",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "https://shikshyalayacollege.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d53718.974567635836!2d85.3115846708211!3d27.710908351921006!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb1b0041369ca1%3A0x974a7bc56fa861d6!2sShikshyalaya%20College!5e1!3m2!1sen!2snp!4v1784019070228!5m2!1sen!2snp\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
+      "map_type": "embed_map_url",
+      "meta_description": "Shikshyalaya College, Lokanthali, Bhaktapur offers BBA, BSc CSIT, and MBA programs affiliated with Sudurpaschim University. Check fees and admissions.",
+      "description": "Shikshyalaya College, located in Lokanthali, Bhaktapur, is a growing higher education institution serving students across the Kathmandu Valley with BBA, BSc CSIT, and MBA programs affiliated with Sudurpaschim University (Far Western University). Choosing the right college after +2 requires balancing academic quality, practical training, and affordability, and Shikshyalaya delivers structured IT and business education backed by dedicated faculty, modern labs, and career-oriented mentoring.",
+      "order_no_for_website": 9,
+      "status": "published",
+      "is_referable": true,
+      "is_verified": true,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Bhaktapur",
+        "city": "Lokanthali",
+        "street": "",
+        "postal_code": ""
+      },
+      "universities": [
+        {
+          "id": 94,
+          "fullname": "Sudurpaschim University (Far Western University)",
+          "slug": "sudurpaschim-university-far-western-university-pvwp8l",
+          "qs_ranking": null,
+          "the_ranking": null
+        }
+      ],
+      "degrees": [
+        {
+          "id": 4,
+          "title": "Bachelor of Business Administration",
+          "slug": "bachelor-of-business-administration-a7cz86",
+          "short_name": "BBA"
+        },
+        {
+          "id": 25,
+          "title": "Bachelor of Science in Computer Science and Information Technology",
+          "slug": "bachelor-of-science-in-computer-science-and-information-technology-zygcoa",
+          "short_name": "BScCSIT"
+        },
+        {
+          "id": 34,
+          "title": "Master of Business Administration",
+          "slug": "master-of-business-administration-bxf460",
+          "short_name": "MBA"
+        }
+      ],
+      "contact": {
+        "email": "Shikshyalaya@merouni.com",
+        "phoneNo": "9851156100"
+      }
+    },
+    {
+      "id": 308,
+      "name": "Certified College of Accountancy (CCA)",
+      "slug": "certified-college-of-accountancy-cca",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "http://www.cca.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d612.7306833055859!2d85.33063652124308!3d27.69189999388943!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19a844bbd88b%3A0x76463be34006c725!2sCertified%20College%20of%20Accountancy(CCA)-%20Platinum%20Approved%20ACCA%20College!5e0!3m2!1sen!2snp!4v1760437323652!5m2!1sen!2snp\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+      "map_type": "embed_map_url",
+      "meta_description": "Certified College of Accountancy (CCA), Thapagaun, Kathmandu is a Platinum Approved ACCA college also offering TU-affiliated BBS. Check admissions.",
+      "description": "Certified College of Accountancy (CCA), located at Aadarsha Marga in Thapagaun, Kathmandu, is Nepal's premier Platinum Approved ACCA college offering internationally recognized accountancy and finance qualifications alongside Tribhuvan University (TU)-affiliated Bachelor of Business Studies (BBS) programs. Combining expert accountancy faculty, exam-focused mentorship, and practical corporate training, CCA prepares ambitious finance students for global careers in auditing, taxation, consulting, and financial management.",
+      "order_no_for_website": 10,
+      "status": "published",
+      "is_referable": true,
+      "is_verified": true,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Kathmandu",
+        "city": "Thapagaun",
+        "street": "Aadarsha Marga",
+        "postal_code": "44600"
+      },
+      "universities": [
+        {
+          "id": 82,
+          "fullname": "Tribhuvan University (TU)",
+          "slug": "tribhuvan-university",
+          "qs_ranking": null,
+          "the_ranking": 1501
+        },
+        {
+          "id": 105,
+          "fullname": "Association of Chartered Certified Accountants (ACCA)",
+          "slug": "association-of-chartered-certified-accountants-acca-wr2x2r",
+          "qs_ranking": null,
+          "the_ranking": null
+        }
+      ],
+      "degrees": [
+        {
+          "id": 27,
+          "title": "Bachelor of Business Studies",
+          "slug": "bachelor-of-business-studies-5pxuek",
+          "short_name": "BBS"
+        },
+        {
+          "id": 143,
+          "title": "Association of Chartered Certified Accountants",
+          "slug": "association-of-chartered-certified-accountants-vpuqyy",
+          "short_name": "ACCA"
+        }
+      ],
+      "contact": {
+        "email": "cca@merouni.com",
+        "phoneNo": "9801811222"
+      }
+    },
+    {
+      "id": 531,
+      "name": "AOC CA (Academy of Commerce)",
+      "slug": "aoc-ca-academy-of-commerce",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "https://www.aoc.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3357.755084893887!2d85.32184649999999!3d27.700536699999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19a8da4510ab%3A0xc86ae3d135068afd!2sAcademy%20Of%20Commerce!5e1!3m2!1sen!2snp!4v1782802721449!5m2!1sen!2snp\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
+      "map_type": "embed_map_url",
+      "meta_description": "Academy of Commerce (AOC), Putalisadak, Kathmandu offers ICAN and ICAI Chartered Accountancy (CA) coaching with 800+ CAs produced. View details.",
+      "description": "Academy of Commerce (AOC) in Putalisadak, Kathmandu is one of Nepal's most successful Chartered Accountancy institutes, backed by over 14 years of experience and more than 800 qualified CAs produced. As the only institute in Nepal offering dedicated CA classes under both the Institute of Chartered Accountants of Nepal (ICAN) and the Institute of Chartered Accountants of India (ICAI), AOC combines expert faculty, personalized mentoring, and rigorous exam-focused preparation to help students achieve top ranks in CA Nepal and CA India examinations.",
+      "order_no_for_website": 11,
+      "status": "published",
+      "is_referable": false,
+      "is_verified": true,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Kathmandu",
+        "city": "Kathmandu",
+        "street": "Putalisadak",
+        "postal_code": ""
+      },
+      "universities": [
+        {
+          "id": 103,
+          "fullname": "Institute of Chartered Accountants of Nepal (ICAN)",
+          "slug": "institute-of-chartered-accountants-of-nepal-ican-k3u1ce",
+          "qs_ranking": null,
+          "the_ranking": null
+        },
+        {
+          "id": 104,
+          "fullname": "Institute of Chartered Accountants of India (ICAI)",
+          "slug": "institute-of-chartered-accountants-of-india-icai-e13tqi",
+          "qs_ranking": null,
+          "the_ranking": null
+        }
+      ],
+      "degrees": [
+        {
+          "id": 142,
+          "title": "Chartered Accountant",
+          "slug": "chartered-accountant-91adz3",
+          "short_name": "CA"
+        }
+      ],
+      "contact": {
+        "email": "aoc@merouni.com",
+        "phoneNo": "9851405037"
+      }
+    },
+    {
+      "id": 245,
+      "name": "Apollo International College",
+      "slug": "apollo-international-college",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "https://www.apollointcollege.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1721.4339631999298!2d85.33421712420817!3d27.6941394485859!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb199816daf677%3A0x1d40daf375581730!2sApollo%20International%20College%20AIC!5e0!3m2!1sen!2snp!4v1751250967503!5m2!1sen!2snp\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+      "map_type": "embed_map_url",
+      "meta_description": "Apollo International College, New Baneshwor, Kathmandu offers Pokhara University BBA, BHM, BCSIT, and MBA programs with scholarships. View admissions.",
+      "description": "Apollo International College, located at Lakhechour Marg in New Baneshwor, Kathmandu, offers Pokhara University (PoKU)-affiliated BBA, BHM, BCSIT, and MBA programs designed for career-focused students. Emphasizing practical learning, merit-based scholarships, modern classrooms, and experienced industry mentors, Apollo equips graduates with management, hospitality, and information technology skills demanded by leading employers across Nepal and international markets.",
+      "order_no_for_website": 12,
+      "status": "published",
+      "is_referable": true,
+      "is_verified": true,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Kathmandu",
+        "city": "New-Baneshwor",
+        "street": "Lakhechour Marg",
+        "postal_code": "44600"
+      },
+      "universities": [
+        {
+          "id": 15,
+          "fullname": "Pokhara University (PoKU)",
+          "slug": "pokhara-university",
+          "qs_ranking": null,
+          "the_ranking": null
+        }
+      ],
+      "degrees": [
+        {
+          "id": 3,
+          "title": "Bachelors of Hotel Management",
+          "slug": "bachelors-of-hotel-management-5qms2y",
+          "short_name": "BHM"
+        },
+        {
+          "id": 4,
+          "title": "Bachelor of Business Administration",
+          "slug": "bachelor-of-business-administration-a7cz86",
+          "short_name": "BBA"
+        },
+        {
+          "id": 34,
+          "title": "Master of Business Administration",
+          "slug": "master-of-business-administration-bxf460",
+          "short_name": "MBA"
+        },
+        {
+          "id": 54,
+          "title": "Bachelor in Computer System and Information Technology",
+          "slug": "bachelor-in-computer-system-and-information-technology-da8ixf",
+          "short_name": "BCSIT"
+        }
+      ],
+      "contact": {
+        "email": "bikesh.adhikari@merouni.com",
+        "phoneNo": "9851438635"
+      }
+    },
+    {
+      "id": 134,
+      "name": "Kathmandu Institute of Science and Technology (KIST)",
+      "slug": "kathmandu-institute-of-science-and-technology-kist",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "https://kist.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14128.710306708012!2d85.32527!3d27.711803000000003!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb190f4a71326b%3A0x1e54c69290d012c6!2z4KSV4KS_4KS34KWN4KSfIOCkleCksuClh-CknCDgpKTgpKXgpL4g4KSu4KS-LuCkteCkvy4!5e0!3m2!1sen!2snp!4v1774864661081!5m2!1sen!2snp\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+      "map_type": "embed_map_url",
+      "meta_description": "KIST College, Kamalpokhari, Kathmandu offers TU and PU affiliated BBA, BIT, and BBS programs along with +2. Explore courses, fees, and admissions.",
+      "description": "Kathmandu Institute of Science and Technology (KIST) in Kamalpokhari, Kathmandu is one of Nepal's most established private colleges offering BBA, BIT, and BBS degrees affiliated with Purbanchal University (PU) and Tribhuvan University (TU), alongside top-ranked +2 programs. Known for experienced faculty, disciplined academics, well-equipped labs, and consistent university results, KIST prepares students for higher education and rewarding careers in management, technology, and banking.",
+      "order_no_for_website": 13,
+      "status": "published",
+      "is_referable": false,
+      "is_verified": false,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Kathmandu",
+        "city": "Kathmandu",
+        "street": "Kamalpokhari",
+        "postal_code": "44600"
+      },
+      "universities": [
+        {
+          "id": 41,
+          "fullname": "Purbanchal University (PU)",
+          "slug": "purbanchal-university",
+          "qs_ranking": null,
+          "the_ranking": null
+        },
+        {
+          "id": 82,
+          "fullname": "Tribhuvan University (TU)",
+          "slug": "tribhuvan-university",
+          "qs_ranking": null,
+          "the_ranking": 1501
+        }
+      ],
+      "degrees": [
+        {
+          "id": 4,
+          "title": "Bachelor of Business Administration",
+          "slug": "bachelor-of-business-administration-a7cz86",
+          "short_name": "BBA"
+        },
+        {
+          "id": 6,
+          "title": "Bachelor of Information Technology",
+          "slug": "bachelor-of-information-technology-6ghymx",
+          "short_name": "BIT"
+        },
+        {
+          "id": 27,
+          "title": "Bachelor of Business Studies",
+          "slug": "bachelor-of-business-studies-5pxuek",
+          "short_name": "BBS"
+        }
+      ],
+      "contact": null
+    },
+    {
+      "id": 114,
+      "name": "The British College",
+      "slug": "the-british-college",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "https://www.thebritishcollege.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7065.628499920904!2d85.3099912405014!3d27.692135357398044!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19b19295555f%3A0xabfe5f4b310f97de!2sThe%20British%20College%2C%20Kathmandu!5e0!3m2!1sen!2snp!4v1773291628333!5m2!1sen!2snp\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+      "map_type": "embed_map_url",
+      "meta_description": "The British College, Thapathali, Kathmandu offers UK degrees from Leeds Beckett & UWE Bristol plus ACCA and MSc IT. Explore fees and admissions.",
+      "description": "The British College (TBC), located at Trade Tower in Thapathali, Kathmandu, delivers internationally recognized UK undergraduate and postgraduate degrees in academic partnership with Leeds Beckett University (LBU) and the University of the West of England (UWE Bristol), alongside ACCA and MSc IT programs. Equipped with modern learning facilities, global faculty, and strong career placement support, TBC connects Nepali students to international qualifications in Business, IT, Accounting, and Hospitality.",
+      "order_no_for_website": 14,
+      "status": "published",
+      "is_referable": true,
+      "is_verified": false,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Kathmandu",
+        "city": "Kathmandu",
+        "street": "Trade Tower, Thapathali",
+        "postal_code": "44600"
+      },
+      "universities": [
+        {
+          "id": 24,
+          "fullname": "Leeds Beckett University (LBU)",
+          "slug": "leeds-beckett-university-lbu",
+          "qs_ranking": null,
+          "the_ranking": null
+        },
+        {
+          "id": 33,
+          "fullname": "University of the West of England Bristol",
+          "slug": "university-of-the-west-of-england-uwe",
+          "qs_ranking": null,
+          "the_ranking": null
+        },
+        {
+          "id": 105,
+          "fullname": "Association of Chartered Certified Accountants (ACCA)",
+          "slug": "association-of-chartered-certified-accountants-acca-wr2x2r",
+          "qs_ranking": null,
+          "the_ranking": null
+        }
+      ],
+      "degrees": [
+        {
+          "id": 143,
+          "title": "Association of Chartered Certified Accountants",
+          "slug": "association-of-chartered-certified-accountants-vpuqyy",
+          "short_name": "ACCA"
+        },
+        {
+          "id": 149,
+          "title": "Master of Science in Information Technology",
+          "slug": "master-of-science-in-information-technology-1uiyyf",
+          "short_name": "MSc IT"
+        }
+      ],
+      "contact": null
+    },
+    {
+      "id": 465,
+      "name": "Texas International College",
+      "slug": "texas-international-college",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "https://texasintl.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "https://maps.app.goo.gl/9nDoZtqrbPf2ryNLA",
+      "map_type": "embed_map_url",
+      "meta_description": "Texas International College, Chabahil, Kathmandu offers TU-affiliated BSc CSIT, BCA, BBM, BBS, and BASW programs. Explore courses, fees, and admissions.",
+      "description": "Texas International College, located at Mitrapark in Chabahil, Kathmandu, offers Tribhuvan University (TU)-affiliated undergraduate programs including BSc CSIT, BCA, BBM, BBS, and BASW, alongside graduate MBS options. Backed by modern computer labs, industry workshops, experienced faculty, and career-focused mentoring, Texas prepares students across Kathmandu for high-demand careers in software engineering, information technology, business management, and social sciences.",
+      "order_no_for_website": 15,
+      "status": "published",
+      "is_referable": false,
+      "is_verified": false,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Kathmandu",
+        "city": "Kathmandu",
+        "street": "Mitrapark, Chabahil",
+        "postal_code": ""
+      },
+      "universities": [
+        {
+          "id": 82,
+          "fullname": "Tribhuvan University (TU)",
+          "slug": "tribhuvan-university",
+          "qs_ranking": null,
+          "the_ranking": 1501
+        }
+      ],
+      "degrees": [
+        {
+          "id": 5,
+          "title": "Bachelor of Computer Applications",
+          "slug": "bachelor-of-computer-applications-b3c09x",
+          "short_name": "BCA"
+        },
+        {
+          "id": 25,
+          "title": "Bachelor of Science in Computer Science and Information Technology",
+          "slug": "bachelor-of-science-in-computer-science-and-information-technology-zygcoa",
+          "short_name": "BScCSIT"
+        },
+        {
+          "id": 27,
+          "title": "Bachelor of Business Studies",
+          "slug": "bachelor-of-business-studies-5pxuek",
+          "short_name": "BBS"
+        },
+        {
+          "id": 28,
+          "title": "Bachelor of Business Management",
+          "slug": "bachelor-of-business-management-bbuzfy",
+          "short_name": "BBM"
+        },
+        {
+          "id": 65,
+          "title": "Bachelor Of Social Work",
+          "slug": "bachelor-of-arts-in-social-work-gstv67",
+          "short_name": "BASW"
+        }
+      ],
+      "contact": {
+        "email": "texasinternational@merouni.com",
+        "phoneNo": "9801644453"
+      }
+    },
+    {
+      "id": 148,
+      "name": "Kathmandu University School of Management (KUSOM)",
+      "slug": "kathmandu-university-school-of-management-kusom",
+      "institute_type": "Public",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "https://www.kusom.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "https://maps.app.goo.gl/3eEtQvSu1wM5pTAn6",
+      "map_type": "embed_map_url",
+      "meta_description": "KUSOM (Kathmandu University School of Management), Balkumari, Lalitpur offers premier BBIS and MBA programs. Explore admissions, entrance exams, and fees.",
+      "description": "Kathmandu University School of Management (KUSOM) in Balkumari, Lalitpur is widely recognized as one of Nepal's premier business schools operating under Kathmandu University (KU). Offering Bachelor of Business Information Systems (BBIS) and Master of Business Administration (MBA) programs, KUSOM is distinguished by its rigorous entrance selection, experienced faculty, research-driven curriculum, and dynamic learning environment that develops top corporate leaders and entrepreneurs across Nepal and South Asia.",
+      "order_no_for_website": 16,
+      "status": "published",
+      "is_referable": false,
+      "is_verified": false,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Lalitpur",
+        "city": "Lalitpur",
+        "street": "Balkumari",
+        "postal_code": "44600"
+      },
+      "universities": [
+        {
+          "id": 16,
+          "fullname": "Kathmandu University (KU)",
+          "slug": "kathmandu-university",
+          "qs_ranking": null,
+          "the_ranking": null
+        }
+      ],
+      "degrees": [
+        {
+          "id": 33,
+          "title": "Bachelor of Business Information Systems",
+          "slug": "bachelor-of-business-information-systems-cfzpjs",
+          "short_name": "BBIS"
+        },
+        {
+          "id": 34,
+          "title": "Master of Business Administration",
+          "slug": "master-of-business-administration-bxf460",
+          "short_name": "MBA"
+        }
+      ],
+      "contact": null
+    },
+    {
+      "id": 248,
+      "name": "Uniglobe College",
+      "slug": "uniglobe-college-kathmandu",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "https://www.uniglobe.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1326.3745519718032!2d85.33826989174997!3d27.690315402524647!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb199149175677%3A0x48b42d890a48f67a!2sUniglobe%20College!5e0!3m2!1sen!2snp!4v1751274463604!5m2!1sen!2snp\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+      "map_type": "embed_map_url",
+      "meta_description": "Uniglobe College, New Baneshwor, Kathmandu offers Pokhara University BBA, BHM, BSc CSIT, and MBA programs. Compare fee structures, scholarships, and admissions.",
+      "description": "Uniglobe College, located at Kali Marga in New Baneshwor, Kathmandu, offers Pokhara University (PoKU)-affiliated BHM, BBA, BSc CSIT, and MBA programs. Renowned for its strong management and IT rigor, scholarship schemes, modern MIS portal, and well-connected Baneshwor and Kamaladi campuses, Uniglobe provides students with clear fee structures, practical internship exposure, and career mentoring designed for leadership roles in banking, hospitality, and technology.",
+      "order_no_for_website": 17,
+      "status": "published",
+      "is_referable": false,
+      "is_verified": false,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Kathmandu",
+        "city": "New Baneshwor",
+        "street": "Kali Marga",
+        "postal_code": "44600"
+      },
+      "universities": [
+        {
+          "id": 15,
+          "fullname": "Pokhara University (PoKU)",
+          "slug": "pokhara-university",
+          "qs_ranking": null,
+          "the_ranking": null
+        }
+      ],
+      "degrees": [
+        {
+          "id": 3,
+          "title": "Bachelors of Hotel Management",
+          "slug": "bachelors-of-hotel-management-5qms2y",
+          "short_name": "BHM"
+        },
+        {
+          "id": 4,
+          "title": "Bachelor of Business Administration",
+          "slug": "bachelor-of-business-administration-a7cz86",
+          "short_name": "BBA"
+        },
+        {
+          "id": 25,
+          "title": "Bachelor of Science in Computer Science and Information Technology",
+          "slug": "bachelor-of-science-in-computer-science-and-information-technology-zygcoa",
+          "short_name": "BScCSIT"
+        },
+        {
+          "id": 34,
+          "title": "Master of Business Administration",
+          "slug": "master-of-business-administration-bxf460",
+          "short_name": "MBA"
+        }
+      ],
+      "contact": null
+    },
+    {
+      "id": 128,
+      "name": "College of Medical Sciences (CMS)",
+      "slug": "college-of-medical-sciences-cms",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "https://cmsnepal.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3358.2202445480034!2d84.42607008072451!3d27.685414814815864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3994fa69be90aa1b%3A0x6d784fd249bce2e5!2sChitwan%20Medical%20College!5e1!3m2!1sen!2snp!4v1749282740697!5m2!1sen!2snp\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+      "map_type": "embed_map_url",
+      "meta_description": "College of Medical Sciences (CMS), Bharatpur, Chitwan offers KU-affiliated BNS, MBBS, BDS, and MD programs with a 1050-bed teaching hospital.",
+      "description": "College of Medical Sciences (CMS), located on Hospital Road in Bharatpur, Chitwan, is a premier private medical college affiliated with Kathmandu University (KU). Backed by a modern 1050-bed teaching hospital, CMS provides comprehensive clinical training alongside MBBS, BDS, Bachelor of Nursing Science (BNS), and postgraduate MD programs, earning global recognition for producing skilled doctors, nurses, and healthcare specialists.",
+      "order_no_for_website": 18,
+      "status": "published",
+      "is_referable": false,
+      "is_verified": false,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Chitwan",
+        "city": "Bharatpur",
+        "street": "Hospital Road",
+        "postal_code": "44200"
+      },
+      "universities": [
+        {
+          "id": 16,
+          "fullname": "Kathmandu University (KU)",
+          "slug": "kathmandu-university",
+          "qs_ranking": null,
+          "the_ranking": null
+        }
+      ],
+      "degrees": [
+        {
+          "id": 50,
+          "title": "Bachelor of Nursing Science",
+          "slug": "bachelor-of-nursing-science-nnpsh7",
+          "short_name": "BNS"
+        }
+      ],
+      "contact": null
+    },
+    {
+      "id": 247,
+      "name": "Apex College",
+      "slug": "apex-college-kathmandu",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "https://apexcollege.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2534.4517618539517!2d85.33539907370803!3d27.698959725864572!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb199940d81663%3A0xaf36b9b58903050f!2sApex%20College%20by%20ING!5e1!3m2!1sen!2snp!4v1774861430922!5m2!1sen!2snp\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+      "map_type": "embed_map_url",
+      "meta_description": "Apex College, Mid-Baneshwor, Kathmandu offers Pokhara University BBA, BTTM, BCSIT, and MBA programs. Explore fees, admissions, and career outcomes.",
+      "description": "Apex College, situated at Devkota Sadak in Mid-Baneshwor, Kathmandu, is a leading Pokhara University (PoKU)-affiliated institution offering BBA, BTTM, BCSIT, and MBA programs. Recognized for its modern infrastructure, case-based teaching methodology, and active corporate placement cell, Apex blends business strategy with computing expertise to prepare career-ready graduates for Nepal's corporate, tourism, and technology sectors.",
+      "order_no_for_website": 19,
+      "status": "published",
+      "is_referable": false,
+      "is_verified": false,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Kathmandu",
+        "city": "Kathmandu",
+        "street": "Mid-Baneshwor, Devkota Sadak",
+        "postal_code": "44600"
+      },
+      "universities": [
+        {
+          "id": 15,
+          "fullname": "Pokhara University (PoKU)",
+          "slug": "pokhara-university",
+          "qs_ranking": null,
+          "the_ranking": null
+        }
+      ],
+      "degrees": [
+        {
+          "id": 4,
+          "title": "Bachelor of Business Administration",
+          "slug": "bachelor-of-business-administration-a7cz86",
+          "short_name": "BBA"
+        },
+        {
+          "id": 29,
+          "title": "Bachelor of Travel and Tourism Management",
+          "slug": "bachelor-of-travel-and-tourism-management-vmks7k",
+          "short_name": "BTTM"
+        },
+        {
+          "id": 34,
+          "title": "Master of Business Administration",
+          "slug": "master-of-business-administration-bxf460",
+          "short_name": "MBA"
+        },
+        {
+          "id": 54,
+          "title": "Bachelor in Computer System and Information Technology",
+          "slug": "bachelor-in-computer-system-and-information-technology-da8ixf",
+          "short_name": "BCSIT"
+        }
+      ],
+      "contact": null
+    },
+    {
+      "id": 253,
+      "name": "Softwarica College of IT & E-Commerce",
+      "slug": "softwarica-college-of-it-e-commerce",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "https://softwarica.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d330.39617746599333!2d85.32996077944973!3d27.706076622487256!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb190a0c0981bf%3A0x7a37eb8aef61f82a!2sP84J%2BF3M%2C%20Maiti%20Devi%20Marg%2C%20Kathmandu%2044600!5e0!3m2!1sen!2snp!4v1751352949706!5m2!1sen!2snp\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+      "map_type": "embed_map_url",
+      "meta_description": "Softwarica College of IT & E-Commerce, Dillibazar, Kathmandu offers Coventry University UK degrees in Computing, AI, and Cybersecurity. View admissions.",
+      "description": "Softwarica College of IT & E-Commerce, located at Gyaneshwor Marg in Dillibazar, Kathmandu, delivers internationally recognized UK BSc (Hons) IT degrees in partnership with Coventry University, UK. Specializing in Computing, Artificial Intelligence, and Cybersecurity, Softwarica combines modern technical laboratories, practical internships, and global career pathways to help aspiring software engineers succeed in Nepal and worldwide.",
+      "order_no_for_website": 20,
+      "status": "published",
+      "is_referable": false,
+      "is_verified": false,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Kathmandu",
+        "city": "Dillibazar",
+        "street": "Gyaneshwor Marg",
+        "postal_code": "44600"
+      },
+      "universities": [
+        {
+          "id": 75,
+          "fullname": "Coventry University",
+          "slug": "coventry-university",
+          "qs_ranking": null,
+          "the_ranking": null
+        }
+      ],
+      "degrees": [
+        {
+          "id": 55,
+          "title": "BSc (Hons)/International IT",
+          "slug": "bsc-honsinternational-it-d2efz1",
+          "short_name": "BSc(Hons)"
+        }
+      ],
+      "contact": null
+    },
+    {
+      "id": 240,
+      "name": "Imperial Business College",
+      "slug": "imperial-business-college",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "http://imperialcollege.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.798837291562!2d85.33158387405246!3d27.69261162614379!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb1906623feee5%3A0x26851dc7b341862a!2sImperial%20Business%20College!5e0!3m2!1sen!2snp!4v1751178275939!5m2!1sen!2snp\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+      "map_type": "embed_map_url",
+      "meta_description": "Imperial Business College, Thapagaun, Baneshwor, Kathmandu offers Pokhara University BBA and BHCM programs. Check scholarships and admissions.",
+      "description": "Imperial Business College, situated in Thapagaun, Baneshwor, Kathmandu, offers Pokhara University (PoKU)-affiliated BBA, Bachelor of Health Care Management (BHCM), and MHCM programs. Focused on applied learning, real-world healthcare and business case studies, and accessible scholarship opportunities, Imperial prepares students for leadership and administrative roles across corporate and healthcare institutions in Nepal.",
+      "order_no_for_website": 21,
+      "status": "published",
+      "is_referable": true,
+      "is_verified": false,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Kathmandu",
+        "city": "Kathmandu",
+        "street": "Thapagaun, Baneshwor",
+        "postal_code": "44600"
+      },
+      "universities": [
+        {
+          "id": 15,
+          "fullname": "Pokhara University (PoKU)",
+          "slug": "pokhara-university",
+          "qs_ranking": null,
+          "the_ranking": null
+        }
+      ],
+      "degrees": [
+        {
+          "id": 4,
+          "title": "Bachelor of Business Administration",
+          "slug": "bachelor-of-business-administration-a7cz86",
+          "short_name": "BBA"
+        },
+        {
+          "id": 30,
+          "title": "Bachelor of Health Care Management",
+          "slug": "bachelor-of-health-care-management-110suy",
+          "short_name": "BHCM"
+        }
+      ],
+      "contact": null
+    },
+    {
+      "id": 152,
+      "name": "Islington College",
+      "slug": "islington-college",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "https://islington.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3357.535994663432!2d85.3226614752538!3d27.70765647618241!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb1908434cb3c5%3A0x1fdf1a6d41d2512d!2sIslington%20College!5e1!3m2!1sen!2snp!4v1749282951847!5m2!1sen!2snp\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+      "map_type": "embed_map_url",
+      "meta_description": "Islington College, Kamalpokhari, Kathmandu offers London Metropolitan University UK degrees in Business and IT. Explore programs, fees, and admissions.",
+      "description": "Islington College in Kamalpokhari, Kathmandu offers UK-accredited Business and Information Technology degrees in direct academic partnership with London Metropolitan University, UK. Known for its modern campus infrastructure, international curriculum, and strong graduate employability, Islington connects students in Nepal to globally recognized qualifications, industry-aligned tech labs, and international career opportunities.",
+      "order_no_for_website": 22,
+      "status": "published",
+      "is_referable": false,
+      "is_verified": false,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Kathmandu",
+        "city": "Kathmandu",
+        "street": "Kamalpokhari",
+        "postal_code": "44600"
+      },
+      "universities": [
+        {
+          "id": 35,
+          "fullname": "London Metropolitan University",
+          "slug": "london-metropolitan-university",
+          "qs_ranking": null,
+          "the_ranking": null
+        }
+      ],
+      "degrees": [
+        {
+          "id": 4,
+          "title": "Bachelor of Business Administration",
+          "slug": "bachelor-of-business-administration-a7cz86",
+          "short_name": "BBA"
+        }
+      ],
+      "contact": null
+    },
+    {
+      "id": 131,
+      "name": "Kathmandu Medical College (KMC)",
+      "slug": "kathmandu-medical-college-kmc",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "https://kmc.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.693578925733!2d85.35078767370786!3d27.695864026001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb1987e98b0f89%3A0xced0875ae11510dc!2sKathmandu%20Medical%20College!5e0!3m2!1sen!2snp!4v1774437979734!5m2!1sen!2snp\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+      "map_type": "embed_map_url",
+      "meta_description": "Kathmandu Medical College (KMC), Sinamangal, Kathmandu offers KU-affiliated MBBS, BDS, Nursing, and BPT programs. Check clinical facilities and admissions.",
+      "description": "Kathmandu Medical College (KMC), located in Sinamangal, Kathmandu, is a leading private medical institution affiliated with Kathmandu University (KU). Offering MBBS, BDS, Nursing, and Bachelor of Physiotherapy (BPT) programs, KMC provides extensive hands-on hospital training, modern medical laboratories, and experienced clinical faculty to prepare physicians, dentists, and allied health professionals for global medical careers.",
+      "order_no_for_website": 23,
+      "status": "published",
+      "is_referable": false,
+      "is_verified": false,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Kathmandu",
+        "city": "Kathmandu",
+        "street": "Sinamangal",
+        "postal_code": "44600"
+      },
+      "universities": [
+        {
+          "id": 16,
+          "fullname": "Kathmandu University (KU)",
+          "slug": "kathmandu-university",
+          "qs_ranking": null,
+          "the_ranking": null
+        }
+      ],
+      "degrees": [
+        {
+          "id": 7,
+          "title": "Bachelor of Medicine, Bachelor of Surgery",
+          "slug": "bachelor-of-medicine-bachelor-of-surgery-zgz2kf",
+          "short_name": "MBBS"
+        },
+        {
+          "id": 35,
+          "title": "Nursing",
+          "slug": "nursing-gy5h7g",
+          "short_name": "Nursing"
+        },
+        {
+          "id": 98,
+          "title": "Bachelor of Dental Surgery",
+          "slug": "bachelor-of-dental-surgery-06dfls",
+          "short_name": "BDS"
+        },
+        {
+          "id": 122,
+          "title": "Bachelor of Physiotherapy",
+          "slug": "bachelor-of-physiotherapy-u4ao14",
+          "short_name": "BPT"
+        }
+      ],
+      "contact": null
+    },
+    {
+      "id": 241,
+      "name": "SAIM College",
+      "slug": "saim-college",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "https://www.saim.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3357.7574117166723!2d85.33652427525354!3d27.700461076186496!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb1999ce231acd%3A0xa2299291f16aff4d!2sSAIM%20College!5e1!3m2!1sen!2snp!4v1751193090710!5m2!1sen!2snp\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+      "map_type": "embed_map_url",
+      "meta_description": "SAIM College (South Asian Institute of Management), Mid-Baneshwor, Kathmandu offers Pokhara University BBA, BCSIT, and MBA programs. View details.",
+      "description": "SAIM College (South Asian Institute of Management), located in Mid-Baneshwor, Kathmandu, delivers Pokhara University (PoKU)-affiliated BBA, BCSIT, and MBA programs. Emphasizing real-world case studies, applied research projects, and corporate internships, SAIM develops ethical, technology-oriented business leaders equipped to succeed across Nepal, South Asia, and global corporate markets.",
+      "order_no_for_website": 24,
+      "status": "published",
+      "is_referable": false,
+      "is_verified": false,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Kathmandu",
+        "city": "Kathmandu",
+        "street": "Mid-Baneshwor",
+        "postal_code": "44600"
+      },
+      "universities": [
+        {
+          "id": 15,
+          "fullname": "Pokhara University (PoKU)",
+          "slug": "pokhara-university",
+          "qs_ranking": null,
+          "the_ranking": null
+        }
+      ],
+      "degrees": [
+        {
+          "id": 4,
+          "title": "Bachelor of Business Administration",
+          "slug": "bachelor-of-business-administration-a7cz86",
+          "short_name": "BBA"
+        },
+        {
+          "id": 34,
+          "title": "Master of Business Administration",
+          "slug": "master-of-business-administration-bxf460",
+          "short_name": "MBA"
+        },
+        {
+          "id": 54,
+          "title": "Bachelor in Computer System and Information Technology",
+          "slug": "bachelor-in-computer-system-and-information-technology-da8ixf",
+          "short_name": "BCSIT"
+        }
+      ],
+      "contact": null
+    },
+    {
+      "id": 242,
+      "name": "Quest International College",
+      "slug": "quest-international-college",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "https://quest.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "https://maps.app.goo.gl/qhn5UAb4esgsiYss7",
+      "map_type": "embed_map_url",
+      "meta_description": "Quest International College, Gwarko, Lalitpur offers Pokhara University BHM and management programs. Explore campus facilities and admissions.",
+      "description": "Quest International College, located at Deko Marg in Gwarko, Lalitpur, offers Pokhara University (PoKU)-affiliated higher education in business, hospitality, and information technology, highlighted by its flagship Bachelor of Hotel Management (BHM) program. Combining practical industry exposure, modern training kitchens and labs, and strong academic mentoring, Quest prepares students for dynamic national and international careers.",
+      "order_no_for_website": 25,
+      "status": "published",
+      "is_referable": true,
+      "is_verified": false,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Lalitpur",
+        "city": "Gwarko",
+        "street": "Deko Marg",
+        "postal_code": "44700"
+      },
+      "universities": [
+        {
+          "id": 15,
+          "fullname": "Pokhara University (PoKU)",
+          "slug": "pokhara-university",
+          "qs_ranking": null,
+          "the_ranking": null
+        }
+      ],
+      "degrees": [
+        {
+          "id": 3,
+          "title": "Bachelors of Hotel Management",
+          "slug": "bachelors-of-hotel-management-5qms2y",
+          "short_name": "BHM"
+        }
+      ],
+      "contact": null
+    },
+    {
+      "id": 243,
+      "name": "Ritz College of Engineering and Management",
+      "slug": "ritz-college-of-engineering-and-management",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "https://www.ritzcollege.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d215.34613572587514!2d85.34022349438993!3d27.672063183751046!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19ef494f5993%3A0x84f9409df092838c!2sRitz%20College!5e1!3m2!1sen!2snp!4v1751195967121!5m2!1sen!2snp\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+      "map_type": "embed_map_url",
+      "meta_description": "Ritz College of Engineering and Management, Balkumari, Lalitpur offers Pokhara University BE-Civil, BHM, BBA, and BCA programs. Check admissions.",
+      "description": "Ritz College of Engineering and Management, situated at Sahid Sukraraj Marg in Balkumari, Lalitpur, delivers Pokhara University (PoKU)-affiliated undergraduate degrees in BE-Civil Engineering, BHM, BBA, and BCA. Located in a central Lalitpur transit hub, Ritz focuses on practical laboratory learning, experienced engineering and management faculty, and holistic student growth to prepare graduates for industry-ready careers.",
+      "order_no_for_website": 26,
+      "status": "published",
+      "is_referable": false,
+      "is_verified": false,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Lalitpur",
+        "city": "Balkumari",
+        "street": "Sahid Sukraraj Marg",
+        "postal_code": "44600"
+      },
+      "universities": [
+        {
+          "id": 15,
+          "fullname": "Pokhara University (PoKU)",
+          "slug": "pokhara-university",
+          "qs_ranking": null,
+          "the_ranking": null
+        }
+      ],
+      "degrees": [
+        {
+          "id": 3,
+          "title": "Bachelors of Hotel Management",
+          "slug": "bachelors-of-hotel-management-5qms2y",
+          "short_name": "BHM"
+        },
+        {
+          "id": 4,
+          "title": "Bachelor of Business Administration",
+          "slug": "bachelor-of-business-administration-a7cz86",
+          "short_name": "BBA"
+        },
+        {
+          "id": 5,
+          "title": "Bachelor of Computer Applications",
+          "slug": "bachelor-of-computer-applications-b3c09x",
+          "short_name": "BCA"
+        },
+        {
+          "id": 8,
+          "title": "Civil Engineering (BE / Bachelor in Civil Engineering)",
+          "slug": "civil-engineering-be-bachelor-in-civil-engineering-l3i22c",
+          "short_name": "BE-Civil"
+        }
+      ],
+      "contact": null
+    },
+    {
+      "id": 244,
+      "name": "Liberty College",
+      "slug": "liberty-college",
+      "institute_type": "Private",
+      "institute_level": [
+        "College"
+      ],
+      "website_url": "https://libertycollege.edu.np/",
+      "featured_img": "",
+      "college_logo": "",
+      "college_broucher": "",
+      "google_map_url": "https://maps.app.goo.gl/kw1Xwp3bqbzjn3Kt5",
+      "map_type": "embed_map_url",
+      "meta_description": "Liberty College, Anamnagar, Kathmandu offers Pokhara University BHM, BBA, and BCSIT programs. Explore courses, scholarships, and admissions.",
+      "description": "Liberty College, located at Bhakti Thapa Sadak in Anamnagar, Kathmandu, offers Pokhara University (PoKU)-affiliated BHM, BBA, and BCSIT programs. By combining rigorous theoretical knowledge with practical industry exposure, modern labs, and career-oriented mentoring, Liberty prepares competent, job-ready graduates in hospitality, management, and information technology.",
+      "order_no_for_website": 27,
+      "status": "published",
+      "is_referable": true,
+      "is_verified": false,
+      "collegeAddress": {
+        "country": "Nepal",
+        "district": "Kathmandu",
+        "city": "Anamnagar",
+        "street": "Bhakti Thapa Sadak",
+        "postal_code": "44600"
+      },
+      "universities": [
+        {
+          "id": 15,
+          "fullname": "Pokhara University (PoKU)",
+          "slug": "pokhara-university",
+          "qs_ranking": null,
+          "the_ranking": null
+        }
+      ],
+      "degrees": [
+        {
+          "id": 3,
+          "title": "Bachelors of Hotel Management",
+          "slug": "bachelors-of-hotel-management-5qms2y",
+          "short_name": "BHM"
+        },
+        {
+          "id": 4,
+          "title": "Bachelor of Business Administration",
+          "slug": "bachelor-of-business-administration-a7cz86",
+          "short_name": "BBA"
+        },
+        {
+          "id": 54,
+          "title": "Bachelor in Computer System and Information Technology",
+          "slug": "bachelor-in-computer-system-and-information-technology-da8ixf",
+          "short_name": "BCSIT"
+        }
+      ],
+      "contact": null
+    }
+  ],
+  "pagination": {
+    "currentPage": 1,
+    "totalPages": 1,
+    "limit": 48,
+    "totalCount": 27
+  }
+}
